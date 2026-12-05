@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Workflows: CodeQL (JavaScript and Actions), Quality (coverage floor, docs build, proof pack), Security (dependency review, zero-dependency gate, actionlint, zizmor), OpenSSF Scorecard; weekly Dependabot for Actions; CODEOWNERS.
+
+### Changed
+- Workflow tokens narrowed to per-job permissions; checkouts no longer persist credentials.
+- `main` is protected: changes land through pull requests with required checks.
+
 ## 0.2.2 — 2026-11-25
 
 ### Changed
