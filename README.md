@@ -4,6 +4,7 @@
 An evidence-first edge-AI compatibility, quantization-planning and benchmark-auditing toolkit — a keyless offline CLI plus 20 portable agent skills for Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, OpenCode and Antigravity. Created by [Vatsal Shah](https://github.com/shahvatsalofficial).
 
 [![CI](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/codeql.yml) [![Quality](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/quality.yml) [![Security](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/security.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/security.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/edgesutra-ai/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/edgesutra-ai)
 [![npm](https://img.shields.io/npm/v/edgesutra-ai)](https://www.npmjs.com/package/edgesutra-ai)
 [![Docs](https://img.shields.io/badge/docs-github.io-0b6a7a)](https://shahvatsalofficial.github.io/edgesutra-ai/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
