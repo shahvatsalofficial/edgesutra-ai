@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
+
 ### Added
 - Workflows: CodeQL (JavaScript and Actions), Quality (coverage floor, docs build, proof pack), Security (dependency review, zero-dependency gate, actionlint, zizmor), OpenSSF Scorecard; weekly Dependabot for Actions; CODEOWNERS.
 
