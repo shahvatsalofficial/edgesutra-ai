@@ -2,7 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {assert} from '../core/util.mjs';
+import {assert,readRegular} from '../core/util.mjs';
 const safeEq=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y);};
 export async function startServer({reports,token,port=0}={}){
  assert(typeof token==='string'&&token.length>=16,'A bearer token of at least 16 characters is required');
@@ -19,8 +19,8 @@ export async function startServer({reports,token,port=0}={}){
   const name=u.searchParams.get('file')||'';
   if(!/^[a-zA-Z0-9_.-]{1,80}\.(json|md|html)$/.test(name)||name.includes('..'))return fail(400,'Invalid report name');
   const file=path.join(root,name);
-  try{const st=fs.lstatSync(file);if(!st.isFile()||st.isSymbolicLink()||st.size>2_000_000)return fail(404,'Unavailable');
-   const ext=path.extname(name);res.writeHead(200,{'Content-Type':ext==='.json'?'application/json':ext==='.md'?'text/markdown; charset=utf-8':'text/html; charset=utf-8'});fs.createReadStream(file).pipe(res);
+  try{const body=readRegular(file,2_000_000,'Unavailable');
+   const ext=path.extname(name);res.writeHead(200,{'Content-Type':ext==='.json'?'application/json':ext==='.md'?'text/markdown; charset=utf-8':'text/html; charset=utf-8'});res.end(body);
   }catch{return fail(404,'Not found');}
  });
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
