@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {profileHost} from '../core/profile.mjs';
 import {readJson,writeJson,validateHash} from '../core/util.mjs';
 import {checkCompatibility} from '../core/compat.mjs';
@@ -14,7 +13,6 @@ import {inspectOnnx} from '../core/onnx.mjs';
 import {runAudit} from '../core/audit.mjs';
 import {VERSION} from '../core/version.mjs';
 import {sha256} from '../core/util.mjs';
-const cwd=process.cwd();
 function parse(args){const o={};for(let i=0;i<args.length;i++){const k=args[i];if(!k.startsWith('--')||k==='--')throw new Error(`Unexpected option: ${k}`);if(i+1>=args.length||args[i+1].startsWith('--'))throw new Error(`Missing value for ${k}`);o[k.slice(2)]=args[++i];}return o;}
 const must=(o,k)=>{if(!o[k])throw new Error(`Missing --${k}`);return o[k];};
 const write=(p,o)=>{if(p)writeJson(p,o);else console.log(JSON.stringify(o,null,2));};

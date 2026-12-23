@@ -1,6 +1,6 @@
 import os from 'node:os';
 import {performance} from 'node:perf_hooks';
-import {sha256,stable,sealed,pctl,assert,isNonNeg} from './util.mjs';
+import {sha256,stable,sealed,pctl,assert} from './util.mjs';
 
 function randomWeights(rows=10,cols=18){let seed=341237;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return (seed/4294967296)*2-1;};return Array.from({length:rows},()=>Array.from({length:cols},()=>rnd()*.15));}
 export function toyModel(){return {type:'toy-dense-float32',weights:randomWeights(),bias:Array.from({length:10},(_,i)=>(i-5)*.003)};}

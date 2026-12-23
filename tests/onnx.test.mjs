@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {inspectOnnx,inspectOnnxBuffer} from '../packages/core/onnx.mjs';
-import {validateHash,readJson,writeJson} from '../packages/core/util.mjs';
+import {validateHash,readJson} from '../packages/core/util.mjs';
 import {checkCompatibility} from '../packages/core/compat.mjs';
 const tiny='fixtures/models/tiny.onnx';
 const varint=n=>{const a=[];while(n>127){a.push((n&127)|128);n>>=7;}a.push(n);return Buffer.from(a)};
