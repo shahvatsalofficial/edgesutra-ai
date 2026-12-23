@@ -1,3 +1,7 @@
+Reviewer: @vatsalshah-ai
+
+Title format: `type(scope): summary` (Conventional Commits).
+
 ## Purpose / user impact
 
 ## Changed capability and evidence tier

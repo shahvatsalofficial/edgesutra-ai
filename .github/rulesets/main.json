@@ -1,0 +1,44 @@
+{
+  "name": "main",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "required_linear_history" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": true
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [
+          { "context": "test (ubuntu-latest, node 22)", "integration_id": 15368 },
+          { "context": "test (ubuntu-latest, node 24)", "integration_id": 15368 },
+          { "context": "test (windows-latest, node 22)", "integration_id": 15368 },
+          { "context": "test (windows-latest, node 24)", "integration_id": 15368 },
+          { "context": "npm pack and clean install", "integration_id": 15368 },
+          { "context": "secret scan", "integration_id": 15368 },
+          { "context": "Tests with a coverage floor", "integration_id": 15368 },
+          { "context": "Docs site builds from sources", "integration_id": 15368 },
+          { "context": "Reproduce the proof pack (tests, fuzzing, forged-record audit)", "integration_id": 15368 },
+          { "context": "Zero runtime dependencies", "integration_id": 15368 },
+          { "context": "Lint the workflows (actionlint, zizmor)", "integration_id": 15368 },
+          { "context": "Dependency review", "integration_id": 15368 },
+          { "context": "analyze (javascript-typescript)", "integration_id": 15368 },
+          { "context": "analyze (actions)", "integration_id": 15368 }
+        ]
+      }
+    }
+  ]
+}

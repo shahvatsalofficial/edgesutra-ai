@@ -2,7 +2,19 @@
 
 ## Unreleased
 
+### Release and supply chain
+- The release workflow builds, attests, publishes to npm and creates the GitHub Release from one tag, with `SHA256SUMS`, a CycloneDX SBOM and artifact attestations. It no longer installs an unpinned `npm@latest`.
+- npm has had no release since 0.2.0: the 0.2.1 and 0.2.2 publish runs failed with `E404`.
+
+### Added (CI)
+- PR title check, commit-SHA pin check for Actions, seeded property and fuzz tests, `security.txt` on the docs site and a ruleset file that records branch protection.
+
+### Changed (CI)
+- CODEOWNERS is `@vatsalshah-ai`; setup-node 7.2.0 and codeql-action 4.39.6; the clean-install check installs the packed tarball offline.
+
 ### Fixed
+- Unused imports and an ambiguous condition reported by CodeQL.
+- A `installedRuntimes` value that is not a list no longer crashes `check`, and a string can no longer match the runtime id by substring.
 - File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
 
 ### Added
