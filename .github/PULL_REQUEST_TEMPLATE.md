@@ -9,3 +9,7 @@
 ## Security / licensing / privacy review
 
 ## Documentation and status updates
+
+## Required reviewers
+
+vatsalshah-ai (requested automatically through CODEOWNERS; green checks gate the merge)
