@@ -19,9 +19,14 @@
 - File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
 
 ### Added
+- Brand kit in `assets/brand/`; logo in the README, docs site and HTML reports; favicons, web manifest and social-card metadata.
+- `brand/` page with downloads (deterministic zip), colours with computed contrast ratios and usage rules.
+- `scripts/check-brand.mjs` (safe SVGs, required files, page references, AA theme colours), run by `npm test` and CI.
 - Workflows: CodeQL (JavaScript and Actions), Quality (coverage floor, docs build, proof pack), Security (dependency review, zero-dependency gate, actionlint, zizmor), OpenSSF Scorecard; weekly Dependabot for Actions; CODEOWNERS.
 
 ### Changed
+- Docs site and HTML report colours follow the brand tokens in light and dark; header, sidebar, footer and button tap targets are at least 44 px.
+- The npm package now includes the two brand SVGs that HTML reports inline.
 - Workflow tokens narrowed to per-job permissions; checkouts no longer persist credentials.
 - `main` is protected: changes land through pull requests with required checks.
 

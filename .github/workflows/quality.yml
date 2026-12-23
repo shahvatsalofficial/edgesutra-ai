@@ -39,7 +39,8 @@ jobs:
           node-version: '24'
       # Output embeds live benchmark timings, so build and check links instead of diffing.
       - run: node documents/build.mjs
-      - run: node --test tests/docs.test.mjs
+      - run: node scripts/check-brand.mjs
+      - run: node --test tests/docs.test.mjs tests/brand.test.mjs
 
   proof:
     name: Reproduce the proof pack (tests, fuzzing, forged-record audit)

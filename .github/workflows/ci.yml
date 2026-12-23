@@ -36,6 +36,8 @@ jobs:
         run: npm run check:explain
       - name: CLI reference matches the command metadata
         run: npm run check:cli-docs
+      - name: Brand assets, pages and theme contrast
+        run: node scripts/check-brand.mjs
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

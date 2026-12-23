@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.onnx binary
+# Brand kit files are copies of the source of truth; never normalise them.
+assets/brand/** -text
+documents/html/brand/** -text
+*.zip binary

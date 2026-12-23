@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shahvatsalofficial/edgesutra-ai/main/assets/brand/svg/logo-horizontal-dark.svg">
+    <img src="https://raw.githubusercontent.com/shahvatsalofficial/edgesutra-ai/main/assets/brand/svg/logo-horizontal-light.svg" alt="EdgeSutra AI" width="180">
+  </picture>
+</p>
+
 # EdgeSutra AI
 
 **Measure on devices. Prove every trade-off.**
@@ -6,7 +13,7 @@ An evidence-first edge-AI compatibility, quantization-planning and benchmark-aud
 [![CI](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/codeql.yml) [![Quality](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/quality.yml) [![Security](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/security.yml/badge.svg)](https://github.com/shahvatsalofficial/edgesutra-ai/actions/workflows/security.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/edgesutra-ai/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/edgesutra-ai)
 [![npm](https://img.shields.io/npm/v/edgesutra-ai)](https://www.npmjs.com/package/edgesutra-ai)
-[![Docs](https://img.shields.io/badge/docs-github.io-0b6a7a)](https://shahvatsalofficial.github.io/edgesutra-ai/)
+[![Docs](https://img.shields.io/badge/docs-github.io-A8281C)](https://shahvatsalofficial.github.io/edgesutra-ai/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-green)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
@@ -136,6 +143,10 @@ P1 real ONNX Runtime CPU smoke inference → P2 isolated quantization with quali
 git clone https://github.com/shahvatsalofficial/edgesutra-ai && cd edgesutra-ai
 npm test && npm run demo && npm run audit
 ```
+
+## Brand
+
+Logos, colours and usage rules: [brand page](https://shahvatsalofficial.github.io/edgesutra-ai/brand/) · source files in [`assets/brand/`](https://github.com/shahvatsalofficial/edgesutra-ai/tree/main/assets/brand).
 
 ## Citation
 
