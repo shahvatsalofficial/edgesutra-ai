@@ -1,4 +1,5 @@
 import { sha256, sealed, readRegular } from './util.mjs';
+import { EsError } from './errors.mjs';
 
 // Bounded wire-format reader. This extracts metadata ONLY, not ONNX semantic validation.
 function varint(buf,start,stop){let x=0n,s=0n,i=start;for(let k=0;k<10;k++){
@@ -26,4 +27,4 @@ export function inspectOnnxBuffer(buf){if(!Buffer.isBuffer(buf)||buf.length<3)th
  const ops=[...new Set(nodes.map(n=>(n.domain?`${n.domain}::`:'')+n.opType))].sort();
  return {format:'onnx',fileBytes:buf.length,operators:ops,nodeCount:nodes.length,opsets,inspection:'protobuf-metadata-only',runtimeExecution:'not_run',semanticValidation:'not_run'};
 }
-export async function inspectOnnx(file){const buf=readRegular(file,32*1024*1024,'Unsafe or over-limit ONNX inspection input');const info=inspectOnnxBuffer(buf);return sealed({schemaVersion:1,kind:'model-inspection',id:String(file).split(/[/\\]/).pop(),sourceFile:String(file).split(/[/\\]/).pop(),sha256:sha256(buf),...info});}
+export async function inspectOnnx(file){const buf=readRegular(file,32*1024*1024,'Unsafe or over-limit ONNX inspection input');let info;try{info=inspectOnnxBuffer(buf);}catch(e){if(e instanceof TypeError||e instanceof RangeError)throw e;throw new EsError('ES-E2005',e.message);}return sealed({schemaVersion:1,kind:'model-inspection',id:String(file).split(/[/\\]/).pop(),sourceFile:String(file).split(/[/\\]/).pop(),sha256:sha256(buf),...info});}

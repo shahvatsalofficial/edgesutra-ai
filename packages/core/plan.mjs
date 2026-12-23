@@ -1,8 +1,8 @@
 import {assert,isNonEmpty,sealed,integrity} from './util.mjs';
 export function makePlan(model,device,runtime,compatibility,settings={}){
- assert(model && isNonEmpty(model.id) && model.schemaVersion===1,'Invalid model manifest');
- assert(device && isNonEmpty(device.id) && runtime && isNonEmpty(runtime.id),'Invalid device/runtime manifest');
- assert(['int8','float16'].includes(settings.targetPrecision||'int8'),'Unsupported proposed target precision');
+ assert(model && isNonEmpty(model.id) && model.schemaVersion===1,'Invalid model manifest','ES-E2004');
+ assert(device && isNonEmpty(device.id) && runtime && isNonEmpty(runtime.id),'Invalid device/runtime manifest','ES-E2004');
+ assert(['int8','float16'].includes(settings.targetPrecision||'int8'),'Unsupported proposed target precision','ES-E3002');
  const targetPrecision=settings.targetPrecision||'int8';
  return sealed({schemaVersion:1,kind:'conversion-plan',modelId:model.id,deviceId:device.id,runtimeId:runtime.id,requestedPrecision:targetPrecision,sourceManifestHash:integrity(model),targetManifestHash:integrity(device),runtimeManifestHash:integrity(runtime),compatibilityStatus:compatibility.status,stages:[
  {action:'validate-export',status:'PLANNED',description:'Inspect actual model graph with format-specific converter; manifest alone is insufficient'},

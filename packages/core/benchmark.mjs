@@ -17,7 +17,7 @@ function timing(model,inputs,runs,iterations){
  const ordered=[...wall].sort((a,b)=>a-b);return {wallClock:{unit:'ms',samples:wall,mean:wall.reduce((a,b)=>a+b,0)/runs,p50:pctl(ordered,.5),p95:pctl(ordered,.95),min:ordered[0],max:ordered.at(-1)},cpu:{unit:'process-cpu-ms',samples:cpu},memory:{unit:'process-rss-bytes-after-run',samples:rss,notPeak:true}};
 }
 export function benchmarkToy({runs=7,iterations=80,inputs=16}={}){
- assert(Number.isInteger(runs)&&runs>=2&&runs<=100,'runs must be 2..100');assert(Number.isInteger(iterations)&&iterations>=1&&iterations<=10000,'iterations must be 1..10000');assert(Number.isInteger(inputs)&&inputs>=2&&inputs<=100,'inputs must be 2..100');
+ assert(Number.isInteger(runs)&&runs>=2&&runs<=100,'runs must be 2..100','ES-E3001');assert(Number.isInteger(iterations)&&iterations>=1&&iterations<=10000,'iterations must be 1..10000','ES-E3001');assert(Number.isInteger(inputs)&&inputs>=2&&inputs<=100,'inputs must be 2..100','ES-E3001');
  const base=toyModel(),candidate=quantizeToy(base),data=dataset(inputs),ref=data.map(x=>inferToy(base,x)),out=data.map(x=>inferToy(candidate,x));
  let n=0,sum=0,max=0,good=0;for(let i=0;i<data.length;i++){let norm=0;for(let j=0;j<ref[i].length;j++){const err=Math.abs(ref[i][j]-out[i][j]);sum+=err;max=Math.max(max,err);n++;norm+=err;}if(norm/ref[i].length<=.001)good++;}
  const a=timing(base,data,runs,iterations),b=timing(candidate,data,runs,iterations);
@@ -26,7 +26,8 @@ export function benchmarkToy({runs=7,iterations=80,inputs=16}={}){
  return sealed({schemaVersion:1,kind:'toy-benchmark',status:'HOST_ONLY_TEST',recordedAt:new Date().toISOString(),host:{id:`host-${sha256(os.hostname()).slice(0,10)}-${process.platform}-${process.arch}`,platform:process.platform,architecture:process.arch,nodeVersion:process.version,logicalCores:os.cpus().length},targetDevice:{status:'NOT_TESTED',note:'This demo executes a tiny JavaScript model on the current host CPU, not an edge runtime or physical target device.'},runtime:'nodejs-toy-js',runs,workload,baseline:baseMetric,candidate:quantMetric,quality:{metric:'elementwise-absolute-error',reference:'toy float32',meanAbsoluteError:sum/n,maxAbsoluteError:max,examplesBelowMeanError001:good,totalExamples:inputs},measurements:{energyWh:{status:'NOT_MEASURED'},carbonGrams:{status:'NOT_MEASURED'},peakMemoryBytes:{status:'NOT_MEASURED'},targetLatency:{status:'NOT_MEASURED'}},limitations:['Small synthetic dense layer, not ONNX/LiteRT/CoreML/ExecuTorch execution','Process RSS is after-run and not model-exclusive or peak usage','Wall-clock timings do not establish energy, speed on a target device or optimized performance']});
 }
 export function compareBenchmarks(baseline,candidate){
- assert(baseline?.kind==='toy-benchmark'&&candidate?.kind==='toy-benchmark','Both reports must be toy benchmarks');
+ assert(baseline?.kind==='toy-benchmark'&&candidate?.kind==='toy-benchmark','Both reports must be toy benchmarks','ES-E2007');
+ assert([baseline,candidate].every(r=>r.workload&&r.host&&r.quality&&r.candidate?.timing?.wallClock),'Benchmark report is missing required sections','ES-E2007');
  const same=baseline.workload.inputHash===candidate.workload.inputHash && baseline.workload.modelHash===candidate.workload.modelHash && baseline.workload.iterationsPerRun===candidate.workload.iterationsPerRun && baseline.host.id===candidate.host.id && baseline.runtime===candidate.runtime;
  if(!same)return sealed({schemaVersion:1,kind:'benchmark-comparison',status:'NOT_COMPARABLE',reason:'Different inputs/model/iterations/host/runtime; host IDs are coarse and further environmental checks are still needed',performanceChangePercent:null});
  const p0=baseline.candidate.timing.wallClock.p50,p1=candidate.candidate.timing.wallClock.p50;

@@ -5,9 +5,9 @@ import crypto from 'node:crypto';
 import {assert,readRegular} from '../core/util.mjs';
 const safeEq=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y);};
 export async function startServer({reports,token,port=0}={}){
- assert(typeof token==='string'&&token.length>=16,'A bearer token of at least 16 characters is required');
- assert(Number.isInteger(port)&&port>=0&&port<65536,'Invalid port');
- const root=fs.realpathSync(reports);assert(fs.statSync(root).isDirectory(),'Reports folder must exist');
+ assert(typeof token==='string'&&token.length>=16,'A bearer token of at least 16 characters is required','ES-E3005');
+ assert(Number.isInteger(port)&&port>=0&&port<65536,'Invalid port','ES-E3005');
+ const root=fs.realpathSync(reports);assert(fs.statSync(root).isDirectory(),'Reports folder must exist','ES-E3005');
  const server=http.createServer((req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'");
   const fail=(status,msg)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify({error:msg}));};

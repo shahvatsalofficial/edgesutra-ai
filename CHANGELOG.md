@@ -2,7 +2,20 @@
 
 ## Unreleased
 
+### Added (CLI)
+- `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
+- Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.
+- `edgesutra help <command>` with examples and exit codes; "did you mean" for mistyped commands, options and ids.
+- CLI reference generated from command metadata: [docs/CLI.md](docs/CLI.md) and a Pages page. New checks: `npm run check:explain`, `check:cli-docs`, `check:coverage`.
+- Command registry: one module per command under `packages/cli/commands/`.
+
+### Changed (CLI)
+- Unknown options are now rejected with exit code 2; before, some commands ignored them.
+- An unknown command prints an error with a suggestion instead of the whole help text.
+- Error messages now start `EdgeSutra error [ES-E####]:` and include cause and fix lines.
+
 ### Fixed
+- `docs/INSTALL_AND_SERVE.md` named the wrong token variable, length and report route for `serve`; `llms.txt` said Node.js 20+.
 - File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
 
 ### Added

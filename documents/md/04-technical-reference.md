@@ -3,6 +3,8 @@
 ## CLI
 ```
 edgesutra doctor|profile|version
+edgesutra help      [command]
+edgesutra explain   [ES-id]
 edgesutra inspect   --input model.onnx [--out file]
 edgesutra check     --model f --device f --runtime f [--out file]
 edgesutra plan      --model f --device f --runtime f [--precision int8|float16] [--out file]
@@ -14,6 +16,8 @@ edgesutra audit     --out dir [--model f --device f --runtime f | --onnx model.o
 edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
 edgesutra serve     --reports dir [--port 8847]   # env EDGESUTRA_BEARER_TOKEN (≥16 chars)
 ```
+
+Every command accepts `--json`, `--quiet`, `--verbose` and `--help`. Options, error codes and finding ids are listed in the [CLI reference](15-cli-reference.md).
 
 ## Exit codes
 | Code | Meaning |

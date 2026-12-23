@@ -24,6 +24,7 @@ jobs:
           node-version: '24'
       # Floors sit a few points under the measured values; raise them as coverage grows.
       - run: node --test --experimental-test-coverage --test-coverage-include="packages/**" --test-coverage-lines=92 --test-coverage-branches=82 --test-coverage-functions=92 tests/*.test.mjs
+      - run: npm run check:coverage
 
   docs:
     name: Docs site builds from sources

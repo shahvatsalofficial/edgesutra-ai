@@ -1,9 +1,10 @@
 import {assert,isNonEmpty,isNonNeg,sealed} from './util.mjs';
 export function validateManifest(model, device, runtime){
- assert(model && model.schemaVersion===1 && isNonEmpty(model.id) && isNonEmpty(model.format) && Array.isArray(model.operators) && model.operators.every(isNonEmpty), 'Model manifest must include id, format and declared operators');
- assert(device && device.schemaVersion===1 && isNonEmpty(device.id) && isNonEmpty(device.architecture) && isNonNeg(device.availableMemoryMB), 'Device manifest missing architecture or availableMemoryMB');
- assert(runtime && runtime.schemaVersion===1 && isNonEmpty(runtime.id) && Array.isArray(runtime.formats) && Array.isArray(runtime.operators) && Array.isArray(runtime.precisions), 'Runtime capabilities missing required arrays');
- if(model.requiredMemoryMB!==undefined) assert(isNonNeg(model.requiredMemoryMB),'Invalid model requiredMemoryMB');
+ assert(model && model.schemaVersion===1 && isNonEmpty(model.id) && isNonEmpty(model.format) && Array.isArray(model.operators) && model.operators.every(isNonEmpty), 'Model manifest must include id, format and declared operators','ES-E2004');
+ assert(device && device.schemaVersion===1 && isNonEmpty(device.id) && isNonEmpty(device.architecture) && isNonNeg(device.availableMemoryMB), 'Device manifest missing architecture or availableMemoryMB','ES-E2004');
+ assert(device.installedRuntimes===undefined||Array.isArray(device.installedRuntimes),'Invalid device installedRuntimes','ES-E2004');
+ assert(runtime && runtime.schemaVersion===1 && isNonEmpty(runtime.id) && Array.isArray(runtime.formats) && Array.isArray(runtime.operators) && Array.isArray(runtime.precisions), 'Runtime capabilities missing required arrays','ES-E2004');
+ if(model.requiredMemoryMB!==undefined) assert(isNonNeg(model.requiredMemoryMB),'Invalid model requiredMemoryMB','ES-E2004');
 }
 export function checkCompatibility(model,device,runtime){
  validateManifest(model,device,runtime);

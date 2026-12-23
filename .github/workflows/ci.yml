@@ -32,6 +32,10 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Unit, integration and security tests
         run: npm test
+      - name: Every finding id and error code is explained and documented
+        run: npm run check:explain
+      - name: CLI reference matches the command metadata
+        run: npm run check:cli-docs
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

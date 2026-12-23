@@ -14,6 +14,9 @@
 | Project-local skill installer | Working for listed path conventions | Native IDE loading not independently verified; symlink-refusal tests skip on hosts that forbid symlinks |
 | Local read-only authenticated report server | Working locally | 127.0.0.1 only, not enterprise-ready |
 | Audit report (JSON + MD + HTML + SHA256SUMS) | Working locally | `edgesutra audit`; verdict BLOCKED or REVIEW_REQUIRED only |
+| CLI `--json`, `--quiet`, `--verbose`, `NO_COLOR`, per-command help, "did you mean" | Working locally (unreleased) | `tests/cli-ux.test.mjs` |
+| Stable error codes and `edgesutra explain` | Working locally (unreleased) | Checked by `npm run check:explain`; explain text is guidance, not evidence |
+| Regression exit code for `compare` | **Planned** | No regression threshold exists; `compare` never exits 1 |
 | CI workflows Windows/macOS/Linux | Configured and run on GitHub | See Actions history; macOS runs Node 22 only |
 | Full ONNX Runtime/LiteRT/ExecuTorch/Core ML | **Planned** | Requires official adapters and tests |
 | Physical target-device inference | **NOT_TESTED** | Explicit device, runtime and model evidence required |

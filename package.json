@@ -24,7 +24,12 @@
     "validate": "node packages/cli/index.mjs check --model fixtures/model-compatible.json --device fixtures/device-cpu.json --runtime fixtures/runtime-toy.json",
     "pack:check": "npm pack --dry-run",
     "proof": "node scripts/proof.mjs",
-    "docs": "node documents/build.mjs"
+    "docs": "node documents/build.mjs",
+    "docs:cli": "node scripts/gen-cli-docs.mjs",
+    "check:explain": "node scripts/check-explain.mjs",
+    "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
+    "test:cli-ux": "node --test tests/cli-ux.test.mjs",
+    "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {

@@ -39,7 +39,37 @@ npx edgesutra-ai audit --out ./edge-audit --onnx path/to/model.onnx
 
 Exit codes: `0` ok · `1` blocked/incompatible · `2` invalid input or tool error (CI-friendly).
 
-### Other commands
+## CLI reference
+
+```bash
+edgesutra help check                      # options, examples and exit codes for one command
+edgesutra explain ES-COMPAT-OPERATORS     # meaning, why it matters, fix, what is NOT proven
+edgesutra check --model m.json --device d.json --runtime r.json --json
+```
+
+Global options work with every command: `--json` (exactly one JSON object on stdout, errors included), `--quiet` (exit code only), `--verbose` (diagnostics on stderr) and `--help`. `NO_COLOR` turns colour off; piped output never has it. A mistyped command or option gets a "did you mean" hint.
+
+Errors carry a stable code, a cause and a fix:
+
+```text
+EdgeSutra error [ES-E1001]: Unknown command: audti
+  Did you mean "audit"?
+  Cause: The first argument is not a command this version provides.
+  Fix:   Run "edgesutra help" to list commands.
+  More:  edgesutra explain ES-E1001
+```
+
+### Exit codes
+
+| Code | Meaning | Commands |
+|---|---|---|
+| `0` | Success, including a `REVIEW_REQUIRED` verdict | all |
+| `1` | Blocked or incompatible | `audit`, `check` |
+| `2` | Invalid input, failed integrity check or tool error | all |
+
+Full list of options, error codes and finding ids: [docs/CLI.md](docs/CLI.md).
+
+### Commands
 
 | Command | What it does | Evidence tier |
 |---|---|---|
@@ -52,6 +82,9 @@ Exit codes: `0` ok · `1` blocked/incompatible · `2` invalid input or tool erro
 | `verify` / `render` | Recompute SHA-256 integrity; render MD/HTML | integrity |
 | `install --ide …` | Copy 20 skills into a project (never overwrites) | n/a |
 | `serve` | Read-only, bearer-token, 127.0.0.1-only report server | n/a |
+| `doctor` | List what this installation can and cannot do | n/a |
+| `explain` | Explain a finding id or error code | n/a |
+| `help` / `version` | Help with examples; version | n/a |
 
 ## What is and is not proven
 
