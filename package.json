@@ -24,7 +24,8 @@
     "validate": "node packages/cli/index.mjs check --model fixtures/model-compatible.json --device fixtures/device-cpu.json --runtime fixtures/runtime-toy.json",
     "pack:check": "npm pack --dry-run",
     "proof": "node scripts/proof.mjs",
-    "docs": "node documents/build.mjs"
+    "docs": "node documents/build.mjs",
+    "check:brand": "node scripts/check-brand.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
@@ -56,6 +57,8 @@
   ],
   "files": [
     "packages",
+    "assets/brand/svg/logo-horizontal-light.svg",
+    "assets/brand/svg/favicon.svg",
     "skills",
     "agents",
     ".claude/agents",

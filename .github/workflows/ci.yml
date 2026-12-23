@@ -32,6 +32,8 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Unit, integration and security tests
         run: npm test
+      - name: Brand assets, pages and theme contrast
+        run: node scripts/check-brand.mjs
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

@@ -3,6 +3,7 @@
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     try { localStorage.setItem('es-theme', t); } catch (e) { /* ignore */ }
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'dark' ? '#170B09' : '#FFF9F7');
     var b = document.getElementById('theme-btn');
     if (b) { b.setAttribute('aria-pressed', t === 'dark'); b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
   }
