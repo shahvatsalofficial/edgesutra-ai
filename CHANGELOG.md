@@ -4,6 +4,7 @@
 
 ### Added
 - Device examples gallery in `devices/` (Raspberry Pi 5, Jetson Orin Nano, Pixel 10, Copilot+ NPU class, ESP32-S3). Numbers are as declared by vendor with a cited spec sheet. Checks: `npm run check:devices`, `npm run audit:devices`. CLI: `edgesutra devices`. Pages gallery and fleet-matrix demo from `npm run docs`.
+- Single-file executables for Windows (`edgesutra-win-x64.exe`) and Linux (`edgesutra-linux-x64`) built with Node SEA. Fixtures, schemas, rules, skills and brand SVGs are embedded assets. Build-only tools `esbuild` and `postject` are pinned and are not shipped. CI workflow: `.github/workflows/binaries.yml` (`workflow_call`).
 
 ### Added (skills)
 - Skill linter (`npm run lint:skills`), offline golden-prompt evals (`npm run eval:skills`) and an IDE file-presence check (`npm run check:ide-files`).

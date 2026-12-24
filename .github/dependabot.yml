@@ -10,3 +10,9 @@ updates:
       # init, analyze and upload-sarif fail when their versions differ.
       codeql-action:
         patterns: ['github/codeql-action*']
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

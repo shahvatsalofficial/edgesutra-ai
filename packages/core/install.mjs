@@ -6,8 +6,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 import {assert,readJson,readRegular,sha256} from './util.mjs';
 import {VERSION} from './version.mjs';
+import {bundledBytes,bundledJson,isSea} from './bundled.mjs';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const SKILLS=path.resolve(HERE,'../../skills');
@@ -25,7 +27,35 @@ const join=(root,rel)=>path.join(root,...rel.split('/'));
 const lstat=file=>{try{return fs.lstatSync(file);}catch(e){if(e.code==='ENOENT'||e.code==='ENOTDIR')return null;throw e;}};
 
 // ---------- source ----------
+function seaAssetKeys(){
+ const sea=createRequire(import.meta.url)('node:sea');
+ if(typeof sea.getAssetKeys==='function')return sea.getAssetKeys();
+ const list=JSON.parse(sea.getAsset('sea-index.json','utf8'));
+ assert(Array.isArray(list)&&list.every(k=>typeof k==='string'),'SEA asset index is invalid','ES-E9999');
+ return list;
+}
+function sourceFilesFromSea(){
+ const skills=[],files=new Map(),dirs=new Set();
+ for(const key of seaAssetKeys().filter(k=>k.startsWith('skills/')).sort()){
+  const rel=key.slice('skills/'.length);
+  const parts=rel.split('/');
+  const top=parts[0];
+  if(!top.startsWith('edgesutra-')||!SEGMENT.test(top))continue;
+  assert(parts.every(p=>SEGMENT.test(p)),`Unsafe source entry: ${rel}`,'ES-E9999');
+  dirs.add(top);
+  if(parts.at(-1)==='evals.json')continue;
+  const data=bundledBytes(key);
+  assert(data.length<=MAX_FILE,`Unsafe source file: ${rel}`,'ES-E9999');
+  files.set(rel,data);
+ }
+ for(const name of [...dirs].sort()){
+  if(name!==SHARED&&files.has(`${name}/SKILL.md`))skills.push(name);
+ }
+ assert(skills.length>0,'Source skills missing','ES-E9999');
+ return {skills,files};
+}
 function sourceFiles(source){
+ if(source===SKILLS&&isSea())return sourceFilesFromSea();
  const skills=[],files=new Map();
  const walk=rel=>{
   for(const d of fs.readdirSync(join(source,rel),{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1)){
@@ -187,7 +217,7 @@ export function updateSkills(ide,project,{dryRun=false,force=false,source=SKILLS
  const tracked={...record.installs[ide]?.files};
  const plan={write:[],remove:[],files:{}},written=[],updated=[],removed=[],kept=[],skipped=[],edited=[];
  // Releases up to 0.2.2 kept no record. Adopt their files only when the content is exactly what was shipped.
- const known=legacy??readJson(LEGACY);
+ const known=legacy??(isSea()?bundledJson('packages/core/legacy-skills.json'):readJson(LEGACY));
  if(!record.installs[ide])for(const [name,hash] of Object.entries(known)){
   const rel=`${TARGETS[ide]}/${name}`;
   if(desired.has(rel)&&currentHash(root,rel)===hash)tracked[rel]=hash;

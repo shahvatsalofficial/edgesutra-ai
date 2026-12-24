@@ -1,6 +1,6 @@
 # Installation and local report service
 
-No global installs required. Node.js >=22 is required. `npm test`, `npm run demo`. For project-local skills: `node packages/cli/index.mjs install --ide claude --project /some/checked-out/repository`. Check the requested IDE conventions and permissions first.
+Windows first: download `edgesutra-win-x64.exe`, check `Get-FileHash .\edgesutra-win-x64.exe -Algorithm SHA256` against `SHA256SUMS`, then run `.\edgesutra-win-x64.exe audit --out .\edge-audit`. Linux uses `edgesutra-linux-x64`. The single-file executable embeds Node.js. npm users still need Node.js >=22: `npx edgesutra-ai audit --out ./edge-audit`. No global installs required for the npm path. `npm test`, `npm run demo`. For project-local skills: `node packages/cli/index.mjs install --ide claude --project /some/checked-out/repository`. Check the requested IDE conventions and permissions first.
 
 ## Finding your way around the CLI
 

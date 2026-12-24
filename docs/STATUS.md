@@ -20,6 +20,7 @@
 | Device examples gallery with provenance | Working locally (unreleased) | `devices/`; `check-devices` and `audit-devices`; numbers as declared by vendor; nothing probed |
 | Regression exit code for `compare` | **Planned** | No regression threshold exists; `compare` never exits 1 |
 | CI workflows Windows/macOS/Linux | Configured and run on GitHub | See Actions history; macOS runs Node 22 only |
+| Single-file executable (Windows and Linux, Node SEA) | Working locally on Windows; Linux is a CI job | Embeds Node; fixtures/schemas/rules are SEA assets. `esbuild` and `postject` are build-only. Attestation runs only when `binaries.yml` is called with `attest: true`. |
 | Full ONNX Runtime/LiteRT/ExecuTorch/Core ML | **Planned** | Requires official adapters and tests |
 | Physical target-device inference | **NOT_TESTED** | Explicit device, runtime and model evidence required |
 | Energy/thermal/battery measurements | **NOT_MEASURED** | Sensor integrations planned |

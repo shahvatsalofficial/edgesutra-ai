@@ -36,7 +36,15 @@
     "lint:skills": "node scripts/lint-skills.mjs",
     "eval:skills": "node scripts/eval-skills.mjs",
     "check:ide-files": "node scripts/check-ide-files.mjs",
-    "test:install": "node --test tests/install-update.test.mjs"
+    "test:install": "node --test tests/install-update.test.mjs",
+    "build:sea": "node scripts/build-sea.mjs",
+    "smoke:binary": "node scripts/smoke-binary.mjs",
+    "check:binaries-workflow": "node scripts/check-binary-workflow.mjs",
+    "test:binary": "node scripts/smoke-binary.mjs dist/edgesutra-win-x64.exe"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "postject": "1.0.0-alpha.6"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
