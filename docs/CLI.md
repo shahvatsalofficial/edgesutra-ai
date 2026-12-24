@@ -25,6 +25,8 @@ Colour is used only on a terminal that supports it. Set `NO_COLOR` to any non-em
 | `plan` | Success | - | Invalid input or tool error |
 | `benchmark` | Success | - | Invalid input or tool error |
 | `compare` | Success | - | Invalid input or tool error |
+| `card` | Success | - | Invalid input or tool error |
+| `badge` | Success | - | Invalid input or tool error |
 | `profile` | Success | - | Invalid input or tool error |
 | `devices` | Success | - | Unknown device, invalid gallery or tool error |
 | `doctor` | Success | - | Invalid input or tool error |
@@ -172,6 +174,47 @@ Examples:
 
 ```bash
 edgesutra compare --baseline old.json --candidate new.json
+```
+
+### card
+
+Make a share-safe 1200x630 result card (SVG and PNG) from a report bundle.
+
+```text
+edgesutra card <bundle> [--out directory] [--theme light|dark|both] [--name text] [--device-name text]
+```
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--out <directory>` | no | Where to write the card files (default edgesutra-card) |
+| `--theme <light\|dark\|both>` | no | Colour theme (default both) |
+| `--name <text>` | no | Model name to show |
+| `--device-name <text>` | no | Device name to show |
+
+Examples:
+
+```bash
+edgesutra card ./edge-audit
+edgesutra card ./edge-audit --theme dark --device-name Raspberry-Pi-5
+```
+
+### badge
+
+Write a static README badge that states the evidence tier of an audited model.
+
+```text
+edgesutra badge <bundle> [--out file] [--device-name text]
+```
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--out <file>` | no | SVG file to write (default edge-badge.svg) |
+| `--device-name <text>` | no | Device name to show |
+
+Examples:
+
+```bash
+edgesutra badge ./edge-audit --device-name Raspberry-Pi-5
 ```
 
 ### profile

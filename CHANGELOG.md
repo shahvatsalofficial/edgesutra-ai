@@ -17,6 +17,11 @@
 - TypeScript declarations in `types/`, generated from JSDoc. Checks: `npm run typecheck`, `check:types`, `check:api`, `check:deps`.
 - Semver policy for this surface is in [docs/API.md](docs/API.md). The recorded surface is `api/edgesutra.api.json`.
 
+### Added (share kit)
+- `edgesutra card` writes a share-safe 1200×630 SVG and PNG (light and dark) from a report bundle. Paths, host names, secrets and claim words are kept off the image.
+- `edgesutra badge` writes a static README badge that states the evidence tier and never says pass, ready or compatible for a `NOT_RUN` result.
+- Try page, results gallery at `/results/`, launch drafts in `docs/launch/`, and checks `check:gallery`, `check:launch`, `check:no-social`. Drafts are never posted. Device examples stay at `/gallery/`.
+
 ### Added (CLI)
 - `edgesutra init`: six plain-language questions, or `--yes --model` for CI, writes manifests, `edgesutra.config.json`, a README snippet and an optional workflow. Never overwrites without `--force`; `--dry-run` writes nothing; `..` in `--dir` is rejected.
 - `edgesutra completion powershell|bash|zsh`: scripts generated from the command registry.

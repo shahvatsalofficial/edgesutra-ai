@@ -187,6 +187,7 @@
     "type:RenderFormat": "\"md\" | \"html\"",
     "type:EdgeSutraError": "Error & {\n    name: \"EsError\"",
     "schema:compatibility.schema.json": "present",
-    "schema:device.schema.json": "present"
+    "schema:device.schema.json": "present",
+    "schema:gallery.schema.json": "present"
   }
 }

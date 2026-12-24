@@ -12,6 +12,9 @@ coverage/
 audit-out/
 dist/
 dist-test*/
+card-out/
+edgesutra-card/
+test-results/
 smoke/
 .remember/
 dist/

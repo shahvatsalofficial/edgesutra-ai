@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       # Floors sit a few points under the measured values; raise them as coverage grows.
+      - run: node documents/build.mjs
       - run: node --test --experimental-test-coverage --test-coverage-include="packages/**" --test-coverage-lines=92 --test-coverage-branches=82 --test-coverage-functions=92 tests/*.test.mjs
       - run: npm run check:coverage
       - run: npm run check:api-coverage
@@ -44,7 +45,38 @@ jobs:
       - run: node documents/build.mjs
       - run: node scripts/check-brand.mjs
       - run: node scripts/check-devices.mjs
-      - run: node --test tests/docs.test.mjs tests/brand.test.mjs tests/devices.test.mjs
+      - run: node scripts/check-gallery.mjs
+      - run: node scripts/check-launch.mjs
+      - run: node scripts/check-no-social.mjs
+      - run: node --test tests/docs.test.mjs tests/brand.test.mjs tests/devices.test.mjs tests/share.test.mjs tests/launch-gallery.test.mjs
+
+  browser:
+    name: Try page offline (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: node documents/build.mjs
+      - name: Install pinned Playwright and axe-core (test tools only; package.json stays empty)
+        run: npm install --no-save --no-package-lock playwright@1.66.1 axe-core@4.11.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - run: node --test tests/try-page.test.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: try-page-${{ matrix.os }}
+          path: test-results
+          retention-days: 14
 
   proof:
     name: Reproduce the proof pack (tests, fuzzing, forged-record audit)

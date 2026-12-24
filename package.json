@@ -60,7 +60,10 @@
     "check:deps": "node scripts/check-dependencies.mjs",
     "test:api": "node --test tests/api.test.mjs tests/api-checks.test.mjs",
     "test:ts-consumer": "tsc -p tests/ts-consumer --pretty false",
-    "check:api-coverage": "node --test --experimental-test-coverage --test-coverage-include=packages/api/** --test-coverage-include=scripts/build-types.mjs --test-coverage-include=scripts/check-api-report.mjs --test-coverage-include=scripts/check-dependencies.mjs --test-coverage-include=scripts/lib/args.mjs --test-coverage-lines=90 --test-coverage-branches=80 tests/api.test.mjs tests/api-checks.test.mjs"
+    "check:api-coverage": "node --test --experimental-test-coverage --test-coverage-include=packages/api/** --test-coverage-include=scripts/build-types.mjs --test-coverage-include=scripts/check-api-report.mjs --test-coverage-include=scripts/check-dependencies.mjs --test-coverage-include=scripts/lib/args.mjs --test-coverage-lines=90 --test-coverage-branches=80 tests/api.test.mjs tests/api-checks.test.mjs",
+    "check:gallery": "node scripts/check-gallery.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "check:no-social": "node scripts/check-no-social.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
@@ -95,7 +98,10 @@
     "types",
     "api",
     "assets/brand/svg/logo-horizontal-light.svg",
+    "assets/brand/svg/logo-horizontal-dark.svg",
     "assets/brand/svg/favicon.svg",
+    "assets/brand/png/logo-horizontal-light-600.png",
+    "assets/brand/png/logo-horizontal-dark-600.png",
     "skills",
     "scripts/lint-skills.mjs",
     "scripts/eval-skills.mjs",

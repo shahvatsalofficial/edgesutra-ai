@@ -180,3 +180,10 @@ html,body{overflow-x:clip}
 .tiles,.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.swatches{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .tile{margin:0;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-align:center}.tile span{display:grid;place-items:center;height:130px;padding:14px;border-radius:8px}.tile img{max-height:100px;width:auto;max-width:100%}.tile figcaption{font-size:.82rem}
 .sw{display:grid;gap:4px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.sw i{display:block;height:56px;border-radius:8px;border:1px solid var(--border-strong)}.sw code{justify-self:start}
+/* ---------- try and gallery ---------- */
+.try{margin:20px 0;padding:22px;border:2px dashed var(--border-strong);border-radius:18px;background:var(--surface);display:flex;flex-wrap:wrap;gap:12px;align-items:center}.try.over{border-color:var(--brand);background:var(--brand-soft)}.try input[type=file]{max-width:100%}.try p{margin:0;width:100%;color:var(--muted)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:16px 0}.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
+#card{margin:12px 0;border:1px solid var(--border);border-radius:16px;overflow:hidden}#card svg{display:block;width:100%;height:auto}
+#share-text{display:block;width:100%;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
+#result label{font-weight:700}#error{color:var(--bad);font-weight:700}.empty{padding:16px;border:1px dashed var(--border-strong);border-radius:14px}
+.prose .btn, #result .btn, .try .btn{min-height:44px}

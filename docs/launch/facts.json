@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "repo": "https://github.com/shahvatsalofficial/edgesutra-ai",
+  "facts": [
+    {"id": "version", "value": "0.2.2", "source": "package.json", "pointer": "/version"},
+    {"id": "tests", "value": "90", "source": "docs/proof/environment.json", "pointer": "/tests"},
+    {"id": "pass", "value": "86", "source": "docs/proof/environment.json", "pointer": "/pass"},
+    {"id": "skipped", "value": "4", "source": "docs/proof/environment.json", "pointer": "/skipped"},
+    {"id": "fuzzCases", "value": "2000", "source": "docs/proof/fuzz-results.json", "pointer": "/cases"},
+    {"id": "fuzzCrashed", "value": "0", "source": "docs/proof/fuzz-results.json", "pointer": "/crashed"},
+    {"id": "skills", "value": "20", "source": "agents/manifest.json", "pointer": "/roles", "count": true},
+    {"id": "nodeMin", "value": "22", "source": "package.json", "pointer": "/engines/node", "extract": "\\d+"}
+  ]
+}
