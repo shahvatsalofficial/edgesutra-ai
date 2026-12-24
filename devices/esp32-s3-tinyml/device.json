@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "esp32-s3-tinyml",
+  "os": "freertos",
+  "architecture": "xtensa",
+  "availableMemoryMB": 0.5,
+  "installedRuntimes": [],
+  "capabilitySource": "as declared by vendor; not probed",
+  "gallery": {
+    "title": "ESP32-S3 (TinyML)",
+    "summary": "Vendor-declared ESP32-S3 with 512 KB internal SRAM. PSRAM size is not claimed. Nothing was probed.",
+    "sourceTag": "declared",
+    "specSheet": {
+      "url": "https://www.espressif.com/en/products/socs/esp32-s3",
+      "publisher": "Espressif",
+      "recordedOn": "2026-12-23",
+      "stale": false
+    },
+    "numbers": {
+      "availableMemoryMB": {
+        "value": 0.5,
+        "unit": "MB",
+        "label": "as declared by vendor",
+        "source": "https://www.espressif.com/en/products/socs/esp32-s3"
+      }
+    }
+  }
+}

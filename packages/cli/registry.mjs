@@ -10,6 +10,7 @@ import plan from './commands/plan.mjs';
 import benchmark from './commands/benchmark.mjs';
 import compare from './commands/compare.mjs';
 import profile from './commands/profile.mjs';
+import devices from './commands/devices.mjs';
 import doctor from './commands/doctor.mjs';
 import verify from './commands/verify.mjs';
 import render from './commands/render.mjs';
@@ -36,5 +37,5 @@ export function createRegistry(list){
  return Object.freeze({commands:Object.freeze([...list]),find:name=>byName.get(name)});
 }
 
-export const registry=createRegistry([audit,check,inspect,plan,benchmark,compare,profile,doctor,verify,render,install,serve,explain,help,version]);
+export const registry=createRegistry([audit,check,inspect,plan,benchmark,compare,profile,devices,doctor,verify,render,install,serve,explain,help,version]);
 export const commands=registry.commands;

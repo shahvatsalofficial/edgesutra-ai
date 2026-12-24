@@ -17,7 +17,7 @@
 
 **Why is the benchmark a toy?** It validates the measurement harness and statistics honestly without downloads. Real-runtime benchmarks are P1.
 
-**Can it say my model works on a Raspberry Pi?** Only as `STATIC_MATCH` from your declarations, plus an explicit `NOT_RUN` for the device.
+**Can it say my model works on a Raspberry Pi?** Only as `STATIC_MATCH` from your declarations, plus an explicit `NOT_RUN` for the device. The [device gallery](gallery/index.html) ships vendor-declared example manifests; none of those boards were probed.
 
 **Which IDEs are verified?** Files are installed to each IDE's documented skills path. Native discovery has not been independently verified.
 

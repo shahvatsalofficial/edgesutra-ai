@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Device examples gallery in `devices/` (Raspberry Pi 5, Jetson Orin Nano, Pixel 10, Copilot+ NPU class, ESP32-S3). Numbers are as declared by vendor with a cited spec sheet. Checks: `npm run check:devices`, `npm run audit:devices`. CLI: `edgesutra devices`. Pages gallery and fleet-matrix demo from `npm run docs`.
+
 ### Added (CLI)
 - `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
 - Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.

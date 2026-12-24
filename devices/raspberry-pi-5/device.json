@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "raspberry-pi-5",
+  "os": "linux",
+  "architecture": "arm64",
+  "availableMemoryMB": 8192,
+  "installedRuntimes": [],
+  "capabilitySource": "as declared by vendor; not probed",
+  "gallery": {
+    "title": "Raspberry Pi 5 (8 GB)",
+    "summary": "Vendor-declared 8 GB LPDDR4X Raspberry Pi 5. Nothing on this board was probed.",
+    "sourceTag": "declared",
+    "specSheet": {
+      "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+      "publisher": "Raspberry Pi Ltd",
+      "recordedOn": "2026-12-23",
+      "stale": false
+    },
+    "numbers": {
+      "availableMemoryMB": {
+        "value": 8192,
+        "unit": "MB",
+        "label": "as declared by vendor",
+        "source": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
+      }
+    }
+  }
+}

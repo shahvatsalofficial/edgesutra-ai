@@ -22,6 +22,7 @@ export const ERRORS=Object.freeze([
  e('ES-E2007','Not a comparable benchmark document','compare needs two toy-benchmark reports written by "edgesutra benchmark".','Pass the JSON files written by "edgesutra benchmark --out".'),
  e('ES-E2008','Output cannot be written','The output path is not writable or a parent is not a directory.','Choose a writable path.'),
  e('ES-E2009','Unsupported report structure','The report is sealed but lacks fields the renderer needs.','Render a report written by this tool.'),
+ e('ES-E2010','Device gallery is not valid','A devices/ folder failed schema, provenance, README or snapshot checks.','Run "node scripts/check-devices.mjs" and fix every listed problem. Numbers need a cited https source.'),
  e('ES-E3001','Benchmark setting out of range','--runs, --iterations or --inputs is not an integer in its allowed range.','Use runs 2..100, iterations 1..10000, inputs 2..100.'),
  e('ES-E3002','Unsupported target precision','plan proposes only int8 or float16.','Use --precision int8 or --precision float16.'),
  e('ES-E3003','Unsupported IDE','install has no skill path for that IDE name.','Use claude, cursor, codex, gemini, copilot, opencode or antigravity.'),
