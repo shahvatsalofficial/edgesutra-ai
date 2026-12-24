@@ -12,6 +12,17 @@
   "engines": {
     "node": ">=22"
   },
+  "main": "./packages/api/index.mjs",
+  "types": "./types/types.d.mts",
+  "exports": {
+    ".": {
+      "types": "./types/types.d.mts",
+      "import": "./packages/api/index.mjs",
+      "default": "./packages/api/index.mjs"
+    },
+    "./schemas/*": "./schemas/*",
+    "./package.json": "./package.json"
+  },
   "bin": {
     "edgesutra": "packages/cli/index.mjs",
     "edgesutra-ai": "packages/cli/index.mjs"
@@ -30,7 +41,15 @@
     "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
     "test:cli-ux": "node --test tests/cli-ux.test.mjs",
     "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
-    "check:brand": "node scripts/check-brand.mjs"
+    "check:brand": "node scripts/check-brand.mjs",
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "build:types": "node scripts/build-types.mjs",
+    "check:types": "node scripts/build-types.mjs --check",
+    "check:api": "node scripts/check-api-report.mjs",
+    "check:deps": "node scripts/check-dependencies.mjs",
+    "test:api": "node --test tests/api.test.mjs tests/api-checks.test.mjs",
+    "test:ts-consumer": "tsc -p tests/ts-consumer --pretty false",
+    "check:api-coverage": "node --test --experimental-test-coverage --test-coverage-include=packages/api/** --test-coverage-include=scripts/build-types.mjs --test-coverage-include=scripts/check-api-report.mjs --test-coverage-include=scripts/check-dependencies.mjs --test-coverage-include=scripts/lib/args.mjs --test-coverage-lines=90 --test-coverage-branches=80 tests/api.test.mjs tests/api-checks.test.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
@@ -62,6 +81,8 @@
   ],
   "files": [
     "packages",
+    "types",
+    "api",
     "assets/brand/svg/logo-horizontal-light.svg",
     "assets/brand/svg/favicon.svg",
     "skills",
@@ -85,5 +106,9 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
   }
 }

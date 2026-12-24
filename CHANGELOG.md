@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### API
+- Public ESM library entry: `import {audit, inspect, check, plan, compare, verify, render} from "edgesutra-ai"`.
+- `package.json` `exports` publishes `.`, `./schemas/*` and `./package.json`. Deep imports of `packages/*.mjs` are private and are refused by Node.
+- TypeScript declarations in `types/`, generated from JSDoc. Checks: `npm run typecheck`, `check:types`, `check:api`, `check:deps`.
+- Semver policy for this surface is in [docs/API.md](docs/API.md). The recorded surface is `api/edgesutra.api.json`.
+
 ### Added (CLI)
 - `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
 - Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.

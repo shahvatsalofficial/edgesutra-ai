@@ -15,6 +15,7 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 ## Docs
 - [README](README.md)
 - [CLI reference: commands, exit codes, error codes](docs/CLI.md)
+- [Library API: import edgesutra-ai](docs/API.md)
 - [Status: working vs planned](docs/STATUS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Evidence model](docs/EVIDENCE_MODEL.md)

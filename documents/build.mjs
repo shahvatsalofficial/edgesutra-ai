@@ -96,7 +96,7 @@ function render(md){const lines=md.split('\n'),out=[],toc=[];let i=0,first=true;
  return {html:out.join('\n'),toc};}
 
 // ---------- site structure ----------
-const GROUPS=[['Start here',['05-user-guide','14-real-world-scenarios','01-executive-summary']],['Concepts',['02-functional-specification','03-architecture','07-evidence-model-and-rules']],['Reference',['15-cli-reference','04-technical-reference','06-security-and-privacy','08-test-report','13-assurance-and-evidence']],['Project',['10-legal-and-governance','09-operations-and-release','11-roadmap-and-faq','12-glossary']]];
+const GROUPS=[['Start here',['05-user-guide','14-real-world-scenarios','01-executive-summary']],['Concepts',['02-functional-specification','03-architecture','07-evidence-model-and-rules']],['Reference',['15-cli-reference','16-api-reference','04-technical-reference','06-security-and-privacy','08-test-report','13-assurance-and-evidence']],['Project',['10-legal-and-governance','09-operations-and-release','11-roadmap-and-faq','12-glossary']]];
 const ORDER=GROUPS.flatMap(g=>g[1]);
 const docs=Object.fromEntries(fs.readdirSync(MD).filter(f=>f.endsWith('.md')).map(f=>{const k=f.replace('.md','');const raw=sub(fs.readFileSync(path.join(MD,f),'utf8')).replace('@@cli@@',()=>referenceMarkdown());return [k,{k,out:k+'.html',title:raw.match(/^# (.*)/)[1],raw}];}));
 for(const k of ORDER)if(!docs[k])throw new Error('missing doc '+k);

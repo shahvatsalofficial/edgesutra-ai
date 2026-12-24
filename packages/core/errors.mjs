@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
+// @ts-nocheck
 // Stable error catalog. A code is never renumbered or reused; add new ones at the end of their group.
 // 1xxx command line, 2xxx files and documents, 3xxx command settings, 9999 internal.
 const e=(code,title,cause,fix)=>Object.freeze({code,title,cause,fix});

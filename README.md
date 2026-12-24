@@ -46,6 +46,14 @@ npx edgesutra-ai audit --out ./edge-audit --onnx path/to/model.onnx
 
 Exit codes: `0` ok · `1` blocked/incompatible · `2` invalid input or tool error (CI-friendly).
 
+## Use as a library
+
+```js
+import {check, verify} from 'edgesutra-ai';
+```
+
+The supported functions are `audit`, `inspect`, `check`, `plan`, `compare`, `verify` and `render`. Types ship with the package. Deep paths under `packages/` are private. See [docs/API.md](docs/API.md).
+
 ## CLI reference
 
 ```bash

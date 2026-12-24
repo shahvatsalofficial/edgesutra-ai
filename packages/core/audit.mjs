@@ -1,3 +1,4 @@
+// @ts-nocheck
 import path from 'node:path';
 import {readJson,sealed,sha256,stable} from './util.mjs';
 import {profileHost} from './profile.mjs';

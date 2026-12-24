@@ -9,6 +9,8 @@ npx edgesutra-ai audit --out ./edge-audit
 ```
 Open `edge-audit/audit-report.html`. The sample inputs are bundled synthetic fixtures; the report says so (`ES-SYNTHETIC-INPUT`).
 
+To call the same checks from Node.js, `import {audit, check} from "edgesutra-ai"`. The supported functions are listed in [Library API](16-api-reference.html).
+
 ## 3. Audit your own model
 Create three small JSON manifests (see [Technical reference](04-technical-reference.html)), then:
 ```bash
