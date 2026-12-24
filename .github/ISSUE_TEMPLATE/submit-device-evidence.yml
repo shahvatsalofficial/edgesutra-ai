@@ -1,0 +1,55 @@
+name: Submit device evidence
+description: Propose a devices/<name>/ gallery record with a cited spec sheet. Do not invent numbers.
+title: "device: "
+labels: ["device-gallery"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every number must be **as declared by vendor** with an https spec-sheet URL, or labelled synthetic / NOT_MEASURED.
+        Do not claim a probe unless you attach probe evidence. Device execution stays NOT_RUN until a real run exists.
+        CI runs `node scripts/check-devices.mjs` and `node scripts/audit-devices.mjs`. Invented numbers fail.
+  - type: input
+    id: folder
+    attributes:
+      label: Folder name
+      description: Lowercase letters, digits and hyphens. Becomes devices/<name>/ and the manifest id.
+      placeholder: raspberry-pi-5
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec sheet URL (https)
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: recorded
+    attributes:
+      label: Date you recorded the spec sheet (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: dropdown
+    id: tag
+    attributes:
+      label: Source tag
+      options:
+        - declared
+        - probed (not accepted until probe evidence is attached)
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers and units
+      description: Each number, its unit, and the spec-sheet URL it came from. Write NOT_MEASURED for anything you did not measure.
+    validations:
+      required: true
+  - type: textarea
+    id: readme
+    attributes:
+      label: README notes
+      description: What was not probed, OS assumed, and why device execution is NOT_RUN.
+    validations:
+      required: true

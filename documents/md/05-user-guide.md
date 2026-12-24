@@ -57,6 +57,10 @@ The command never overwrites. Then ask your agent: "use EdgeSutra Prime to revie
 
 Seven worked examples with real output are in [Real-world scenarios](14-real-world-scenarios.html).
 
+## Device gallery
+
+`npx edgesutra-ai devices` lists five example targets. Memory figures are **as declared by vendor**. Device execution is `NOT_RUN`. See the [gallery](gallery/index.html).
+
 ## 9. Common questions
 - *Why REVIEW_REQUIRED and never "OK"?* Nothing here executes on your device.
 - *Can I trust the benchmark numbers?* They are real timings of a toy model on this host, useful for instrumentation, not for device decisions.

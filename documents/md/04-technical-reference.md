@@ -2,7 +2,7 @@
 
 ## CLI
 ```
-edgesutra doctor|profile|version
+edgesutra doctor|profile|devices|version
 edgesutra help      [command]
 edgesutra explain   [ES-id]
 edgesutra inspect   --input model.onnx [--out file]
@@ -28,7 +28,7 @@ Every command accepts `--json`, `--quiet`, `--verbose` and `--help`. Options, er
 
 ## Manifests (schemaVersion 1)
 - **Model:** `id`, `format`, `operators[]`, optional `precision`, `requiredMemoryMB`.
-- **Device:** `id`, `architecture`, `availableMemoryMB`, optional `os`, `installedRuntimes[]`.
+- **Device:** `id`, `architecture`, `availableMemoryMB`, optional `os`, `installedRuntimes[]`. Gallery records also carry `gallery.specSheet` (https URL, `recordedOn`) and `gallery.numbers.*.label` = `as declared by vendor`.
 - **Runtime:** `id`, `formats[]`, `operators[]`, `precisions[]`, optional `architectures[]`, `os[]`.
 
 ## Check names

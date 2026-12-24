@@ -26,6 +26,7 @@ Colour is used only on a terminal that supports it. Set `NO_COLOR` to any non-em
 | `benchmark` | Success | - | Invalid input or tool error |
 | `compare` | Success | - | Invalid input or tool error |
 | `profile` | Success | - | Invalid input or tool error |
+| `devices` | Success | - | Unknown device, invalid gallery or tool error |
 | `doctor` | Success | - | Invalid input or tool error |
 | `verify` | Success | - | Integrity failed, invalid input or tool error |
 | `render` | Success | - | Invalid input or tool error |
@@ -188,6 +189,27 @@ Examples:
 edgesutra profile --out host.json
 ```
 
+### devices
+
+List the examples gallery: vendor-declared devices with provenance, never probed.
+
+```text
+edgesutra devices [--id name] [--today YYYY-MM-DD] [--out file]
+```
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--id <name>` | no | Show one gallery device |
+| `--today <YYYY-MM-DD>` | no | Date used for the 18-month freshness check |
+| `--out <file>` | no | Write the JSON result to this file instead of printing it |
+
+Examples:
+
+```bash
+edgesutra devices --json
+edgesutra devices --id raspberry-pi-5
+```
+
 ### doctor
 
 List what this installation can and cannot do.
@@ -348,6 +370,7 @@ Codes are stable: they are never renumbered or reused.
 | `ES-E2007` | Not a comparable benchmark document | compare needs two toy-benchmark reports written by "edgesutra benchmark". | Pass the JSON files written by "edgesutra benchmark --out". |
 | `ES-E2008` | Output cannot be written | The output path is not writable or a parent is not a directory. | Choose a writable path. |
 | `ES-E2009` | Unsupported report structure | The report is sealed but lacks fields the renderer needs. | Render a report written by this tool. |
+| `ES-E2010` | Device gallery is not valid | A devices/ folder failed schema, provenance, README or snapshot checks. | Run "node scripts/check-devices.mjs" and fix every listed problem. Numbers need a cited https source. |
 | `ES-E3001` | Benchmark setting out of range | --runs, --iterations or --inputs is not an integer in its allowed range. | Use runs 2..100, iterations 1..10000, inputs 2..100. |
 | `ES-E3002` | Unsupported target precision | plan proposes only int8 or float16. | Use --precision int8 or --precision float16. |
 | `ES-E3003` | Unsupported IDE | install has no skill path for that IDE name. | Use claude, cursor, codex, gemini, copilot, opencode or antigravity. |

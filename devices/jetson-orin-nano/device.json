@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "jetson-orin-nano",
+  "os": "linux",
+  "architecture": "arm64",
+  "availableMemoryMB": 8192,
+  "installedRuntimes": [],
+  "capabilitySource": "as declared by vendor; not probed",
+  "gallery": {
+    "title": "Jetson Orin Nano Super Developer Kit",
+    "summary": "Vendor-declared 8 GB LPDDR5 Jetson Orin Nano Super kit. Nothing on this kit was probed.",
+    "sourceTag": "declared",
+    "specSheet": {
+      "url": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+      "publisher": "NVIDIA",
+      "recordedOn": "2026-12-23",
+      "stale": false
+    },
+    "numbers": {
+      "availableMemoryMB": {
+        "value": 8192,
+        "unit": "MB",
+        "label": "as declared by vendor",
+        "source": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/"
+      }
+    }
+  }
+}

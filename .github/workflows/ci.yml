@@ -38,6 +38,10 @@ jobs:
         run: npm run check:cli-docs
       - name: Brand assets, pages and theme contrast
         run: node scripts/check-brand.mjs
+      - name: Device gallery schema, provenance and README
+        run: npm run check:devices
+      - name: Device gallery audits match committed verdict snapshots
+        run: npm run audit:devices
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

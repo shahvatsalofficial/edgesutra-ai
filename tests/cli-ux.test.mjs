@@ -58,7 +58,7 @@ after(()=>fs.rmSync(dir,{recursive:true,force:true}));
 
 // One working invocation per command. A new command without a row here fails the coverage test below.
 const SUCCESS={
- doctor:()=>['doctor'],profile:()=>['profile'],
+ doctor:()=>['doctor'],profile:()=>['profile'],devices:()=>['devices','--today','2026-12-24'],
  inspect:()=>['inspect','--input',FX('models/tiny.onnx')],
  check:()=>['check',...M],plan:()=>['plan',...M],
  benchmark:()=>['benchmark',...SMALL],
@@ -194,6 +194,7 @@ test('each command help includes usage, exit codes and at least one example that
 // Every declared exit code of every command, driven for real.
 const EXITS={
  doctor:{2:()=>['doctor','--x','y']},profile:{2:()=>['profile','extra']},
+ devices:{2:()=>['devices','--id','no-such-device','--today','2026-12-24']},
  inspect:{2:()=>['inspect','--input',file('bad.onnx','xx')]},
  check:{1:()=>['check',...BAD_M],2:()=>['check']},
  plan:{2:()=>['plan',...M,'--precision','int4']},
@@ -239,6 +240,8 @@ const TRIGGERS={
  'ES-E2007':()=>['compare','--baseline',report,'--candidate',report],
  'ES-E2008':()=>['doctor','--out',path.join(file('plain','x'),'no','out.json')],
  'ES-E2009':()=>['render','--input',file('odd.json',JSON.stringify(sealedOdd)),'--out',tmp('w')],
+ 'ES-E2010':()=>['devices','--id','no-such-device','--today','2026-12-24'],
+ 'ES-E2010':()=>['devices','--id','no-such-device','--today','2026-12-24'],
  'ES-E3001':()=>['benchmark','--runs','1'],'ES-E3002':()=>['plan',...M,'--precision','int4'],
  'ES-E3003':()=>['install','--ide','vim','--project',dir],
  'ES-E3004':()=>{const p=fresh();cli(['install','--ide','claude','--project',p]);return ['install','--ide','claude','--project',p];},
