@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added (Edge AI Watch)
+- Weekly recorded feed of public GitHub releases (`data/watch.json`), `/whats-new/`, Atom `feed.xml`, and readiness pages built only from real audit bundles.
+- Checks: `npm run check:watch`, `check:feed`, `check:whats-new`, `check:readiness`, `check:watch-workflow`. The scheduled workflow opens a pull request and never pushes to `main`.
+
 ### Added (CLI)
 - `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
 - Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.

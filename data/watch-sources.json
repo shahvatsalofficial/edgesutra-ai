@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "allowHosts": ["github.com"],
+  "sources": [
+    {
+      "id": "onnxruntime",
+      "kind": "runtime",
+      "name": "ONNX Runtime",
+      "repo": "microsoft/onnxruntime",
+      "feed": "https://github.com/microsoft/onnxruntime/releases.atom",
+      "releasesApi": "https://api.github.com/repos/microsoft/onnxruntime/releases?per_page=20",
+      "includePrerelease": false,
+      "pack": true,
+      "packTagPattern": "^v\\d",
+      "packTagPattern": "^v\\d"
+    },
+    {
+      "id": "litert",
+      "kind": "runtime",
+      "name": "LiteRT",
+      "repo": "google-ai-edge/LiteRT",
+      "feed": "https://github.com/google-ai-edge/LiteRT/releases.atom",
+      "releasesApi": "https://api.github.com/repos/google-ai-edge/LiteRT/releases?per_page=20",
+      "includePrerelease": false,
+      "pack": true,
+      "packTagPattern": "^v\\d",
+      "packTagPattern": "^v\\d"
+    },
+    {
+      "id": "executorch",
+      "kind": "runtime",
+      "name": "ExecuTorch",
+      "repo": "pytorch/executorch",
+      "feed": "https://github.com/pytorch/executorch/releases.atom",
+      "releasesApi": "https://api.github.com/repos/pytorch/executorch/releases?per_page=40",
+      "tagPattern": "^v\\d",
+      "includePrerelease": false,
+      "pack": true
+    },
+    {
+      "id": "openvino",
+      "kind": "runtime",
+      "name": "OpenVINO",
+      "repo": "openvinotoolkit/openvino",
+      "feed": "https://github.com/openvinotoolkit/openvino/releases.atom",
+      "releasesApi": "https://api.github.com/repos/openvinotoolkit/openvino/releases?per_page=20",
+      "tagPattern": "^\\d{4}\\.\\d+\\.\\d+$",
+      "includePrerelease": false,
+      "pack": true
+    },
+    {
+      "id": "llama-cpp",
+      "kind": "runtime",
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "feed": "https://github.com/ggml-org/llama.cpp/releases.atom",
+      "releasesApi": "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20",
+      "tagPattern": "^b\\d+$",
+      "includePrerelease": true,
+      "pack": true
+    },
+    {
+      "id": "onnx",
+      "kind": "format",
+      "name": "ONNX",
+      "repo": "onnx/onnx",
+      "feed": "https://github.com/onnx/onnx/releases.atom",
+      "releasesApi": "https://api.github.com/repos/onnx/onnx/releases?per_page=20",
+      "tagPattern": "^v\\d",
+      "includePrerelease": false,
+      "pack": false
+    }
+  ]
+}

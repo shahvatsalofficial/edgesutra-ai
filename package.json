@@ -30,7 +30,16 @@
     "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
     "test:cli-ux": "node --test tests/cli-ux.test.mjs",
     "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
-    "check:brand": "node scripts/check-brand.mjs"
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:watch": "node scripts/check-watch.mjs",
+    "check:feed": "node scripts/check-feed.mjs",
+    "check:whats-new": "node scripts/check-whats-new.mjs",
+    "check:readiness": "node scripts/check-readiness-pages.mjs",
+    "check:watch-workflow": "node scripts/check-watch-workflow.mjs",
+    "check:watch-ui": "node scripts/check-watch-ui.mjs",
+    "watch:update": "node scripts/watch-update.mjs",
+    "watch:fixture": "node scripts/watch-update.mjs --fixture fixtures/watch --now 2026-12-24",
+    "readiness:build": "node scripts/build-readiness.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {

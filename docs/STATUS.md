@@ -16,6 +16,8 @@
 | Audit report (JSON + MD + HTML + SHA256SUMS) | Working locally | `edgesutra audit`; verdict BLOCKED or REVIEW_REQUIRED only |
 | CLI `--json`, `--quiet`, `--verbose`, `NO_COLOR`, per-command help, "did you mean" | Working locally (unreleased) | `tests/cli-ux.test.mjs` |
 | Stable error codes and `edgesutra explain` | Working locally (unreleased) | Checked by `npm run check:explain`; explain text is guidance, not evidence |
+| Edge AI Watch (`data/watch.json`, `/whats-new/`, `feed.xml`) | Working locally (unreleased) | Recorded GitHub release titles only; weekly workflow opens a PR and never pushes to main |
+| Readiness pages from real audit bundles | Working locally (unreleased) | Built only from pinned fixture ONNX audits; device execution stays `NOT_RUN` |
 | Regression exit code for `compare` | **Planned** | No regression threshold exists; `compare` never exits 1 |
 | CI workflows Windows/macOS/Linux | Configured and run on GitHub | See Actions history; macOS runs Node 22 only |
 | Full ONNX Runtime/LiteRT/ExecuTorch/Core ML | **Planned** | Requires official adapters and tests |

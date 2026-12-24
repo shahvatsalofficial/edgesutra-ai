@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "audit-report",
+  "tool": "EdgeSutra AI",
+  "toolVersion": "0.2.2",
+  "status": "BLOCKED",
+  "recordedAt": "2026-12-23T21:20:26.095Z",
+  "environment": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "subject": {
+    "modelId": "unsupported.onnx",
+    "deviceId": "fictional-arm64-prototype",
+    "runtimeId": "onnx-cpu-declared",
+    "modelSha256": "2f4608a01ced069fd1505c519375554e7ed4063426d72272b75ddb4569b1d16b",
+    "inputs": "user-supplied"
+  },
+  "compatibilityStatus": "INCOMPATIBLE",
+  "verdict": "BLOCKED",
+  "verdictRule": "BLOCKED on any failed static check; REVIEW_REQUIRED otherwise; GO_CANDIDATE needs verified on-device evidence plus human sign-off, which this tool cannot produce.",
+  "findings": [
+    {
+      "id": "ES-COMPAT-OPERATORS",
+      "severity": "blocker",
+      "title": "Check failed: operators",
+      "detail": "Missing declared ops: CustomMagic"
+    },
+    {
+      "id": "ES-UNKNOWN-MEMORY-ESTIMATE",
+      "severity": "review",
+      "title": "Unverified: memory-estimate",
+      "detail": "No declared model memory requirement"
+    },
+    {
+      "id": "ES-UNKNOWN-RUNTIME-PRESENT",
+      "severity": "review",
+      "title": "Unverified: runtime-present",
+      "detail": "Installation not verified on target"
+    },
+    {
+      "id": "ES-UNKNOWN-REAL-DEVICE-EXECUTION",
+      "severity": "review",
+      "title": "Unverified: real-device-execution",
+      "detail": "No model execution or performance measurement on this target has occurred"
+    },
+    {
+      "id": "ES-NOT-RUN-DEVICE",
+      "severity": "review",
+      "title": "No target-device execution",
+      "detail": "No model was executed on the target device. Static manifest checks and a host-only toy benchmark do not prove device support."
+    },
+    {
+      "id": "ES-NOT-MEASURED-ENERGY",
+      "severity": "info",
+      "title": "Energy, carbon and peak memory not measured",
+      "detail": "Reported as NOT_MEASURED; never estimated or substituted."
+    },
+    {
+      "id": "ES-SYNTHETIC-INPUT",
+      "severity": "info",
+      "title": "User-supplied manifests are declarations",
+      "detail": "Manifests are declared claims, not observations."
+    }
+  ],
+  "evidence": [
+    {
+      "artifact": "compatibility.json",
+      "tier": "STATIC_MATCH",
+      "proves": "Declared model/runtime/device contracts agree or disagree",
+      "doesNotProve": "That the model runs on the device"
+    },
+    {
+      "artifact": "benchmark-results.json",
+      "tier": "MEASURED_HOST_ONLY",
+      "proves": "A toy Node.js model ran on this host CPU with timed samples",
+      "doesNotProve": "Target-device latency, energy, peak memory or edge-runtime behavior"
+    },
+    {
+      "artifact": "conversion-plan.json",
+      "tier": "NOT_RUN",
+      "proves": "A reviewable plan exists",
+      "doesNotProve": "That any conversion was executed"
+    },
+    {
+      "artifact": "model-inspection.json",
+      "tier": "METADATA_ONLY",
+      "proves": "Operator names, opsets and SHA-256 were read from ONNX protobuf bytes",
+      "doesNotProve": "ONNX validity, shape inference or inference correctness"
+    }
+  ],
+  "notTested": [
+    "Physical or virtual target-device inference",
+    "ONNX Runtime / LiteRT / ExecuTorch execution",
+    "Quantized-model task quality on held-out data",
+    "Energy, thermal and battery behavior",
+    "Offline reliability under interruption",
+    "Package signing and provenance beyond SHA-256"
+  ],
+  "artifacts": {
+    "host-profile.json": {
+      "sha256": "01c8dd595ce934ac5dfaf83b721a910c46dcf08441775e77cdc5eeec6f8c49aa",
+      "integrity": "6d258eb798c429f661a25b04296b23364fc74ef02b8fbd6b2c842979459f80d3"
+    },
+    "compatibility.json": {
+      "sha256": "8002f682130531780bca0a62d60c2f8c5396e9031f608728634cdf031adbb716",
+      "integrity": "993d9d559de4ff2d2f958a29c6cfad82e712085ba78d6676f6b72239835b52b5"
+    },
+    "conversion-plan.json": {
+      "sha256": "c058619bb53ebd44bc2ae3cb8cd0a0847965997250c2310226d21acdb77016c0",
+      "integrity": "76911d01071f57620a163421d49c4b8a7dc2902388aaec0d12326eaa96a36bc3"
+    },
+    "benchmark-results.json": {
+      "sha256": "d68df7017f601c4a2f640c7130f6e57913980965867f537d535771fcc6fbb450",
+      "integrity": "37e70746d498a8cf47caca5437a28ef039df27bbf850b98323a4205eea6dc4f5"
+    },
+    "model-inspection.json": {
+      "sha256": "d5a5953d95aa0ee5273a4df66b0e668407f1b64b2fceced0bd458f1d27a0cbfc",
+      "integrity": "1b1aa2fd0c55bacfb1058a5d461c9497cb03fa11e2e170df74c4fff9851e67f3"
+    }
+  },
+  "humanApprovalRequired": true,
+  "integrity": "e61712a8be062b4a2d1fcb40c6ca79a4c26e5983a3909055c5eb888811d33374"
+}

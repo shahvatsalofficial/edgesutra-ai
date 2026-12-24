@@ -41,6 +41,40 @@ jobs:
       - run: node documents/build.mjs
       - run: node scripts/check-brand.mjs
       - run: node --test tests/docs.test.mjs tests/brand.test.mjs
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: node scripts/check-watch.mjs
+      - run: node scripts/check-feed.mjs
+      - run: node scripts/check-whats-new.mjs
+      - run: node scripts/check-readiness-pages.mjs
+      - run: node scripts/check-watch-workflow.mjs
+
+  watch-ui:
+    name: Watch banner (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1.66.1
+      - run: npx playwright install chromium
+      - run: node scripts/check-watch-ui.mjs
+        env:
+          WATCH_UI_REQUIRE: "1"
+          EDGE_WATCH_NOW: "2026-12-24"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: watch-ui-${{ matrix.os }}
+          path: watch-ui-artifacts
+          retention-days: 7
 
   proof:
     name: Reproduce the proof pack (tests, fuzzing, forged-record audit)

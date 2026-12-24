@@ -180,3 +180,12 @@ html,body{overflow-x:clip}
 .tiles,.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.swatches{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .tile{margin:0;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-align:center}.tile span{display:grid;place-items:center;height:130px;padding:14px;border-radius:8px}.tile img{max-height:100px;width:auto;max-width:100%}.tile figcaption{font-size:.82rem}
 .sw{display:grid;gap:4px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.sw i{display:block;height:56px;border-radius:8px;border:1px solid var(--border-strong)}.sw code{justify-self:start}
+/* ---------- Edge AI Watch ---------- */
+.watch-banner{margin:16px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--warn);background:var(--warn-bg);color:var(--text);font-weight:650}
+.watch-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.watch-chip{min-height:44px;min-width:44px;cursor:pointer}
+.watch-list{padding-left:18px}.watch-list li{margin:12px 0}.watch-list p{margin:4px 0;color:var(--muted)}
+.watch-table{display:none}
+.watch-dl{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);gap:8px 16px}.watch-dl dt{font-weight:700}.watch-dl dd{margin:0}
+@media (min-width:960px){ol.watch-list{display:none}.watch-table{display:block}}
+[data-kind].watch-hide,tr.watch-hide,li.watch-hide{display:none}

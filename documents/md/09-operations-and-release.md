@@ -10,6 +10,9 @@
 | `package` | `npm pack`, install tarball into an empty project, run `--version`, `doctor`, `audit` |
 | `secrets-scan` | Fails on committed token patterns |
 
+## Edge AI Watch
+`.github/workflows/edge-watch.yml` runs weekly and on demand. It reads the curated GitHub release feeds in `data/watch-sources.json`, writes `data/watch.json` from the release title, date, version and URL, and opens a pull request. It never pushes to `main`. Pull-request checks use recorded fixtures, not the live feeds. Pages older than 60 days show a "may be out of date" banner. Readiness pages are built only from real audit bundles of pinned model files.
+
 ## Release checklist
 1. `npm test && npm run proof && npm run audit`
 2. Bump `package.json`, `.claude-plugin/plugin.json`, `CITATION.cff`, `CHANGELOG.md`.

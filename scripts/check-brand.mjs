@@ -20,7 +20,7 @@ export function checkBrand(root){
  for(const f of REQUIRED)if(!fs.existsSync(at(f)))problems.push(`${f}: missing`);
  for(const top of ['assets/brand','documents/html'])if(fs.existsSync(at(top)))for(const f of walk(at(top)).filter(n=>n.endsWith('.svg'))){const s=read(`${top}/${f}`);for(const [re,why] of UNSAFE)if(re.test(s))problems.push(`${top}/${f}: ${why}`);}
  const site=at('documents/html');
- if(fs.existsSync(site))for(const f of walk(site).filter(n=>n.endsWith('.html')&&!n.startsWith('samples/audit/'))){const h=read(`documents/html/${f}`);for(const [re,what] of HEAD)if(!re.test(h))problems.push(`documents/html/${f}: missing ${what}`);}
+ if(fs.existsSync(site))for(const f of walk(site).filter(n=>n.endsWith('.html')&&!n.startsWith('samples/audit/')&&!/^readiness\/[^/]+\//.test(n))){const h=read(`documents/html/${f}`);for(const [re,what] of HEAD)if(!re.test(h))problems.push(`documents/html/${f}: missing ${what}`);}
  const manifest=read('documents/html/site.webmanifest');
  if(manifest)for(const {src} of JSON.parse(manifest).icons)if(!fs.existsSync(at(`documents/html/${src}`)))problems.push(`site.webmanifest: missing icon ${src}`);
  const readme=read('README.md');

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE feed [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>x</id>
+    <updated>2026-12-18T10:02:59Z</updated>
+    <link rel="alternate" href="https://github.com/onnx/onnx/releases/tag/v1.24.0"/>
+    <title>&xxe;</title>
+  </entry>
+</feed>

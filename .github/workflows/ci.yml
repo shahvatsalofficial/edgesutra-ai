@@ -38,6 +38,18 @@ jobs:
         run: npm run check:cli-docs
       - name: Brand assets, pages and theme contrast
         run: node scripts/check-brand.mjs
+      - name: Edge AI Watch data
+        run: node scripts/check-watch.mjs
+      - name: Edge AI Watch workflow
+        run: node scripts/check-watch-workflow.mjs
+      - name: Docs site for watch pages
+        run: npm run docs
+      - name: Atom feed
+        run: node scripts/check-feed.mjs
+      - name: What is new page lists every watch entry
+        run: node scripts/check-whats-new.mjs
+      - name: Readiness pages match audit bundles
+        run: node scripts/check-readiness-pages.mjs
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

@@ -3,6 +3,8 @@
 ## 1. Requirements
 Node.js 22 or newer. Nothing else: no API key, no network, no GPU.
 
+Recorded runtime releases and the Atom feed: [What is new](https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/).
+
 ## 2. Your first audit (2 minutes)
 ```bash
 npx edgesutra-ai audit --out ./edge-audit

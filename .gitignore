@@ -10,5 +10,7 @@ coverage/
 *.onnx.tmp
 *.tgz
 audit-out/
+watch-ui-artifacts/
+.watch-changed
 smoke/
 .remember/
