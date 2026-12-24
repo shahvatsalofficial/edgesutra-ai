@@ -12,6 +12,8 @@
 - `install --update`, `--list`, `--dry-run` and `uninstall`. Edits are kept unless `--force`. Recorded in `.edgesutra-install.json`.
 
 ### Added (CLI)
+- `edgesutra init`: six plain-language questions, or `--yes --model` for CI, writes manifests, `edgesutra.config.json`, a README snippet and an optional workflow. Never overwrites without `--force`; `--dry-run` writes nothing; `..` in `--dir` is rejected.
+- `edgesutra completion powershell|bash|zsh`: scripts generated from the command registry.
 - `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
 - Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.
 - `edgesutra help <command>` with examples and exit codes; "did you mean" for mistyped commands, options and ids.

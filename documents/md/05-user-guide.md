@@ -3,11 +3,28 @@
 ## 1. Requirements
 Windows: download `edgesutra-win-x64.exe` and verify it with `Get-FileHash`. Linux: `edgesutra-linux-x64`. The executable embeds Node.js. The npm CLI still needs Node.js 22 or newer. Nothing else: no API key, no network, no GPU.
 
-## 2. Your first audit (2 minutes)
+## 2. Start in 2 minutes
+Scaffold declared files for your model, then audit them:
+
+```bash
+npx edgesutra-ai init --yes --model path/to/model.onnx --dir .
+npx edgesutra-ai audit --out ./edge-audit --model model.json --device device.json --runtime runtime.json
+```
+
+`init` asks six questions on a terminal (model path, device class, runtime, precision goal, memory budget, CI yes/no). Each question says why it matters. For CI, pass `--yes --model ...`. Existing files are left alone unless you pass `--force`. `--dry-run` lists every file and writes nothing.
+
+Demo without your own model:
+
 ```bash
 npx edgesutra-ai audit --out ./edge-audit
 ```
 Open `edge-audit/audit-report.html`. The sample inputs are bundled synthetic fixtures; the report says so (`ES-SYNTHETIC-INPUT`).
+
+## 2a. Tab completion
+```powershell
+edgesutra completion powershell | Out-String | Invoke-Expression
+```
+On bash or zsh, `source` the matching `edgesutra completion bash` or `zsh` script. Completions are generated from the command registry.
 
 ## 3. Audit your own model
 Create three small JSON manifests (see [Technical reference](04-technical-reference.html)), then:

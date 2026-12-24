@@ -32,6 +32,8 @@ export const ERRORS=Object.freeze([
  e('ES-E3007','Update refused: files were edited','An installed file was changed after installation.','Keep your copy elsewhere, then repeat with --force to replace it.'),
  e('ES-E3008','No recorded install','The project has no .edgesutra-install.json entry for that IDE.','Run "edgesutra install --ide <name> --project <directory>" first.'),
  e('ES-E3009','Invalid install record','.edgesutra-install.json is malformed or names a path this tool does not own.','Restore the file from version control, or delete it and the installed skills, then install again.'),
+ e('ES-E3010','Init refused','Init would overwrite a file, follow a symlink, write outside the project, or prompt when stdin is not a terminal.','Pass --yes and --model for CI, --force only when you intend to replace files, and a --dir without .. segments.'),
+ e('ES-E3011','Unsupported completion shell','completion prints scripts only for powershell, bash and zsh.','Run edgesutra completion powershell, bash or zsh.'),
  e('ES-E9999','Unexpected internal error','The tool hit a condition it does not handle.','Run again with --verbose and report the output in a GitHub issue.'),
 ]);
 
