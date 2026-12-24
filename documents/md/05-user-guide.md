@@ -18,6 +18,7 @@ Demo without your own model:
 ```bash
 npx edgesutra-ai audit --out ./edge-audit
 ```
+Recorded runtime releases and the Atom feed: [What is new](https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/).
 Open `edge-audit/audit-report.html`. The sample inputs are bundled synthetic fixtures; the report says so (`ES-SYNTHETIC-INPUT`).
 
 ## 2a. Tab completion

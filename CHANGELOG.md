@@ -22,6 +22,10 @@
 - `edgesutra badge` writes a static README badge that states the evidence tier and never says pass, ready or compatible for a `NOT_RUN` result.
 - Try page, results gallery at `/results/`, launch drafts in `docs/launch/`, and checks `check:gallery`, `check:launch`, `check:no-social`. Drafts are never posted. Device examples stay at `/gallery/`.
 
+### Added (Edge AI Watch)
+- Weekly recorded feed of public GitHub releases (`data/watch.json`), `/whats-new/`, Atom `feed.xml`, and readiness pages built only from real audit bundles.
+- Checks: `npm run check:watch`, `check:feed`, `check:whats-new`, `check:readiness`, `check:watch-workflow`. The scheduled workflow opens a pull request and never pushes to `main`.
+
 ### Added (CLI)
 - `edgesutra init`: six plain-language questions, or `--yes --model` for CI, writes manifests, `edgesutra.config.json`, a README snippet and an optional workflow. Never overwrites without `--force`; `--dry-run` writes nothing; `..` in `--dir` is rejected.
 - `edgesutra completion powershell|bash|zsh`: scripts generated from the command registry.

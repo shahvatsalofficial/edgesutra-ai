@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://shahvatsalofficial.github.io/edgesutra-ai/feed.xml</id>
+  <title>EdgeSutra AI: Edge AI Watch</title>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://shahvatsalofficial.github.io/edgesutra-ai/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/"/>
+  <author><name>Vatsal Shah</name></author>
+  <entry>
+    <id>tag:edgesutra-ai,2026:edgesutra:changelog:unreleased</id>
+    <title>EdgeSutra AI Unreleased</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/"/>
+    <summary>Device examples gallery in devices/ (Raspberry Pi 5, Jetson Orin Nano, Pixel 10, Copilot+ NPU class, ESP32-S3). Numbers are as declared by vendor with a cited spec sheet. Checks: npm run check:devices</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:llama-cpp:b13679</id>
+    <title>b13679</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13679"/>
+    <summary>b13679</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:llama-cpp:b13680</id>
+    <title>b13680</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13680"/>
+    <summary>b13680</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:llama-cpp:b13681</id>
+    <title>b13681</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13681"/>
+    <summary>b13681</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:llama-cpp:b13682</id>
+    <title>b13682</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13682"/>
+    <summary>b13682</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:llama-cpp:b13678</id>
+    <title>b13678</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13678"/>
+    <summary>b13678</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:litert:litert-quantizer-v0.13.0</id>
+    <title>LiteRT Quantizer 0.13.0</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.13.0"/>
+    <summary>LiteRT Quantizer 0.13.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnx:v1.24.0</id>
+    <title>v1.24.0</title>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.24.0"/>
+    <summary>v1.24.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:litert:v2.5.0</id>
+    <title>v2.5.0</title>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0"/>
+    <summary>v2.5.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:litert:v2.4.2</id>
+    <title>v2.4.2</title>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.2"/>
+    <summary>v2.4.2</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:openvino:2026.5.1</id>
+    <title>2026.5.1</title>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1"/>
+    <summary>2026.5.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:litert:litert-quantizer-v0.12.0</id>
+    <title>LiteRT Quantizer 0.12.0</title>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/google-ai-edge/LiteRT/releases/tag/litert-quantizer-v0.12.0"/>
+    <summary>LiteRT Quantizer 0.12.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:openvino:2026.5.0</id>
+    <title>2026.5.0</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.0"/>
+    <summary>2026.5.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:litert:v2.4.1</id>
+    <title>v2.4.1</title>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1"/>
+    <summary>v2.4.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:edgesutra:changelog:0.2.2</id>
+    <title>EdgeSutra AI 0.2.2</title>
+    <updated>2026-11-25T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/shahvatsalofficial/edgesutra-ai/releases/tag/v0.2.2"/>
+    <summary>Documentation site rebuilt as a website: light theme by default with a dark toggle, responsive desktop and mobile layouts, sticky navigation, on-page contents, copy buttons.</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:edgesutra:changelog:0.2.1</id>
+    <title>EdgeSutra AI 0.2.1</title>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/shahvatsalofficial/edgesutra-ai/releases/tag/v0.2.1"/>
+    <summary>Documentation site on GitHub Pages: &lt;https://shahvatsalofficial.github.io/edgesutra-ai/&gt; (documents/, built by npm run docs, deployed by pages.yml). Includes canonical/Open Graph metadata and JSON-LD</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:edgesutra:changelog:0.2.0</id>
+    <title>EdgeSutra AI 0.2.0</title>
+    <updated>2026-11-16T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/shahvatsalofficial/edgesutra-ai/releases/tag/v0.2.0"/>
+    <summary>edgesutra audit --out DIR: one command writes JSON + Markdown + HTML audit reports, all supporting artifacts and SHA256SUMS.txt. Verdict is BLOCKED or REVIEW_REQUIRED; GO_CANDIDATE is never produced w</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnxruntime:plugin-ep-webgpu-v0.6.0</id>
+    <title>ONNX Runtime WebGPU Plugin EP v0.6.0</title>
+    <updated>2026-11-16T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu%2Fv0.6.0"/>
+    <summary>ONNX Runtime WebGPU Plugin EP v0.6.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnxruntime:plugin-ep-cuda-v0.4.0</id>
+    <title>ONNX Runtime CUDA Plugin EP 0.4.0</title>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-cuda%2Fv0.4.0"/>
+    <summary>ONNX Runtime CUDA Plugin EP 0.4.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnxruntime:v1.32.0</id>
+    <title>ONNX Runtime v1.32.0</title>
+    <updated>2026-11-13T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0"/>
+    <summary>ONNX Runtime v1.32.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:executorch:v1.6.0</id>
+    <title>v1.6.0</title>
+    <updated>2026-11-12T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pytorch/executorch/releases/tag/v1.6.0"/>
+    <summary>v1.6.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:edgesutra:changelog:0.1.0</id>
+    <title>EdgeSutra AI 0.1.0</title>
+    <updated>2026-11-11T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/shahvatsalofficial/edgesutra-ai/releases/tag/v0.1.0"/>
+    <summary>EdgeSutra AI 0.1.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnxruntime:plugin-ep-webgpu-v0.5.0</id>
+    <title>ONNX Runtime WebGPU Plugin EP v0.5.0</title>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu%2Fv0.5.0"/>
+    <summary>ONNX Runtime WebGPU Plugin EP v0.5.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnxruntime:v1.30.1</id>
+    <title>ONNX Runtime v1.30.1</title>
+    <updated>2026-10-29T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/v1.30.1"/>
+    <summary>ONNX Runtime v1.30.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnx:v1.23.2</id>
+    <title>Release 1.23.2</title>
+    <updated>2026-10-06T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.23.2"/>
+    <summary>Release 1.23.2</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:openvino:2026.4.1</id>
+    <title>2026.4.1</title>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.1"/>
+    <summary>2026.4.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnx:v1.23.1</id>
+    <title>Release 1.23.1</title>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.23.1"/>
+    <summary>Release 1.23.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:executorch:v1.5.1</id>
+    <title>v1.5.1</title>
+    <updated>2026-09-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pytorch/executorch/releases/tag/v1.5.1"/>
+    <summary>v1.5.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnx:v1.23.0</id>
+    <title>v1.23.0</title>
+    <updated>2026-09-18T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.23.0"/>
+    <summary>v1.23.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:openvino:2026.4.0</id>
+    <title>2026.4.0</title>
+    <updated>2026-09-18T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.4.0"/>
+    <summary>2026.4.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:executorch:v1.5.0</id>
+    <title>v1.5.0</title>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pytorch/executorch/releases/tag/v1.5.0"/>
+    <summary>v1.5.0</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:openvino:2026.3.1</id>
+    <title>2026.3.1</title>
+    <updated>2026-08-26T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.3.1"/>
+    <summary>2026.3.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:executorch:v1.4.1</id>
+    <title>v1.4.1</title>
+    <updated>2026-08-14T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pytorch/executorch/releases/tag/v1.4.1"/>
+    <summary>v1.4.1</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:executorch:v1.4.0</id>
+    <title>v1.4</title>
+    <updated>2026-08-07T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/pytorch/executorch/releases/tag/v1.4.0"/>
+    <summary>v1.4</summary>
+  </entry>
+  <entry>
+    <id>tag:edgesutra-ai,2026:onnx:v1.22.0</id>
+    <title>v1.22.0</title>
+    <updated>2026-07-02T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.22.0"/>
+    <summary>v1.22.0</summary>
+  </entry>
+</feed>

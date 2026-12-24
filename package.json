@@ -63,7 +63,16 @@
     "check:api-coverage": "node --test --experimental-test-coverage --test-coverage-include=packages/api/** --test-coverage-include=scripts/build-types.mjs --test-coverage-include=scripts/check-api-report.mjs --test-coverage-include=scripts/check-dependencies.mjs --test-coverage-include=scripts/lib/args.mjs --test-coverage-lines=90 --test-coverage-branches=80 tests/api.test.mjs tests/api-checks.test.mjs",
     "check:gallery": "node scripts/check-gallery.mjs",
     "check:launch": "node scripts/check-launch.mjs",
-    "check:no-social": "node scripts/check-no-social.mjs"
+    "check:no-social": "node scripts/check-no-social.mjs",
+    "check:watch": "node scripts/check-watch.mjs",
+    "check:feed": "node scripts/check-feed.mjs",
+    "check:whats-new": "node scripts/check-whats-new.mjs",
+    "check:readiness": "node scripts/check-readiness-pages.mjs",
+    "check:watch-workflow": "node scripts/check-watch-workflow.mjs",
+    "check:watch-ui": "node scripts/check-watch-ui.mjs",
+    "watch:update": "node scripts/watch-update.mjs",
+    "watch:fixture": "node scripts/watch-update.mjs --fixture fixtures/watch --now 2026-12-24",
+    "readiness:build": "node scripts/build-readiness.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {

@@ -187,3 +187,12 @@ html,body{overflow-x:clip}
 #share-text{display:block;width:100%;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
 #result label{font-weight:700}#error{color:var(--bad);font-weight:700}.empty{padding:16px;border:1px dashed var(--border-strong);border-radius:14px}
 .prose .btn, #result .btn, .try .btn{min-height:44px}
+/* ---------- Edge AI Watch ---------- */
+.watch-banner{margin:16px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--warn);background:var(--warn-bg);color:var(--text);font-weight:650}
+.watch-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.watch-chip{min-height:44px;min-width:44px;cursor:pointer}
+.watch-list{padding-left:18px}.watch-list li{margin:12px 0}.watch-list p{margin:4px 0;color:var(--muted)}
+.watch-table{display:none}
+.watch-dl{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(0,1fr);gap:8px 16px}.watch-dl dt{font-weight:700}.watch-dl dd{margin:0}
+@media (min-width:960px){ol.watch-list{display:none}.watch-table{display:block}}
+[data-kind].watch-hide,tr.watch-hide,li.watch-hide{display:none}

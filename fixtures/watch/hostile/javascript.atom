@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>bad</id>
+    <updated>2026-12-18T10:02:59Z</updated>
+    <link rel="alternate" href="javascript:alert(1)"/>
+    <title>v1.0.0</title>
+  </entry>
+</feed>

@@ -35,6 +35,9 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 - [Threat model](docs/THREAT_MODEL.md)
 - [Proof: recorded test run](docs/proof/README.md)
 - [Device gallery](devices/README.md): five vendor-declared targets; `NOT_RUN` / `NOT_MEASURED`
+- [What is new: Edge AI Watch](https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/)
+- [Atom feed](https://shahvatsalofficial.github.io/edgesutra-ai/feed.xml)
+- [Readiness pages from real audits](https://shahvatsalofficial.github.io/edgesutra-ai/readiness/)
 
 ## Facts for citation
 - Evidence tiers: MEASURED_ON_DEVICE, MEASURED_HOST_ONLY, IMPORTED_MEASUREMENT, STATIC_MATCH, MODELED_ESTIMATE, NOT_RUN, UNKNOWN, BLOCKED, FAILED, HUMAN_REVIEW_REQUIRED.

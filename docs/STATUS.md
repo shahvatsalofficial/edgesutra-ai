@@ -21,6 +21,8 @@
 | Device examples gallery with provenance | Working locally (unreleased) | `devices/`; `check-devices` and `audit-devices`; numbers as declared by vendor; nothing probed |
 | Public library API and TypeScript types | Working locally (unreleased) | `import "edgesutra-ai"`; checked by `tests/api.test.mjs`, `npm run typecheck`, `check:types`, `check:api` |
 | Share-safe result card, badge, Try page, results gallery | Working locally (unreleased) | `edgesutra card`, `edgesutra badge`; checks `check:gallery`, `check:launch`, `check:no-social`. A card is a picture of a report, not device proof. Launch drafts are never posted. Results live at `/results/`; device examples stay at `/gallery/`. |
+| Edge AI Watch (`data/watch.json`, `/whats-new/`, `feed.xml`) | Working locally (unreleased) | Recorded GitHub release titles only; weekly workflow opens a PR and never pushes to main |
+| Readiness pages from real audit bundles | Working locally (unreleased) | Built only from pinned fixture ONNX audits; device execution stays `NOT_RUN` |
 | Regression exit code for `compare` | **Planned** | No regression threshold exists; `compare` never exits 1 |
 | CI workflows Windows/macOS/Linux | Configured and run on GitHub | See Actions history; macOS runs Node 22 only |
 | Single-file executable (Windows and Linux, Node SEA) | Working locally on Windows; Linux is a CI job | Embeds Node; fixtures/schemas/rules are SEA assets. `esbuild` and `postject` are build-only. Attestation runs only when `binaries.yml` is called with `attest: true`. |

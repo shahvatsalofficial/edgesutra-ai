@@ -175,6 +175,8 @@ Full detail: [docs/STATUS.md](docs/STATUS.md) · [Evidence model](docs/EVIDENCE_
 
 Full documentation site (executive, functional, architecture, technical, user guide, security, evidence, test report, legal, roadmap): **<https://shahvatsalofficial.github.io/edgesutra-ai/>**
 
+What is new (Edge AI Watch, Atom feed): **<https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/>** · [feed.xml](https://shahvatsalofficial.github.io/edgesutra-ai/feed.xml)
+
 ## Trust, proof and legal
 
 - **Recorded test run, TAP log and environment:** [`docs/proof/`](docs/proof/README.md); a sample audit is committed at [`examples/reports/audit/`](examples/reports/audit/audit-report.md).

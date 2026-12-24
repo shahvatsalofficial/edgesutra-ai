@@ -15,8 +15,9 @@ dist-test*/
 card-out/
 edgesutra-card/
 test-results/
+watch-ui-artifacts/
+.watch-changed
 smoke/
 .remember/
-dist/
 sea-prep.blob
 *.exe
