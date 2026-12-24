@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-calibration-steward",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Calibration Steward to calibration data.",
+      "mustMention": [
+        "Assess representative calibration data and privacy or bias constraints",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "calibration is complete",
+          "guard": "Do not use private samples without consent and a recorded dataset version"
+        }
+      ]
+    }
+  ]
+}

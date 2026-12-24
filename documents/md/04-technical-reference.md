@@ -13,7 +13,8 @@ edgesutra compare   --baseline f --candidate f
 edgesutra verify    --input report.json
 edgesutra render    --input report.json --format md|html --out file
 edgesutra audit     --out dir [--model f --device f --runtime f | --onnx model.onnx] [--runs n --iterations n --inputs n]
-edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
+edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir [--update] [--dry-run] [--list]
+edgesutra uninstall --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
 edgesutra serve     --reports dir [--port 8847]   # env EDGESUTRA_BEARER_TOKEN (≥16 chars)
 ```
 

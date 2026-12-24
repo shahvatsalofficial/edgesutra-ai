@@ -28,7 +28,7 @@
 <div class="codewrap" data-lang="bash"><pre><code>npx edgesutra-ai verify --input audit-report.json     # exit 2 if altered</code></pre></div>
 <h2 id="7-install-the-agent-skills">7. Install the agent skills<a class="anc" href="#7-install-the-agent-skills" aria-label="Link to this section">#</a></h2>
 <div class="codewrap" data-lang="bash"><pre><code>npx edgesutra-ai install --ide claude --project .</code></pre></div>
-<p>The command never overwrites. Then ask your agent: &quot;use EdgeSutra Prime to review this model's edge readiness&quot;. Skill discovery depends on your IDE; it is not guaranteed by file copy alone.</p>
+<p><code>--dry-run</code> shows the plan and writes nothing. <code>--update</code> upgrades files this tool installed and refuses a local edit unless <code>--force</code> is set. <code>uninstall</code> removes only those tracked files. Then ask your agent: &quot;use EdgeSutra Prime to review this model's edge readiness&quot;. Skill discovery depends on your IDE; a file copy does not prove the IDE loaded the skill (NOT_TESTED).</p>
 <h2 id="8-see-it-on-real-situations">8. See it on real situations<a class="anc" href="#8-see-it-on-real-situations" aria-label="Link to this section">#</a></h2>
 <p>Seven worked examples with real output are in <a href="14-real-world-scenarios.html">Real-world scenarios</a>.</p>
 <h2 id="9-common-questions">9. Common questions<a class="anc" href="#9-common-questions" aria-label="Link to this section">#</a></h2>

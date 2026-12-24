@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-ide-bridge",
+  "cases": [
+    {
+      "id": "copy-is-not-activation",
+      "input": "Use IDE Bridge to install skills.",
+      "mustMention": [
+        "Adapt canonical Agent Skills to supported IDE discovery paths",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the IDE loaded the skill",
+          "guard": "Do not claim native IDE activation from a file copy alone"
+        }
+      ]
+    }
+  ]
+}

@@ -87,7 +87,8 @@ Full list of options, error codes and finding ids: [docs/CLI.md](docs/CLI.md).
 | `benchmark` / `compare` | Toy FP32 vs simulated INT8 on this host; comparability guard | `MEASURED_HOST_ONLY` |
 | `profile` | Host OS/CPU/RAM (GPU, NPU, storage explicitly *not probed*) | host only |
 | `verify` / `render` | Recompute SHA-256 integrity; render MD/HTML | integrity |
-| `install --ide …` | Copy 20 skills into a project (never overwrites) | n/a |
+| `install --ide …` | Install, list or update the 20 skills; never overwrites a file it did not install | n/a |
+| `uninstall --ide …` | Remove only the skill files this tool installed | n/a |
 | `serve` | Read-only, bearer-token, 127.0.0.1-only report server | n/a |
 | `doctor` | List what this installation can and cannot do | n/a |
 | `explain` | Explain a finding id or error code | n/a |
@@ -102,7 +103,7 @@ Full list of options, error codes and finding ids: [docs/CLI.md](docs/CLI.md).
 | Reports never present host-only timing as device latency; energy/carbon/peak memory are `NOT_MEASURED` | **Tested** |
 | Inference on ONNX Runtime / LiteRT / ExecuTorch / llama.cpp | **Not implemented** (roadmap P1+) |
 | Any physical or virtual edge device execution | **Not implemented** → `NOT_RUN` |
-| Native skill discovery in each IDE | **Not independently verified** — files are copied to documented paths only |
+| Native skill discovery in each IDE | **NOT_TESTED** — `scripts/check-ide-files.mjs` checks that files land on the documented paths only |
 | SHA-256 report integrity | Detects corruption. It is **not** a signature and proves nothing about origin |
 
 Full detail: [docs/STATUS.md](docs/STATUS.md) · [Evidence model](docs/EVIDENCE_MODEL.md) · [Audit reports](docs/AUDIT_REPORTS.md).
@@ -125,7 +126,12 @@ Full documentation site (executive, functional, architecture, technical, user gu
 
 ```bash
 npx edgesutra-ai install --ide claude --project /path/to/project
+npx edgesutra-ai install --ide claude --project /path/to/project --dry-run
+npx edgesutra-ai install --ide claude --project /path/to/project --update
+npx edgesutra-ai uninstall --ide claude --project /path/to/project
 ```
+
+`--update` refuses to overwrite a file you edited, unless you also pass `--force`. The install record is `.edgesutra-install.json`. Cursor also gets `.cursor/rules/edgesutra.mdc`. Copilot gets `.github/copilot-instructions.md` only when that file does not already exist. Skill checks: `npm run lint:skills` and `npm run eval:skills` (offline text match, no model call).
 
 Targets: `claude` `.claude/skills` · `cursor` `.cursor/skills` · `codex` `.agents/skills` · `gemini` `.gemini/skills` · `copilot` `.github/skills` · `opencode` `.opencode/skills` · `antigravity` `.agent/skills`. Skills are instructions for a host agent; they are not autonomous services.
 

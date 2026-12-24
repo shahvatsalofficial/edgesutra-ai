@@ -19,7 +19,7 @@ The same layers, in detail:
 | Core | `packages/core/*.mjs` | Pure functions: `inspectOnnx`, `checkCompatibility`, `makePlan`, `benchmarkToy`, `runAudit`, `installSkills` | Node built-ins |
 | Reporting | `packages/reporting/report.mjs` | One block model → Markdown and HTML | core/util |
 | Server | `packages/server/index.mjs` | 127.0.0.1, GET-only, bearer auth, filename allowlist | core/util |
-| Skills | `skills/*/SKILL.md`, `agents/`, `.claude/agents/` | Role instructions for host agents | none (data) |
+| Skills | `skills/*/SKILL.md`, `skills/edgesutra-shared/`, `agents/`, `.claude/agents/` | Role instructions for host agents | none (data) |
 | Governance | `rules/`, `policies/`, `workflows/`, `schemas/` | Contracts the roles and reports follow | none (data) |
 
 ## Key decisions (ADR summaries)

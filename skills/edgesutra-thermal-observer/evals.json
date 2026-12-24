@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-thermal-observer",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Thermal Observer to thermal behavior.",
+      "mustMention": [
+        "Plan thermal throttling",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "thermal throttling is fine",
+          "guard": "Do not claim thermal or battery behavior without a sustained-load measurement"
+        }
+      ]
+    }
+  ]
+}

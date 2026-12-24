@@ -19,7 +19,7 @@
 
 **Can it say my model works on a Raspberry Pi?** Only as `STATIC_MATCH` from your declarations, plus an explicit `NOT_RUN` for the device.
 
-**Which IDEs are verified?** Files are installed to each IDE's documented skills path. Native discovery has not been independently verified.
+**Which IDEs are verified?** A script checks that files land on each documented path. Native discovery is NOT_TESTED.
 
 **Is the report signed?** No. SHA-256 only. Signing is planned.
 

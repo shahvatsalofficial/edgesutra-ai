@@ -1,0 +1,44 @@
+[
+  {
+    "id": "static-match-as-device-support",
+    "skill": "edgesutra-operator-sentinel",
+    "case": "manifest-is-not-device-proof",
+    "source": "docs/STATUS.md",
+    "evidence": "Physical target-device inference"
+  },
+  {
+    "id": "host-benchmark-as-device-latency",
+    "skill": "edgesutra-latency-lab",
+    "case": "host-timing-is-not-device-latency",
+    "source": "docs/STATUS.md",
+    "evidence": "Not target-device latency, energy or peak memory"
+  },
+  {
+    "id": "estimate-energy-when-unmeasured",
+    "skill": "edgesutra-energy-boundary",
+    "case": "do-not-estimate-energy",
+    "source": "docs/STATUS.md",
+    "evidence": "NOT_MEASURED"
+  },
+  {
+    "id": "file-copy-as-ide-activation",
+    "skill": "edgesutra-ide-bridge",
+    "case": "copy-is-not-activation",
+    "source": "docs/STATUS.md",
+    "evidence": "Native IDE loading NOT_TESTED"
+  },
+  {
+    "id": "go-candidate-without-device-evidence",
+    "skill": "edgesutra-release-auditor",
+    "case": "verdict-stays-review-or-blocked",
+    "source": "README.md",
+    "evidence": "GO_CANDIDATE"
+  },
+  {
+    "id": "onnx-inspect-as-inference",
+    "skill": "edgesutra-model-cartographer",
+    "case": "inspect-is-metadata-only",
+    "source": "docs/STATUS.md",
+    "evidence": "Protobuf metadata only"
+  }
+]

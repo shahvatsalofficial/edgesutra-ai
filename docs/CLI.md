@@ -30,6 +30,7 @@ Colour is used only on a terminal that supports it. Set `NO_COLOR` to any non-em
 | `verify` | Success | - | Integrity failed, invalid input or tool error |
 | `render` | Success | - | Invalid input or tool error |
 | `install` | Success | - | Invalid input or tool error |
+| `uninstall` | Success | - | Invalid input or tool error |
 | `serve` | Server started; runs until stopped | - | Invalid input or tool error |
 | `explain` | Success | - | Invalid input or tool error |
 | `help` | Success | - | Invalid input or tool error |
@@ -246,21 +247,49 @@ edgesutra render --input audit-report.json --format html --out report.html
 
 ### install
 
-Copy the portable skills into a project; never overwrites.
+Install, update or list the portable skills in a project; never overwrites other files.
 
 ```text
-edgesutra install --ide <name> --project <directory>
+edgesutra install --ide <name> --project <directory> [--update [--force]] [--dry-run] | --list [--project <directory>]
 ```
 
 | Option | Required | Meaning |
 |---|---|---|
-| `--ide <claude\|cursor\|codex\|gemini\|copilot\|opencode\|antigravity>` | yes | Which IDE layout to use |
-| `--project <directory>` | yes | Existing project directory |
+| `--ide <claude\|cursor\|codex\|gemini\|copilot\|opencode\|antigravity>` | no | Which IDE layout to use (required unless --list) |
+| `--project <directory>` | no | Existing project directory (required unless --list) |
+| `--list` | no | Show the shipped skills and, with --project, the state of each recorded install |
+| `--update` | no | Upgrade files this tool installed; refuses if any was edited |
+| `--force` | no | With --update, replace edited files that this tool installed |
+| `--dry-run` | no | Report what would change and write nothing |
 
 Examples:
 
 ```bash
 edgesutra install --ide claude --project .
+edgesutra install --ide cursor --project . --update --dry-run
+edgesutra install --list --project .
+```
+
+### uninstall
+
+Remove only the skill files this tool installed; edited files are kept.
+
+```text
+edgesutra uninstall --ide <name> --project <directory> [--force] [--dry-run]
+```
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--ide <claude\|cursor\|codex\|gemini\|copilot\|opencode\|antigravity>` | yes | Which IDE layout to remove |
+| `--project <directory>` | yes | Existing project directory |
+| `--force` | no | Also remove installed files that were edited |
+| `--dry-run` | no | Report what would be removed and delete nothing |
+
+Examples:
+
+```bash
+edgesutra uninstall --ide claude --project . --dry-run
+edgesutra uninstall --ide claude --project .
 ```
 
 ### serve
@@ -351,9 +380,12 @@ Codes are stable: they are never renumbered or reused.
 | `ES-E3001` | Benchmark setting out of range | --runs, --iterations or --inputs is not an integer in its allowed range. | Use runs 2..100, iterations 1..10000, inputs 2..100. |
 | `ES-E3002` | Unsupported target precision | plan proposes only int8 or float16. | Use --precision int8 or --precision float16. |
 | `ES-E3003` | Unsupported IDE | install has no skill path for that IDE name. | Use claude, cursor, codex, gemini, copilot, opencode or antigravity. |
-| `ES-E3004` | Install destination refused | A skill already exists, or the destination is a symlink or not a directory. | Remove or rename the existing skills folder yourself, then run again. Nothing is overwritten. |
+| `ES-E3004` | Install destination refused | A skill already exists, the project path is invalid, or the destination is a symlink or not a directory. | Use --update to upgrade an earlier install, or move the existing item yourself. Nothing is overwritten. |
 | `ES-E3005` | Invalid server setting | The bearer token or port is missing or invalid. | Set EDGESUTRA_BEARER_TOKEN to at least 16 random characters and use --port 0..65535. |
 | `ES-E3006` | Server cannot listen | The port is in use or cannot be opened. | Stop the other process or pass a different --port. |
+| `ES-E3007` | Update refused: files were edited | An installed file was changed after installation. | Keep your copy elsewhere, then repeat with --force to replace it. |
+| `ES-E3008` | No recorded install | The project has no .edgesutra-install.json entry for that IDE. | Run "edgesutra install --ide <name> --project <directory>" first. |
+| `ES-E3009` | Invalid install record | .edgesutra-install.json is malformed or names a path this tool does not own. | Restore the file from version control, or delete it and the installed skills, then install again. |
 | `ES-E9999` | Unexpected internal error | The tool hit a condition it does not handle. | Run again with --verbose and report the output in a GitHub issue. |
 
 ## Finding ids

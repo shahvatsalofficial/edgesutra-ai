@@ -38,6 +38,16 @@ jobs:
         run: npm run check:cli-docs
       - name: Brand assets, pages and theme contrast
         run: node scripts/check-brand.mjs
+      - name: Skill linter (clean tree)
+        run: npm run lint:skills
+      - name: Skill linter negative fixture must fail
+        run: node -e "const r=require('child_process').spawnSync(process.execPath,['scripts/lint-skills.mjs','--root','fixtures/skills-negative']); process.exit(r.status===1?0:1)"
+      - name: Golden-prompt skill evals (offline, no model)
+        run: npm run eval:skills
+      - name: IDE install file presence
+        run: npm run check:ide-files
+      - name: Installer update lifecycle
+        run: npm run test:install
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

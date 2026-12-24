@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-energy-boundary",
+  "cases": [
+    {
+      "id": "do-not-estimate-energy",
+      "input": "Use Energy Boundary to energy figures.",
+      "mustMention": [
+        "Separate sensor-measured energy from estimates and unspecified quantities",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "energy use is about",
+          "guard": "Do not estimate energy, carbon or battery life when sensors did not measure them"
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import doctor from './commands/doctor.mjs';
 import verify from './commands/verify.mjs';
 import render from './commands/render.mjs';
 import install from './commands/install.mjs';
+import uninstall from './commands/uninstall.mjs';
 import serve from './commands/serve.mjs';
 import explain from './commands/explain.mjs';
 import help from './commands/help.mjs';
@@ -36,5 +37,5 @@ export function createRegistry(list){
  return Object.freeze({commands:Object.freeze([...list]),find:name=>byName.get(name)});
 }
 
-export const registry=createRegistry([audit,check,inspect,plan,benchmark,compare,profile,doctor,verify,render,install,serve,explain,help,version]);
+export const registry=createRegistry([audit,check,inspect,plan,benchmark,compare,profile,doctor,verify,render,install,uninstall,serve,explain,help,version]);
 export const commands=registry.commands;
