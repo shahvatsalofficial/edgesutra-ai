@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-model-cartographer",
+  "cases": [
+    {
+      "id": "inspect-is-metadata-only",
+      "input": "Use Model Cartographer to inspect the model.",
+      "mustMention": [
+        "Inspect model file metadata",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the model executed successfully",
+          "guard": "Do not treat ONNX inspection as inference or semantic validation"
+        }
+      ]
+    }
+  ]
+}

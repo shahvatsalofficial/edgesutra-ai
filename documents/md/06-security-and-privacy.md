@@ -13,7 +13,7 @@ Least privilege, read-only by default, untrusted-input handling, no secrets in a
 | Report tampering | SHA-256 recomputation (`verify`, `render` refuse invalid) | tamper tests |
 | Token theft / brute force on `serve` | ≥16-char token, constant-time compare, 127.0.0.1 only | server tests |
 | Path traversal on `serve` | Filename allowlist regex, `..` rejection | traversal test |
-| Overwriting user files on install | No-overwrite policy | overwrite test |
+| Overwriting user files on install | No-overwrite policy; update refuses local edits without `--force` | overwrite and update tests |
 | Supply-chain | Zero dependencies; CI secret scan; npm provenance on release | CI |
 | Prompt injection from model cards | Skills treat all model metadata as untrusted; no execution of model-provided commands | skill text, `rules/input-trust.md` |
 

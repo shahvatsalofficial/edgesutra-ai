@@ -8,6 +8,7 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 - `npx edgesutra-ai --version` (package name: edgesutra-ai, binaries: edgesutra, edgesutra-ai)
 - `npx edgesutra-ai audit --out ./edge-audit` writes audit-report.json, audit-report.md, audit-report.html, SHA256SUMS.txt
 - `npx edgesutra-ai help <command>` shows options, examples and exit codes
+- Skills: `install --ide <host> --project <dir>`, then `--update` or `uninstall`. `--dry-run` writes nothing. Native IDE activation is NOT_TESTED
 - `edgesutra explain ES-COMPAT-OPERATORS` (or `npx edgesutra-ai explain ...`) explains a finding id or error code
 - `--json` prints one JSON object (errors included); also `--quiet`, `--verbose`, `NO_COLOR`
 - Node.js 22+, zero runtime dependencies, no API keys, no network access
@@ -16,6 +17,7 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 - [README](README.md)
 - [CLI reference: commands, exit codes, error codes](docs/CLI.md)
 - [Status: working vs planned](docs/STATUS.md)
+- [IDE skills and portability](docs/IDE_COMPATIBILITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Evidence model](docs/EVIDENCE_MODEL.md)
 - [Audit reports](docs/AUDIT_REPORTS.md)

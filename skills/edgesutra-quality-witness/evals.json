@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-quality-witness",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Quality Witness to quality comparison.",
+      "mustMention": [
+        "Measure model/task correctness and compare outputs after conversion",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the model is accurate",
+          "guard": "Do not treat toy quality error as task accuracy on held-out data"
+        }
+      ]
+    }
+  ]
+}

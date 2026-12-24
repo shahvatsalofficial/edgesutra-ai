@@ -20,7 +20,7 @@
 | F-06 | Seal every artifact with SHA-256 integrity; `verify` recomputes it | Implemented, tested |
 | F-07 | Render reports as Markdown and HTML with identical content; HTML must escape all external text | Implemented, tested |
 | F-08 | `audit` writes JSON+MD+HTML, artifacts and `SHA256SUMS.txt`; verdict `BLOCKED` or `REVIEW_REQUIRED` only | Implemented, tested |
-| F-09 | Install 20 skills into 7 IDE conventions without overwrite or symlink traversal | Implemented, tested |
+| F-09 | Install, update and uninstall 20 skills into 7 IDE conventions without overwrite or symlink traversal | Implemented, tested |
 | F-10 | Serve reports read-only on 127.0.0.1 with bearer auth | Implemented, tested |
 | F-11 | Run real ONNX Runtime inference | **Not implemented** |
 | F-12 | Run on a physical device / measure energy | **Not implemented** |

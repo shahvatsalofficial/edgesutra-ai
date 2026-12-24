@@ -11,7 +11,8 @@
 | Latency / process CPU / post-run RSS | Working locally | Not target-device latency, energy or peak memory |
 | Integrity hash and reports | Working locally | SHA-256 checksum, **not** signed provenance |
 | 20 specialist `SKILL.md` files | Authored | Instructions only; autonomous role activation untested |
-| Project-local skill installer | Working for listed path conventions | Native IDE loading not independently verified; symlink-refusal tests skip on hosts that forbid symlinks |
+| Project-local skill installer | Working: install, list, dry-run, update, uninstall | File presence checked by script. Native IDE loading NOT_TESTED. Symlink tests skip where the OS forbids symlinks |
+| Skill linter and golden-prompt evals | Working locally (unreleased) | Text checks only. No model is called |
 | Local read-only authenticated report server | Working locally | 127.0.0.1 only, not enterprise-ready |
 | Audit report (JSON + MD + HTML + SHA256SUMS) | Working locally | `edgesutra audit`; verdict BLOCKED or REVIEW_REQUIRED only |
 | CLI `--json`, `--quiet`, `--verbose`, `NO_COLOR`, per-command help, "did you mean" | Working locally (unreleased) | `tests/cli-ux.test.mjs` |

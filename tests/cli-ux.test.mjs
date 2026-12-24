@@ -67,6 +67,7 @@ const SUCCESS={
  render:()=>['render','--input',report,'--format','html','--out',tmp('r.html')],
  install:()=>['install','--ide','claude','--project',fresh()],
  audit:()=>['audit','--out',fresh(),...SMALL],
+ uninstall:()=>{const p=fresh();cli(['install','--ide','claude','--project',p]);return ['uninstall','--ide','claude','--project',p];},
  serve:null, // long running: covered separately
  explain:()=>['explain','ES-COMPAT-OPERATORS'],
  help:()=>['help','audit'],
@@ -203,6 +204,7 @@ const EXITS={
  verify:{2:()=>['verify','--input',tampered]},
  render:{2:()=>['render','--input',report,'--format','pdf','--out',tmp('x')]},
  install:{2:()=>['install','--ide','vim','--project',dir]},
+ uninstall:{2:()=>['uninstall','--ide','claude','--project',fresh()]},
  audit:{1:()=>['audit','--out',fresh(),...BAD_M,...SMALL],2:()=>['audit']},
  serve:{2:()=>['serve','--reports',dir]},
  explain:{2:()=>['explain','ES-NOPE']},
@@ -246,6 +248,9 @@ const TRIGGERS={
  'ES-E3003':()=>['install','--ide','vim','--project',dir],
  'ES-E3004':()=>{const p=fresh();cli(['install','--ide','claude','--project',p]);return ['install','--ide','claude','--project',p];},
  'ES-E3005':()=>['serve','--reports',dir],
+ 'ES-E3007':()=>{const p=fresh();cli(['install','--ide','claude','--project',p]);fs.writeFileSync(path.join(p,'.claude','skills','edgesutra-prime','SKILL.md'),'mine');return ['install','--ide','claude','--project',p,'--update'];},
+ 'ES-E3008':()=>['uninstall','--ide','claude','--project',fresh()],
+ 'ES-E3009':()=>{const p=fresh();fs.writeFileSync(path.join(p,'.edgesutra-install.json'),'[]');return ['uninstall','--ide','claude','--project',p];},
 };
 
 test('each stable error code is reachable with message, cause and fix',()=>{

@@ -32,7 +32,11 @@
     "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
     "check:brand": "node scripts/check-brand.mjs",
     "check:devices": "node scripts/check-devices.mjs",
-    "audit:devices": "node scripts/audit-devices.mjs"
+    "audit:devices": "node scripts/audit-devices.mjs",
+    "lint:skills": "node scripts/lint-skills.mjs",
+    "eval:skills": "node scripts/eval-skills.mjs",
+    "check:ide-files": "node scripts/check-ide-files.mjs",
+    "test:install": "node --test tests/install-update.test.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
@@ -67,6 +71,9 @@
     "assets/brand/svg/logo-horizontal-light.svg",
     "assets/brand/svg/favicon.svg",
     "skills",
+    "scripts/lint-skills.mjs",
+    "scripts/eval-skills.mjs",
+    "scripts/check-ide-files.mjs",
     "agents",
     ".claude/agents",
     "fixtures",

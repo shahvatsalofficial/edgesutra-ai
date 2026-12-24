@@ -26,9 +26,12 @@ export const ERRORS=Object.freeze([
  e('ES-E3001','Benchmark setting out of range','--runs, --iterations or --inputs is not an integer in its allowed range.','Use runs 2..100, iterations 1..10000, inputs 2..100.'),
  e('ES-E3002','Unsupported target precision','plan proposes only int8 or float16.','Use --precision int8 or --precision float16.'),
  e('ES-E3003','Unsupported IDE','install has no skill path for that IDE name.','Use claude, cursor, codex, gemini, copilot, opencode or antigravity.'),
- e('ES-E3004','Install destination refused','A skill already exists, or the destination is a symlink or not a directory.','Remove or rename the existing skills folder yourself, then run again. Nothing is overwritten.'),
+ e('ES-E3004','Install destination refused','A skill already exists, the project path is invalid, or the destination is a symlink or not a directory.','Use --update to upgrade an earlier install, or move the existing item yourself. Nothing is overwritten.'),
  e('ES-E3005','Invalid server setting','The bearer token or port is missing or invalid.','Set EDGESUTRA_BEARER_TOKEN to at least 16 random characters and use --port 0..65535.'),
  e('ES-E3006','Server cannot listen','The port is in use or cannot be opened.','Stop the other process or pass a different --port.'),
+ e('ES-E3007','Update refused: files were edited','An installed file was changed after installation.','Keep your copy elsewhere, then repeat with --force to replace it.'),
+ e('ES-E3008','No recorded install','The project has no .edgesutra-install.json entry for that IDE.','Run "edgesutra install --ide <name> --project <directory>" first.'),
+ e('ES-E3009','Invalid install record','.edgesutra-install.json is malformed or names a path this tool does not own.','Restore the file from version control, or delete it and the installed skills, then install again.'),
  e('ES-E9999','Unexpected internal error','The tool hit a condition it does not handle.','Run again with --verbose and report the output in a GitHub issue.'),
 ]);
 

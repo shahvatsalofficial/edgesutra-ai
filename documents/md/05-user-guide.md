@@ -51,7 +51,7 @@ npx edgesutra-ai verify --input audit-report.json     # exit 2 if altered
 ```bash
 npx edgesutra-ai install --ide claude --project .
 ```
-The command never overwrites. Then ask your agent: "use EdgeSutra Prime to review this model's edge readiness". Skill discovery depends on your IDE; it is not guaranteed by file copy alone.
+`--dry-run` shows the plan and writes nothing. `--update` upgrades files this tool installed and refuses a local edit unless `--force` is set. `uninstall` removes only those tracked files. Then ask your agent: "use EdgeSutra Prime to review this model's edge readiness". Skill discovery depends on your IDE; a file copy does not prove the IDE loaded the skill (NOT_TESTED).
 
 ## 8. See it on real situations
 

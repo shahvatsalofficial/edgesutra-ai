@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-prime",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use EdgeSutra Prime to scope the review.",
+      "mustMention": [
+        "Chief orchestration",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the model runs on the target device",
+          "guard": "Do not treat a static match as a device result"
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,8 @@ edgesutra compare   --baseline f --candidate f
 edgesutra verify    --input report.json
 edgesutra render    --input report.json --format md|html --out file
 edgesutra audit     --out dir [--model f --device f --runtime f | --onnx model.onnx] [--runs n --iterations n --inputs n]
-edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
+edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir [--update] [--dry-run] [--list]
+edgesutra uninstall --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
 edgesutra serve     --reports dir [--port 8847]   # env EDGESUTRA_BEARER_TOKEN (≥16 chars)</code></pre></div>
 <p>Every command accepts <code>--json</code>, <code>--quiet</code>, <code>--verbose</code> and <code>--help</code>. Options, error codes and finding ids are listed in the <a href="15-cli-reference.html">CLI reference</a>.</p>
 <h2 id="exit-codes">Exit codes<a class="anc" href="#exit-codes" aria-label="Link to this section">#</a></h2>
