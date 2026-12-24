@@ -325,6 +325,7 @@ test('interactive model question with no default and empty answer is refused',as
 test('runInit covers remaining branches: positional dir, TTY prompt flag, force replace, non-file dest, write failure',async()=>{
  const yes={yes:true,model:FX('model-compatible.json')};
  await assert.rejects(()=>runInit({options:{...yes,dir:''},args:[]}),e=>e.code==='ES-E3007');
+ assert.equal(cli(['init','--yes','--model',FX('model-compatible.json'),'--dir','','--json']).status,2);
  await assert.rejects(()=>runInit({options:{...yes,model:'bad\0path'},args:[]}),e=>e.code==='ES-E2001');
  await assert.rejects(()=>runInit({options:{...yes,'budget-latency':'0'},args:[fresh()]}),e=>e.code==='ES-E1006');
  await assert.rejects(()=>runInit({options:{...yes,'budget-memory':'0'},args:[fresh()]}),e=>e.code==='ES-E1006');

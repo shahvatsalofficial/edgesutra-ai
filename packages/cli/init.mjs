@@ -84,7 +84,7 @@ export async function askAnswers({stdin,stderr,defaults={}}){
 }
 
 function destRoot(dirArg,positional){
- const raw=positional||dirArg||'.';
+ const raw=positional??dirArg??'.';
  rejectDotDot(raw,'--dir');
  const root=path.resolve(raw);
  if(fs.existsSync(root)){
