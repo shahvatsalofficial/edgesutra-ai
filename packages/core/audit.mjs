@@ -1,22 +1,23 @@
-import path from 'node:path';
 import {readJson,sealed,sha256,stable} from './util.mjs';
 import {profileHost} from './profile.mjs';
 import {checkCompatibility} from './compat.mjs';
 import {makePlan} from './plan.mjs';
 import {benchmarkToy} from './benchmark.mjs';
 import {inspectOnnx} from './onnx.mjs';
-import {VERSION,TOOL,ROOT} from './version.mjs';
+import {VERSION,TOOL} from './version.mjs';
+import {bundledJson} from './bundled.mjs';
 
 // Evidence tiers follow the master spec. Only tiers actually produced here are ever emitted.
 const TIER={host:'MEASURED_HOST_ONLY',static:'STATIC_MATCH',planned:'NOT_RUN'};
-const fx=p=>path.join(ROOT,'fixtures',p);
+export const readBundledFixture=name=>bundledJson(`fixtures/${name}`);
+const load= (user,fixture)=>user?readJson(user):readBundledFixture(fixture);
 
 export async function runAudit({model,device,runtime,onnx,bench={}}={}){
  const usingFixtures=!model&&!device&&!runtime&&!onnx;
- const dev=readJson(device||fx('device-cpu.json'));
+ const dev=load(device,'device-cpu.json');
  let mdl,rt,inspection=null;
- if(onnx){inspection=await inspectOnnx(onnx);mdl=inspection;rt=readJson(runtime||fx('runtime-onnx-cpu.json'));}
- else{mdl=readJson(model||fx('model-compatible.json'));rt=readJson(runtime||fx('runtime-toy.json'));}
+ if(onnx){inspection=await inspectOnnx(onnx);mdl=inspection;rt=load(runtime,'runtime-onnx-cpu.json');}
+ else{mdl=load(model,'model-compatible.json');rt=load(runtime,'runtime-toy.json');}
  const profile=profileHost(),compat=checkCompatibility(mdl,dev,rt),plan=makePlan(mdl,dev,rt,compat),benchmark=benchmarkToy(bench);
  const artifacts={'host-profile.json':profile,'compatibility.json':compat,'conversion-plan.json':plan,'benchmark-results.json':benchmark};
  if(inspection)artifacts['model-inspection.json']=inspection;

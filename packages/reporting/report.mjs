@@ -1,9 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import {validateHash} from '../core/util.mjs';
-import {ROOT} from '../core/version.mjs';
+import {bundledText} from '../core/bundled.mjs';
 // Reports must stay self-contained, so the brand files are inlined: no links, no network.
-const brand=n=>fs.readFileSync(path.join(ROOT,'assets/brand/svg',n),'utf8').trim();
+const brand=n=>bundledText(`assets/brand/svg/${n}`).trim();
 const LOGO=brand('logo-horizontal-light.svg').replace(/^<svg ([^>]*?)width="\d+" height="\d+" /,'<svg class="es-logo" role="img" aria-label="EdgeSutra AI" $1').replace(/<title>[^<]*<\/title>/,'');
 const FAVICON='data:image/svg+xml,'+encodeURIComponent(brand('favicon.svg'));
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');

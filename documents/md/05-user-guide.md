@@ -1,7 +1,7 @@
 # User guide
 
 ## 1. Requirements
-Node.js 22 or newer. Nothing else: no API key, no network, no GPU.
+Windows: download `edgesutra-win-x64.exe` and verify it with `Get-FileHash`. Linux: `edgesutra-linux-x64`. The executable embeds Node.js. The npm CLI still needs Node.js 22 or newer. Nothing else: no API key, no network, no GPU.
 
 ## 2. Your first audit (2 minutes)
 ```bash

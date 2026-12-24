@@ -12,3 +12,6 @@ coverage/
 audit-out/
 smoke/
 .remember/
+dist/
+sea-prep.blob
+*.exe

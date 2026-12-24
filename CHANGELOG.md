@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Single-file executables for Windows (`edgesutra-win-x64.exe`) and Linux (`edgesutra-linux-x64`) built with Node SEA. Fixtures, schemas, rules, skills and brand SVGs are embedded assets. Build-only tools `esbuild` and `postject` are pinned and are not shipped. CI workflow: `.github/workflows/binaries.yml` (`workflow_call`).
+
 ### Added (CLI)
 - `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
 - Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.

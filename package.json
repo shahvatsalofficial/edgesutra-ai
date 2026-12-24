@@ -30,7 +30,15 @@
     "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
     "test:cli-ux": "node --test tests/cli-ux.test.mjs",
     "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
-    "check:brand": "node scripts/check-brand.mjs"
+    "check:brand": "node scripts/check-brand.mjs",
+    "build:sea": "node scripts/build-sea.mjs",
+    "smoke:binary": "node scripts/smoke-binary.mjs",
+    "check:binaries-workflow": "node scripts/check-binary-workflow.mjs",
+    "test:binary": "node scripts/smoke-binary.mjs dist/edgesutra-win-x64.exe"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "postject": "1.0.0-alpha.6"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {

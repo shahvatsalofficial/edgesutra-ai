@@ -10,6 +10,8 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 - `npx edgesutra-ai help <command>` shows options, examples and exit codes
 - `edgesutra explain ES-COMPAT-OPERATORS` (or `npx edgesutra-ai explain ...`) explains a finding id or error code
 - `--json` prints one JSON object (errors included); also `--quiet`, `--verbose`, `NO_COLOR`
+- Windows: `edgesutra-win-x64.exe audit --out ./edge-audit` (Node.js is embedded; verify SHA-256 and the GitHub attestation)
+- Linux: `edgesutra-linux-x64` after `chmod +x`
 - Node.js 22+, zero runtime dependencies, no API keys, no network access
 
 ## Docs

@@ -1,0 +1,113 @@
+name: Binaries
+
+# Reusable Windows/Linux SEA build. The release integrator wires this with workflow_call.
+# This file does not publish, tag, or modify release.yml.
+on:
+  workflow_call:
+    inputs:
+      attest:
+        description: Create GitHub artifact attestations after checksums.
+        type: boolean
+        default: false
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: binaries-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: edgesutra-win-x64.exe
+          - os: ubuntu-latest
+            artifact: edgesutra-linux-x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned build-only tools
+        run: npm ci
+      - name: Build single-file executable
+        run: node scripts/build-sea.mjs --out dist/${{ matrix.artifact }}
+      - name: Smoke the binary
+        run: node scripts/smoke-binary.mjs dist/${{ matrix.artifact }}
+      - name: Fixture audit matches the npm CLI
+        run: node scripts/parity-binary.mjs dist/${{ matrix.artifact }}
+      - name: Network-denied harness records zero attempts
+        run: node scripts/net-binary.mjs dist/${{ matrix.artifact }}
+      - name: Upload binary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.artifact }}
+          if-no-files-found: error
+
+  checksums:
+    name: SHA-256 checksums
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist-bins
+      - name: Collect binaries
+        run: node -e "const fs=require('fs');const path=require('path');fs.mkdirSync('dist',{recursive:true});for (const name of ['edgesutra-win-x64.exe','edgesutra-linux-x64']) { const src=path.join('dist-bins',name,name); if(!fs.existsSync(src)) { console.error('missing '+src); process.exit(1);} fs.copyFileSync(src, path.join('dist', name)); }"
+      - name: Write SHA256SUMS
+        run: node scripts/write-sha256sums.mjs dist
+      - name: Upload checksums and binaries
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: edgesutra-binaries
+          path: dist
+          if-no-files-found: error
+
+  attest:
+    name: Attest binaries
+    needs: checksums
+    if: ${{ github.event_name == 'workflow_call' && inputs.attest }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: edgesutra-binaries
+          path: dist
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/edgesutra-win-x64.exe
+            dist/edgesutra-linux-x64
+            dist/SHA256SUMS

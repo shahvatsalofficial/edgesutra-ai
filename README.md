@@ -31,6 +31,18 @@ Exporting or quantizing a model is easy. Proving it runs well on a *specific* de
 
 The output is a reviewable **audit report** (Markdown + HTML + JSON) with a default-deny verdict: `BLOCKED` or `REVIEW_REQUIRED`. `GO_CANDIDATE` is never emitted without verified on-device evidence and human sign-off.
 
+## Install (Windows first)
+
+Download `edgesutra-win-x64.exe` from the GitHub release, then verify the SHA-256 in PowerShell:
+
+```powershell
+Get-FileHash .\edgesutra-win-x64.exe -Algorithm SHA256
+.\edgesutra-win-x64.exe --version
+.\edgesutra-win-x64.exe audit --out .\edge-audit
+```
+
+Linux: download `edgesutra-linux-x64`, then `chmod +x edgesutra-linux-x64 && ./edgesutra-linux-x64 audit --out ./edge-audit`. Compare the hash with `SHA256SUMS`. The binary embeds Node.js; a separate Node install is not required. Verify the GitHub artifact attestation with `gh attestation verify`. There is no auto-update and no telemetry.
+
 ## Quick start (2 minutes, Node.js 22+, no API key, no network)
 
 ```bash

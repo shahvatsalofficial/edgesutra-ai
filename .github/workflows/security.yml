@@ -36,8 +36,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
-      - name: package.json must declare no dependencies
-        run: node -e "const p=require('./package.json');const n=['dependencies','devDependencies','optionalDependencies','peerDependencies'].flatMap(k=>Object.keys(p[k]||{}));if(n.length){console.error(n);process.exit(1)}"
+      - name: package.json must declare no runtime dependencies
+        run: node -e "const p=require('./package.json');const runtime=['dependencies','optionalDependencies','peerDependencies'].flatMap(k=>Object.keys(p[k]||{}));if(runtime.length){console.error(runtime);process.exit(1)}const allowed={esbuild:'0.28.2',postject:'1.0.0-alpha.6'};const dev=p.devDependencies||{};const extra=Object.keys(dev).filter(k=>!Object.hasOwn(allowed,k));if(extra.length){console.error(extra);process.exit(1)}for(const [k,v] of Object.entries(allowed)){if(dev[k]&&dev[k]!==v){console.error(k+' must be pinned to '+v);process.exit(1)}}"
 
   workflows:
     name: Lint the workflows (actionlint, zizmor)
