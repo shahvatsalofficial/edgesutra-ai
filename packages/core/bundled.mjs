@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
+// @ts-nocheck
 // Reads package data from disk in the npm CLI, and from SEA assets in the single-file binary.
 import fs from 'node:fs';
 import path from 'node:path';

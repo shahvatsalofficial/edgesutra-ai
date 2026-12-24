@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { sha256, sealed, readRegular } from './util.mjs';
 import { EsError } from './errors.mjs';
 

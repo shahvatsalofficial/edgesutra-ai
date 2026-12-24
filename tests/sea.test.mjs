@@ -168,7 +168,7 @@ test('check-binary-workflow: clean workflow exits 0; planted unpinned action exi
 test('zero runtime dependencies remain; build-only tools are pinned exactly',()=>{
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  assert.equal(pkg.dependencies,undefined);
- assert.deepEqual(Object.keys(pkg.devDependencies||{}).sort(),['esbuild','postject']);
+ assert.deepEqual(Object.keys(pkg.devDependencies||{}).sort(),['@types/node','esbuild','postject','typescript']);
  for(const v of Object.values(pkg.devDependencies))assert.match(v,/^\d+\.\d+\.\d+/);
  assert.ok(fs.existsSync(path.join(ROOT,'package-lock.json')));
 });

@@ -6,16 +6,22 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 
 ## Install and run
 - `npx edgesutra-ai --version` (package name: edgesutra-ai, binaries: edgesutra, edgesutra-ai)
+- `npx edgesutra-ai init --yes --model model.json --dir .` writes declared manifests and edgesutra.config.json (never overwrites without --force)
+- `npx edgesutra-ai completion powershell` (also bash, zsh) prints a completion script generated from the command registry
 - `npx edgesutra-ai audit --out ./edge-audit` writes audit-report.json, audit-report.md, audit-report.html, SHA256SUMS.txt
 - `npx edgesutra-ai help <command>` shows options, examples and exit codes
+- `npx edgesutra-ai devices` lists the examples gallery; numbers are as declared by vendor, not probed
 - Skills: `install --ide <host> --project <dir>`, then `--update` or `uninstall`. `--dry-run` writes nothing. Native IDE activation is NOT_TESTED
 - `edgesutra explain ES-COMPAT-OPERATORS` (or `npx edgesutra-ai explain ...`) explains a finding id or error code
 - `--json` prints one JSON object (errors included); also `--quiet`, `--verbose`, `NO_COLOR`
+- Windows: `edgesutra-win-x64.exe audit --out ./edge-audit` (Node.js is embedded; verify SHA-256 and the GitHub attestation)
+- Linux: `edgesutra-linux-x64` after `chmod +x`
 - Node.js 22+, zero runtime dependencies, no API keys, no network access
 
 ## Docs
 - [README](README.md)
 - [CLI reference: commands, exit codes, error codes](docs/CLI.md)
+- [Library API: import edgesutra-ai](docs/API.md)
 - [Status: working vs planned](docs/STATUS.md)
 - [IDE skills and portability](docs/IDE_COMPATIBILITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -25,6 +31,7 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 - [Security model](docs/SECURITY_MODEL.md)
 - [Threat model](docs/THREAT_MODEL.md)
 - [Proof: recorded test run](docs/proof/README.md)
+- [Device gallery](devices/README.md): five vendor-declared targets; `NOT_RUN` / `NOT_MEASURED`
 
 ## Facts for citation
 - Evidence tiers: MEASURED_ON_DEVICE, MEASURED_HOST_ONLY, IMPORTED_MEASUREMENT, STATIC_MATCH, MODELED_ESTIMATE, NOT_RUN, UNKNOWN, BLOCKED, FAILED, HUMAN_REVIEW_REQUIRED.

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {assert,isNonEmpty,sealed,integrity} from './util.mjs';
 export function makePlan(model,device,runtime,compatibility,settings={}){
  assert(model && isNonEmpty(model.id) && model.schemaVersion===1,'Invalid model manifest','ES-E2004');

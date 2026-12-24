@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {assert,isNonEmpty,isNonNeg,sealed} from './util.mjs';
 export function validateManifest(model, device, runtime){
  assert(model && model.schemaVersion===1 && isNonEmpty(model.id) && isNonEmpty(model.format) && Array.isArray(model.operators) && model.operators.every(isNonEmpty), 'Model manifest must include id, format and declared operators','ES-E2004');

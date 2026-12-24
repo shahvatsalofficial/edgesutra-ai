@@ -11,6 +11,12 @@
 - Shared skill references under `skills/edgesutra-shared/`. Cursor rule and Copilot instructions written on install.
 - `install --update`, `--list`, `--dry-run` and `uninstall`. Edits are kept unless `--force`. Recorded in `.edgesutra-install.json`.
 
+### API
+- Public ESM library entry: `import {audit, inspect, check, plan, compare, verify, render} from "edgesutra-ai"`.
+- `package.json` `exports` publishes `.`, `./schemas/*` and `./package.json`. Deep imports of `packages/*.mjs` are private and are refused by Node.
+- TypeScript declarations in `types/`, generated from JSDoc. Checks: `npm run typecheck`, `check:types`, `check:api`, `check:deps`.
+- Semver policy for this surface is in [docs/API.md](docs/API.md). The recorded surface is `api/edgesutra.api.json`.
+
 ### Added (CLI)
 - `edgesutra init`: six plain-language questions, or `--yes --model` for CI, writes manifests, `edgesutra.config.json`, a README snippet and an optional workflow. Never overwrites without `--force`; `--dry-run` writes nothing; `..` in `--dir` is rejected.
 - `edgesutra completion powershell|bash|zsh`: scripts generated from the command registry.

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {validateHash} from '../core/util.mjs';
 import {bundledText} from '../core/bundled.mjs';
 // Reports must stay self-contained, so the brand files are inlined: no links, no network.

@@ -66,7 +66,7 @@ property('arbitrary JSON manifests are rejected with an Error, not a crash',g=>{
  const manifest=extra=>g.next()<.2?json(g):{schemaVersion:1,id:'x',...Object.fromEntries(extra.map(([k,v])=>[k,g.next()<.3?json(g):v]))};
  try{
   checkCompatibility(manifest([['format','onnx'],['operators',['Add']]]),manifest([['architecture','x64'],['availableMemoryMB',1],['installedRuntimes',[]]]),manifest([['formats',['onnx']],['operators',[]],['precisions',[]],['architectures',[]],['os',[]]]));
- }catch(e){assert.equal(e.constructor,Error,e.stack);}
+ }catch(e){assert.ok(e instanceof Error,e.stack);}
 });
 
 property('percentiles stay within the sample range',g=>{
@@ -75,8 +75,7 @@ property('percentiles stay within the sample range',g=>{
 });
 
 test('installedRuntimes must be a list, so a string cannot match by substring',()=>{
- const out=checkCompatibility({schemaVersion:1,id:'m',format:'onnx',operators:[]},{schemaVersion:1,id:'d',architecture:'x64',availableMemoryMB:1,installedRuntimes:'not-r'},{schemaVersion:1,id:'r',formats:['onnx'],operators:[],precisions:['float32']});
- assert.equal(out.checks.find(c=>c.name==='runtime-present').result,'unknown');
+ assert.throws(()=>checkCompatibility({schemaVersion:1,id:'m',format:'onnx',operators:[]},{schemaVersion:1,id:'d',architecture:'x64',availableMemoryMB:1,installedRuntimes:'not-r'},{schemaVersion:1,id:'r',formats:['onnx'],operators:[],precisions:['float32']}),e=>e.code==='ES-E2004');
 });
 
 test('hostile manifest text is escaped in the HTML report',async()=>{

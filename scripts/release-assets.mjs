@@ -20,7 +20,7 @@ fs.mkdirSync(out);
 // execSync with a fixed command line: npm is a .cmd shim on Windows and needs a shell.
 const npm=args=>execSync(`npm ${args}`,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','inherit']});
 npm(`pack --silent --pack-destination ${name}`);
-const sbom=JSON.parse(npm('sbom --sbom-format cyclonedx --sbom-type library'));
+const sbom=JSON.parse(npm('sbom --sbom-format cyclonedx --sbom-type library --omit=dev'));
 sbom.metadata.component.name=pkg.name; // npm takes the name from the checkout folder
 fs.writeFileSync(path.join(out,`${pkg.name}.cdx.json`),JSON.stringify(sbom,null,2)+'\n');
 const sums=fs.readdirSync(out).sort().map(f=>`${sha256(fs.readFileSync(path.join(out,f)))}  ${f}`);

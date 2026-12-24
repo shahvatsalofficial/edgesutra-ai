@@ -26,6 +26,8 @@ edgesutra completion powershell | Out-String | Invoke-Expression
 ```
 On bash or zsh, `source` the matching `edgesutra completion bash` or `zsh` script. Completions are generated from the command registry.
 
+To call the same checks from Node.js, `import {audit, check} from "edgesutra-ai"`. The supported functions are listed in [Library API](16-api-reference.html).
+
 ## 3. Audit your own model
 Create three small JSON manifests (see [Technical reference](04-technical-reference.html)), then:
 ```bash

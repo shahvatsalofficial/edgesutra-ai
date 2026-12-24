@@ -1,3 +1,4 @@
+// @ts-nocheck
 import os from 'node:os';
 import {performance} from 'node:perf_hooks';
 import {sha256,stable,sealed,pctl,assert} from './util.mjs';

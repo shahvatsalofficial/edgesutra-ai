@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+// A strict TypeScript consumer with no @types packages. The packed-tarball test resolves "edgesutra-ai" through the exports map; this in-repo fixture maps the same generated types.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "target": "es2023",
+    "strict": true,
+    "noEmit": true,
+    "types": [],
+    "paths": {"edgesutra-ai": ["../../types/types.d.mts"]}
+  },
+  "files": ["index.ts"]
+}

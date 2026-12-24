@@ -34,6 +34,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - run: npm ci --ignore-scripts
       - run: npm test
       - name: Pack, CycloneDX SBOM and SHA256SUMS (fails if the tag does not match package.json)
         run: node scripts/release-assets.mjs dist
