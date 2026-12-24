@@ -26,11 +26,11 @@ const typesDir=path.join(root,'types');
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'es-types-'));
 try{
  const tsc=path.join(path.dirname(require.resolve('typescript/package.json')),'bin','tsc');
- const result=spawnSync(process.execPath,[tsc,'-p',path.join(root,'tsconfig.types.json'),'--outDir',tmp],{cwd:root,encoding:'utf8'});
+ const result=spawnSync(process.execPath,[tsc,'-p',path.join(root,'tsconfig.types.json'),'--outDir',tmp,'--rootDir',path.join(root,'packages')],{cwd:root,encoding:'utf8'});
  if(result.status!==0){process.stderr.write(`${result.stdout}${result.stderr}`);process.exit(2);}
  const emitted=declarations(tmp);
- if(!emitted.includes('index.d.mts')){console.error(`tsc did not emit the API declaration. Saw: ${emitted.join(', ')||'(none)'}`);process.exit(2);}
- const raw=lf(fs.readFileSync(path.join(tmp,'index.d.mts'),'utf8'));
+ if(!emitted.includes('api/index.d.mts')){console.error(`tsc did not emit the API declaration. Saw: ${emitted.join(', ')||'(none)'}`);process.exit(2);}
+ const raw=lf(fs.readFileSync(path.join(tmp,'api','index.d.mts'),'utf8'));
  if(/(?:\.\.\/|packages\/)(?:core|cli|reporting|server)\//.test(raw)){console.error('Generated types expose a private module');process.exit(2);}
  const next=HEADER+raw;
  const current=declarations(typesDir);
