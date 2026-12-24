@@ -18,6 +18,8 @@ import serve from './commands/serve.mjs';
 import explain from './commands/explain.mjs';
 import help from './commands/help.mjs';
 import version from './commands/version.mjs';
+import card from './commands/card.mjs';
+import badge from './commands/badge.mjs';
 
 function validate(c,seen){
  const text=v=>typeof v==='string'&&v.length>0;
@@ -36,5 +38,5 @@ export function createRegistry(list){
  return Object.freeze({commands:Object.freeze([...list]),find:name=>byName.get(name)});
 }
 
-export const registry=createRegistry([audit,check,inspect,plan,benchmark,compare,profile,doctor,verify,render,install,serve,explain,help,version]);
+export const registry=createRegistry([audit,check,inspect,plan,benchmark,compare,card,badge,profile,doctor,verify,render,install,serve,explain,help,version]);
 export const commands=registry.commands;

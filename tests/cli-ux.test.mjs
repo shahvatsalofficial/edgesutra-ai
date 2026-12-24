@@ -52,6 +52,7 @@ before(()=>{
  dir=fs.mkdtempSync(path.join(os.tmpdir(),'es-ux-'));
  bench=tmp('bench.json');assert.equal(cli(['benchmark',...SMALL,'--out',bench]).status,0);
  report=tmp('compat.json');assert.equal(cli(['check',...M,'--out',report]).status,0);
+ assert.equal(cli(['audit','--out',tmp('real-share'),...SMALL]).status,0);
  tampered=file('tampered.json',JSON.stringify({kind:'toy-benchmark',integrity:'0'.repeat(64)}));
 });
 after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -61,6 +62,8 @@ const SUCCESS={
  doctor:()=>['doctor'],profile:()=>['profile'],
  inspect:()=>['inspect','--input',FX('models/tiny.onnx')],
  check:()=>['check',...M],plan:()=>['plan',...M],
+ card:()=>['card',tmp('real-share'),'--out',tmp('share-card')],
+ badge:()=>['badge',tmp('real-share'),'--out',tmp('share-badge.svg')],
  benchmark:()=>['benchmark',...SMALL],
  compare:()=>['compare','--baseline',bench,'--candidate',bench],
  verify:()=>['verify','--input',report],
@@ -207,6 +210,8 @@ const EXITS={
  explain:{2:()=>['explain','ES-NOPE']},
  help:{2:()=>['help','nope']},
  version:{2:()=>['version','--x','y']},
+ card:{2:()=>['card']},
+ badge:{2:()=>['badge']},
 };
 
 test('exit-code table: every declared code of every command happens',()=>{

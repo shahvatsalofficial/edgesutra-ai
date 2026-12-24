@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added (share kit)
+- `edgesutra card` writes a share-safe 1200×630 SVG and PNG (light and dark) from a report bundle. Paths, host names, secrets and claim words are kept off the image.
+- `edgesutra badge` writes a static README badge that states the evidence tier and never says pass, ready or compatible for a `NOT_RUN` result.
+- Try page, results gallery, launch drafts in `docs/launch/`, and checks `check:gallery`, `check:launch`, `check:no-social`. Drafts are never posted.
+
 ### Added (CLI)
 - `--json`, `--quiet`, `--verbose` and `--help` on every command; `NO_COLOR` support; no ANSI codes when output is piped or the terminal cannot show them.
 - Stable error codes (`ES-E####`) with cause and fix hint, and `edgesutra explain <finding id or error code>`.

@@ -7,6 +7,7 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 ## Install and run
 - `npx edgesutra-ai --version` (package name: edgesutra-ai, binaries: edgesutra, edgesutra-ai)
 - `npx edgesutra-ai audit --out ./edge-audit` writes audit-report.json, audit-report.md, audit-report.html, SHA256SUMS.txt
+- `npx edgesutra-ai card ./edge-audit` writes a share-safe 1200x630 SVG and PNG; `badge` writes a README badge that states the evidence tier
 - `npx edgesutra-ai help <command>` shows options, examples and exit codes
 - `edgesutra explain ES-COMPAT-OPERATORS` (or `npx edgesutra-ai explain ...`) explains a finding id or error code
 - `--json` prints one JSON object (errors included); also `--quiet`, `--verbose`, `NO_COLOR`
@@ -19,6 +20,8 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 - [Architecture](docs/ARCHITECTURE.md)
 - [Evidence model](docs/EVIDENCE_MODEL.md)
 - [Audit reports](docs/AUDIT_REPORTS.md)
+- [Share results](documents/md/16-share-results.md)
+- [Launch drafts](docs/launch/README.md)
 - [Legal, licensing and trust](docs/LEGAL_AND_TRUST.md)
 - [Security model](docs/SECURITY_MODEL.md)
 - [Threat model](docs/THREAT_MODEL.md)

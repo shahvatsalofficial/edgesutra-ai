@@ -10,5 +10,8 @@ coverage/
 *.onnx.tmp
 *.tgz
 audit-out/
+card-out/
+edgesutra-card/
+test-results/
 smoke/
 .remember/

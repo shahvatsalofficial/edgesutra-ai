@@ -30,7 +30,10 @@
     "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
     "test:cli-ux": "node --test tests/cli-ux.test.mjs",
     "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
-    "check:brand": "node scripts/check-brand.mjs"
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:gallery": "node scripts/check-gallery.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "check:no-social": "node scripts/check-no-social.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
@@ -63,7 +66,10 @@
   "files": [
     "packages",
     "assets/brand/svg/logo-horizontal-light.svg",
+    "assets/brand/svg/logo-horizontal-dark.svg",
     "assets/brand/svg/favicon.svg",
+    "assets/brand/png/logo-horizontal-light-600.png",
+    "assets/brand/png/logo-horizontal-dark-600.png",
     "skills",
     "agents",
     ".claude/agents",

@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node }}
+      - name: Build the docs site from sources
+        run: npm run docs
       - name: Unit, integration and security tests
         run: npm test
       - name: Every finding id and error code is explained and documented
@@ -38,12 +40,34 @@ jobs:
         run: npm run check:cli-docs
       - name: Brand assets, pages and theme contrast
         run: node scripts/check-brand.mjs
+      - name: Gallery schema and share-safe entries
+        run: npm run check:gallery
+      - name: Launch drafts pass the claim linter
+        run: npm run check:launch
+      - name: No workflow or script posts to a social network
+        run: npm run check:no-social
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo
         run: npm run demo
       - name: Audit report (JSON + MD + HTML)
         run: node packages/cli/index.mjs audit --out audit-out --runs 3 --iterations 10
+      - name: Result card and badge (SVG + PNG)
+        run: |
+          node packages/cli/index.mjs card audit-out --out card-out
+          node packages/cli/index.mjs badge audit-out --out card-out/edge-badge.svg
+      - name: xmllint the card SVG
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+          xmllint --noout card-out/card-light.svg card-out/card-dark.svg card-out/edge-badge.svg
+      - name: Upload result card
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '22'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-card
+          path: card-out
+          retention-days: 14
       - name: Upload audit report
         if: matrix.os == 'ubuntu-latest' && matrix.node == '22'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

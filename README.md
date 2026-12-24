@@ -92,6 +92,18 @@ Full list of options, error codes and finding ids: [docs/CLI.md](docs/CLI.md).
 | `doctor` | List what this installation can and cannot do | n/a |
 | `explain` | Explain a finding id or error code | n/a |
 | `help` / `version` | Help with examples; version | n/a |
+| `card` | Share-safe 1200×630 result card (SVG and PNG) | same tier as the report |
+| `badge` | Static README badge that states the evidence tier | same tier as the report |
+
+## Share a result
+
+```bash
+npx edgesutra-ai audit --out ./edge-audit
+npx edgesutra-ai card ./edge-audit
+npx edgesutra-ai badge ./edge-audit --device-name "Raspberry Pi 5"
+```
+
+The card never includes a path, a user name, a host name or model bytes. A `STATIC_MATCH` badge says "static only". A `NOT_RUN` badge never says pass, ready or compatible. Try a report in the browser (no upload): [Try page](https://shahvatsalofficial.github.io/edgesutra-ai/try/). Gallery entries go in by pull request. Launch drafts live in [`docs/launch/`](docs/launch/); nothing in this repo posts them.
 
 ## What is and is not proven
 
