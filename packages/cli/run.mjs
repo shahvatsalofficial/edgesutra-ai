@@ -7,7 +7,7 @@ import {createIo} from './io.mjs';
 import {registry as defaultRegistry} from './registry.mjs';
 import {unknownCommand} from './shared.mjs';
 
-export async function run(argv,{registry=defaultRegistry,stdout=process.stdout,stderr=process.stderr,env=process.env}={}){
+export async function run(argv,{registry=defaultRegistry,stdout=process.stdout,stderr=process.stderr,env=process.env,stdin=process.stdin}={}){
  const {flags,rest}=splitGlobals(argv);
  const io=createIo({flags,stdout,stderr,env});
  try{
@@ -19,7 +19,7 @@ export async function run(argv,{registry=defaultRegistry,stdout=process.stdout,s
   if(flags.help&&!(command.name==='help'&&(tail.length||name===undefined))){tokens=[command.name];command=registry.find('help');}
   const {options,args}=parseArgs(command,tokens);
   io.debug(`command: ${command.name}; node ${process.version}; cwd ${process.cwd()}`);
-  const result=await command.run({options,args,env,registry});
+  const result=await command.run({options,args,env,registry,stdin,stderr,stdout});
   io.emit(result);
   return result.exitCode??0;
  }catch(err){

@@ -34,6 +34,8 @@ Colour is used only on a terminal that supports it. Set `NO_COLOR` to any non-em
 | `explain` | Success | - | Invalid input or tool error |
 | `help` | Success | - | Invalid input or tool error |
 | `version` | Success | - | Invalid input or tool error |
+| `init` | Files written, or dry-run listed them | - | Invalid input or tool error |
+| `completion` | Success | - | Invalid input or tool error |
 
 ## JSON output
 
@@ -325,6 +327,50 @@ Examples:
 edgesutra version
 ```
 
+### init
+
+Scaffold manifests, a config file and an optional CI workflow from six questions or flags.
+
+```text
+edgesutra init [--yes --model file] [--dir directory] [--device-class low-end|sbc|phone|desktop] [--runtime toy-js|onnx-cpu-declared] [--precision int8|float16|float32] [--budget-memory n] [--budget-latency n] [--ci yes|no] [--force] [--dry-run]
+```
+
+| Option | Required | Meaning |
+|---|---|---|
+| `--dir <directory>` | no | Project directory to write into (default .) |
+| `--model <file>` | no | Model ONNX file or JSON manifest |
+| `--device-class <low-end\|sbc\|phone\|desktop>` | no | Declared device class |
+| `--runtime <toy-js\|onnx-cpu-declared>` | no | Declared runtime id |
+| `--precision <int8\|float16\|float32>` | no | Precision goal |
+| `--budget-memory <n>` | no | Memory budget in MB |
+| `--budget-latency <n>` | no | Optional latency budget in milliseconds |
+| `--ci <yes\|no>` | no | Write a GitHub Actions workflow when yes |
+| `--yes` | no | Non-interactive: use flags and defaults, do not prompt |
+| `--force` | no | Overwrite files that already exist |
+| `--dry-run` | no | Print every file that would be written and write nothing |
+
+Examples:
+
+```bash
+edgesutra init --yes --model model.json --dir .
+edgesutra init --yes --model model.onnx --dry-run
+```
+
+### completion
+
+Print a PowerShell, bash or zsh completion script built from the command registry.
+
+```text
+edgesutra completion <powershell|bash|zsh>
+```
+
+Examples:
+
+```bash
+edgesutra completion powershell
+edgesutra completion bash
+```
+
 ## Error codes
 
 Codes are stable: they are never renumbered or reused.
@@ -354,6 +400,8 @@ Codes are stable: they are never renumbered or reused.
 | `ES-E3004` | Install destination refused | A skill already exists, or the destination is a symlink or not a directory. | Remove or rename the existing skills folder yourself, then run again. Nothing is overwritten. |
 | `ES-E3005` | Invalid server setting | The bearer token or port is missing or invalid. | Set EDGESUTRA_BEARER_TOKEN to at least 16 random characters and use --port 0..65535. |
 | `ES-E3006` | Server cannot listen | The port is in use or cannot be opened. | Stop the other process or pass a different --port. |
+| `ES-E3007` | Init refused | Init would overwrite a file, follow a symlink, write outside the project, or prompt when stdin is not a terminal. | Pass --yes and --model for CI, --force only when you intend to replace files, and a --dir without .. segments. |
+| `ES-E3008` | Unsupported completion shell | completion prints scripts only for powershell, bash and zsh. | Run edgesutra completion powershell, bash or zsh. |
 | `ES-E9999` | Unexpected internal error | The tool hit a condition it does not handle. | Run again with --verbose and report the output in a GitHub issue. |
 
 ## Finding ids

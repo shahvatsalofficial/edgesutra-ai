@@ -71,6 +71,8 @@ const SUCCESS={
  explain:()=>['explain','ES-COMPAT-OPERATORS'],
  help:()=>['help','audit'],
  version:()=>['version'],
+ init:()=>{const d=fresh();return ['init','--yes','--dir',d,'--model',FX('model-compatible.json')];},
+ completion:()=>['completion','bash'],
 };
 
 test('every registered command has a success case',()=>assert.deepEqual(commands.map(c=>c.name).sort(),Object.keys(SUCCESS).sort()));
@@ -207,6 +209,8 @@ const EXITS={
  explain:{2:()=>['explain','ES-NOPE']},
  help:{2:()=>['help','nope']},
  version:{2:()=>['version','--x','y']},
+ init:{2:()=>['init','--yes']},
+ completion:{2:()=>['completion','fish']},
 };
 
 test('exit-code table: every declared code of every command happens',()=>{
@@ -243,6 +247,8 @@ const TRIGGERS={
  'ES-E3003':()=>['install','--ide','vim','--project',dir],
  'ES-E3004':()=>{const p=fresh();cli(['install','--ide','claude','--project',p]);return ['install','--ide','claude','--project',p];},
  'ES-E3005':()=>['serve','--reports',dir],
+ 'ES-E3007':()=>['init','--dir',dir,'--model',FX('model-compatible.json')],
+ 'ES-E3008':()=>['completion','fish'],
 };
 
 test('each stable error code is reachable with message, cause and fix',()=>{

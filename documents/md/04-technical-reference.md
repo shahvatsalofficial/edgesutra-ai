@@ -15,6 +15,8 @@ edgesutra render    --input report.json --format md|html --out file
 edgesutra audit     --out dir [--model f --device f --runtime f | --onnx model.onnx] [--runs n --iterations n --inputs n]
 edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
 edgesutra serve     --reports dir [--port 8847]   # env EDGESUTRA_BEARER_TOKEN (≥16 chars)
+edgesutra init      [--yes --model file] [--dir dir] [--force] [--dry-run]
+edgesutra completion powershell|bash|zsh
 ```
 
 Every command accepts `--json`, `--quiet`, `--verbose` and `--help`. Options, error codes and finding ids are listed in the [CLI reference](15-cli-reference.md).

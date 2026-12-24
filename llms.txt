@@ -6,6 +6,8 @@ EdgeSutra answers "will this model run on this edge device?" with one of: a meas
 
 ## Install and run
 - `npx edgesutra-ai --version` (package name: edgesutra-ai, binaries: edgesutra, edgesutra-ai)
+- `npx edgesutra-ai init --yes --model model.json --dir .` writes declared manifests and edgesutra.config.json (never overwrites without --force)
+- `npx edgesutra-ai completion powershell` (also bash, zsh) prints a completion script generated from the command registry
 - `npx edgesutra-ai audit --out ./edge-audit` writes audit-report.json, audit-report.md, audit-report.html, SHA256SUMS.txt
 - `npx edgesutra-ai help <command>` shows options, examples and exit codes
 - `edgesutra explain ES-COMPAT-OPERATORS` (or `npx edgesutra-ai explain ...`) explains a finding id or error code

@@ -29,6 +29,7 @@
     "check:explain": "node scripts/check-explain.mjs",
     "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
     "test:cli-ux": "node --test tests/cli-ux.test.mjs",
+    "test:init": "node --test tests/init.test.mjs",
     "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
     "check:brand": "node scripts/check-brand.mjs"
   },

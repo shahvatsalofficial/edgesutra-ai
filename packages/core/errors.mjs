@@ -28,6 +28,8 @@ export const ERRORS=Object.freeze([
  e('ES-E3004','Install destination refused','A skill already exists, or the destination is a symlink or not a directory.','Remove or rename the existing skills folder yourself, then run again. Nothing is overwritten.'),
  e('ES-E3005','Invalid server setting','The bearer token or port is missing or invalid.','Set EDGESUTRA_BEARER_TOKEN to at least 16 random characters and use --port 0..65535.'),
  e('ES-E3006','Server cannot listen','The port is in use or cannot be opened.','Stop the other process or pass a different --port.'),
+ e('ES-E3007','Init refused','Init would overwrite a file, follow a symlink, write outside the project, or prompt when stdin is not a terminal.','Pass --yes and --model for CI, --force only when you intend to replace files, and a --dir without .. segments.'),
+ e('ES-E3008','Unsupported completion shell','completion prints scripts only for powershell, bash and zsh.','Run edgesutra completion powershell, bash or zsh.'),
  e('ES-E9999','Unexpected internal error','The tool hit a condition it does not handle.','Run again with --verbose and report the output in a GitHub issue.'),
 ]);
 

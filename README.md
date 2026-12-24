@@ -33,6 +33,15 @@ The output is a reviewable **audit report** (Markdown + HTML + JSON) with a defa
 
 ## Quick start (2 minutes, Node.js 22+, no API key, no network)
 
+Scaffold declared manifests for *your* model, then audit them:
+
+```bash
+npx edgesutra-ai init --yes --model path/to/model.onnx --dir .
+npx edgesutra-ai audit --out ./edge-audit --model model.json --device device.json --runtime runtime.json
+```
+
+Without a model, this still works as a demo on bundled fictional fixtures:
+
 ```bash
 npx edgesutra-ai audit --out ./edge-audit
 ```
@@ -76,6 +85,13 @@ EdgeSutra error [ES-E1001]: Unknown command: audti
 
 Full list of options, error codes and finding ids: [docs/CLI.md](docs/CLI.md).
 
+Tab completion (Windows PowerShell; bash and zsh are analogous):
+
+```powershell
+edgesutra completion powershell | Out-String | Invoke-Expression
+# persist: add that line to $PROFILE
+```
+
 ### Commands
 
 | Command | What it does | Evidence tier |
@@ -92,6 +108,8 @@ Full list of options, error codes and finding ids: [docs/CLI.md](docs/CLI.md).
 | `doctor` | List what this installation can and cannot do | n/a |
 | `explain` | Explain a finding id or error code | n/a |
 | `help` / `version` | Help with examples; version | n/a |
+| `init` | Write manifests, `edgesutra.config.json` and an optional CI workflow | declared, not measured |
+| `completion` | Print PowerShell, bash or zsh completion from the command registry | n/a |
 
 ## What is and is not proven
 
