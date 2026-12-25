@@ -7,7 +7,7 @@
 | Did it run on the device? | Often implied | Always NOT_RUN in this release |
 | Was energy measured? | Rarely | NOT_MEASURED |
 
-Measured: the rows EdgeSutra actually runs, plus the recorded proof (90 tests, 86 passed).
+Measured: the rows EdgeSutra actually runs, plus the recorded proof (393 tests, 384 passed).
 
 Not measured: competitor products were not benchmarked for this draft. No speed or accuracy number is claimed.
 

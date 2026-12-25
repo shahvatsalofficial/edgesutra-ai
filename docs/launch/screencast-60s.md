@@ -8,7 +8,7 @@ Then: run `edgesutra card ./edge-audit`. Show the 1200 by 630 card. Say: no path
 
 Close: run `edgesutra badge ./edge-audit`. Read the tier aloud. Total length: 60 seconds.
 
-Measured (say this): static files, ONNX metadata, host-only toy timing. Proof run: 90 tests.
+Measured (say this): static files, ONNX metadata, host-only toy timing. Proof run: 393 tests.
 
 Not measured (say this): the model did not run on a device. Energy is not measured.
 

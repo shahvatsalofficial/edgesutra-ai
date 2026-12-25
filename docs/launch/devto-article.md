@@ -7,7 +7,7 @@ Edge AI write-ups often mix a static operator list with a device claim. EdgeSutr
 - Static checks of declared model, device and runtime manifests.
 - ONNX metadata only: operators, opsets, SHA-256. No inference.
 - A toy dense layer timed on this host, labelled host-only.
-- Recorded proof: 90 tests, 86 passed, 4 skipped; 2000 fuzz inputs, 0 crashes.
+- Recorded proof: 393 tests, 384 passed, 9 skipped; 2000 fuzz inputs, 0 crashes.
 - 20 portable agent skills (instructions, not an autonomous agent).
 - Needs Node.js 22 or later.
 

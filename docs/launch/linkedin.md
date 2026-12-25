@@ -1,6 +1,6 @@
 EdgeSutra AI is an offline CLI for one question: what did we actually check about this model and this device?
 
-Measured: static checks of declared files, ONNX metadata, and a host-only toy timing. Recorded proof run: 90 tests, 86 passed.
+Measured: static checks of declared files, ONNX metadata, and a host-only toy timing. Recorded proof run: 393 tests, 384 passed.
 
 Not measured: on-device inference, energy, or a production deployment gate. The tool never says a model ran on a board when it did not.
 

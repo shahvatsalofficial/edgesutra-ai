@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "audit-report",
   "tool": "EdgeSutra AI",
-  "toolVersion": "0.2.2",
+  "toolVersion": "0.3.0",
   "status": "BLOCKED",
-  "recordedAt": "2026-12-23T21:20:26.095Z",
+  "recordedAt": "2026-12-25T01:06:45.468Z",
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
@@ -100,8 +100,8 @@
   ],
   "artifacts": {
     "host-profile.json": {
-      "sha256": "01c8dd595ce934ac5dfaf83b721a910c46dcf08441775e77cdc5eeec6f8c49aa",
-      "integrity": "6d258eb798c429f661a25b04296b23364fc74ef02b8fbd6b2c842979459f80d3"
+      "sha256": "aee741916c5a6c9c0034671d9f4194ca2f88a221ff8cb34b549561e0e5ed0298",
+      "integrity": "97d8ff092f159ecae35ff1606246bed30363b7d31596488dcfadc9f87f669c96"
     },
     "compatibility.json": {
       "sha256": "8002f682130531780bca0a62d60c2f8c5396e9031f608728634cdf031adbb716",
@@ -112,8 +112,8 @@
       "integrity": "76911d01071f57620a163421d49c4b8a7dc2902388aaec0d12326eaa96a36bc3"
     },
     "benchmark-results.json": {
-      "sha256": "d68df7017f601c4a2f640c7130f6e57913980965867f537d535771fcc6fbb450",
-      "integrity": "37e70746d498a8cf47caca5437a28ef039df27bbf850b98323a4205eea6dc4f5"
+      "sha256": "e7fb9dbcaa0e7b081f7b1a218e0fd39356c2cefb75c4de25a208f6ebf21096b3",
+      "integrity": "752a0e0caedb4eb59f601e0d2c63170f9557c81bd058375cb40de0793478a5bd"
     },
     "model-inspection.json": {
       "sha256": "d5a5953d95aa0ee5273a4df66b0e668407f1b64b2fceced0bd458f1d27a0cbfc",
@@ -121,5 +121,5 @@
     }
   },
   "humanApprovalRequired": true,
-  "integrity": "e61712a8be062b4a2d1fcb40c6ca79a4c26e5983a3909055c5eb888811d33374"
+  "integrity": "548227c1b3b905d5454b9bf69984e8aa785d880a0ad19232cfb800a73865b5c5"
 }

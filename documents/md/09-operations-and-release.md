@@ -18,7 +18,7 @@
 2. Bump `package.json`, `.claude-plugin/plugin.json`, `CITATION.cff`, `CHANGELOG.md`.
 3. Commit, tag `vX.Y.Z`, push tag → `release.yml` publishes with provenance (needs `NPM_TOKEN` secret or npm trusted publishing configured for the repo).
 4. Create the GitHub release with `audit-report.html` and `SHA256SUMS.txt` attached.
-5. Call `.github/workflows/binaries.yml` with `attest: true`, then attach `edgesutra-win-x64.exe`, `edgesutra-linux-x64`, binary `SHA256SUMS` and the attestation.
+5. `release.yml` calls `.github/workflows/binaries.yml` with `attest: true` and attaches `edgesutra-win-x64.exe`, `edgesutra-linux-x64` and a combined `SHA256SUMS`.
 6. Verify: `npx edgesutra-ai@X.Y.Z --version` in a clean directory, and `Get-FileHash` on the Windows executable.
 
 ## Versioning and deprecation

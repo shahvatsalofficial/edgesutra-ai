@@ -74,7 +74,7 @@ test('planted launch problems exit 1',t=>{
   'long LinkedIn':[d=>edit(d,'docs/launch/linkedin.md',s=>s+'word '.repeat(700)),/LinkedIn post is/],
   'no repo URL':[d=>edit(d,'docs/launch/reddit-embedded.md',s=>s.replaceAll('https://github.com/shahvatsalofficial/edgesutra-ai','the repo')),/repository URL/],
   'no limits section':[d=>edit(d,'docs/launch/reddit-localllama.md',s=>s.replaceAll('Not measured','Other').replaceAll('not measured','other')),/Not measured/],
-  'stale fact':[d=>edit(d,'docs/launch/facts.json',s=>s.replace('"value": "0.2.2"','"value": "9.9.9"')),/fact version/],
+  'stale fact':[d=>edit(d,'docs/launch/facts.json',s=>s.replace('"value": "0.3.0"','"value": "9.9.9"')),/fact version/],
   'fact without source':[d=>edit(d,'docs/launch/facts.json',s=>s.replace('"pointer": "/version"','"pointer": "/nope"')),/fact version/],
   'count fact on a non-array':[d=>edit(d,'docs/launch/facts.json',s=>s.replace('"pointer": "/roles", "count": true','"pointer": "/project", "count": true')),/fact skills/],
   'missing draft':[d=>fs.rmSync(path.join(d,'docs/launch/x.md')),/x\.md: missing/],

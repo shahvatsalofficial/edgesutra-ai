@@ -1,6 +1,6 @@
 {
   "name": "edgesutra-ai",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "EdgeSutra AI: evidence-first edge AI compatibility, quantization-planning and benchmark auditing CLI plus 20 portable agent skills for Claude Code, Cursor, Codex, Copilot and Gemini CLI. Keyless, offline, honest about what is NOT measured.",
   "author": {
     "name": "Vatsal Shah",

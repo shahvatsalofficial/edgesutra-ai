@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-24
+
 ### Added
 - Device examples gallery in `devices/` (Raspberry Pi 5, Jetson Orin Nano, Pixel 10, Copilot+ NPU class, ESP32-S3). Numbers are as declared by vendor with a cited spec sheet. Checks: `npm run check:devices`, `npm run audit:devices`. CLI: `edgesutra devices`. Pages gallery and fleet-matrix demo from `npm run docs`.
 - Single-file executables for Windows (`edgesutra-win-x64.exe`) and Linux (`edgesutra-linux-x64`) built with Node SEA. Fixtures, schemas, rules, skills and brand SVGs are embedded assets. Build-only tools `esbuild` and `postject` are pinned and are not shipped. CI workflow: `.github/workflows/binaries.yml` (`workflow_call`).
@@ -46,6 +48,7 @@
 ### Release and supply chain
 - The release workflow builds, attests, publishes to npm and creates the GitHub Release from one tag, with `SHA256SUMS`, a CycloneDX SBOM and artifact attestations. It no longer installs an unpinned `npm@latest`.
 - npm has had no release since 0.2.0: the 0.2.1 and 0.2.2 publish runs failed with `E404`.
+- `release.yml` calls `.github/workflows/binaries.yml` with `attest: true` and attaches `edgesutra-win-x64.exe`, `edgesutra-linux-x64` and a combined `SHA256SUMS`.
 
 ### Added (CI)
 - PR title check, commit-SHA pin check for Actions, seeded property and fuzz tests, `security.txt` on the docs site and a ruleset file that records branch protection.
@@ -55,7 +58,8 @@
 
 ### Fixed
 - Unused imports and an ambiguous condition reported by CodeQL.
-- A `installedRuntimes` value that is not a list no longer crashes `check`, and a string can no longer match the runtime id by substring.- File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
+- A `installedRuntimes` value that is not a list no longer crashes `check`, and a string can no longer match the runtime id by substring.
+- File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
 
 ### Added
 - Brand kit in `assets/brand/`; logo in the README, docs site and HTML reports; favicons, web manifest and social-card metadata.

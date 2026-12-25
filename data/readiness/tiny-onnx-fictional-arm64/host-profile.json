@@ -9,7 +9,7 @@
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "logicalCores": 14,
     "totalMemoryBytes": 33767481344,
-    "freeMemoryBytes": 1571143680,
+    "freeMemoryBytes": 3773624320,
     "nodeVersion": "v24.15.0"
   },
   "accelerators": {
@@ -24,5 +24,5 @@
     "status": "not-measured"
   },
   "note": "Host hardware detected only; this does NOT establish the capabilities of an attached or remote target device.",
-  "integrity": "f939dc6c281739f216589370ec3a4f16e798158ecd018df485930ab582747abf"
+  "integrity": "d3884d03cb6a51e5b792ab72849d89cbbff33c2e17a818665067e3714248d986"
 }

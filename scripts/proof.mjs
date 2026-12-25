@@ -7,10 +7,11 @@ import {fileURLToPath} from 'node:url';
 import {sha256} from '../packages/core/util.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'docs','proof');fs.mkdirSync(out,{recursive:true});
-const run=(args)=>spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',timeout:300000});
-const tap=run(['--test','--test-reporter=tap',...fs.readdirSync(path.join(root,'tests')).filter(f=>f.endsWith('.test.mjs')).sort().map(f=>'tests/'+f)]);
-fs.writeFileSync(path.join(out,'test-run.tap'),tap.stdout);
-const n=k=>Number((tap.stdout.match(new RegExp(`^# ${k} (\\d+)`,'m'))||[])[1]??NaN);
+const run=(args,timeout=300000)=>spawnSync(process.execPath,args,{cwd:root,encoding:'utf8',timeout,maxBuffer:32*1024*1024});
+const tap=run(['--test','--test-reporter=tap',...fs.readdirSync(path.join(root,'tests')).filter(f=>f.endsWith('.test.mjs')).sort().map(f=>'tests/'+f)],2400000);
+if(tap.error){console.error(String(tap.error));process.exit(1);}
+fs.writeFileSync(path.join(out,'test-run.tap'),tap.stdout??'');
+const n=k=>Number(((tap.stdout??'').match(new RegExp(`^# ${k} (\\d+)`,'m'))||[])[1]??NaN);
 const results={tests:n('tests'),pass:n('pass'),fail:n('fail'),skipped:n('skipped'),exitCode:tap.status};
 const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
 const env={tool:pkg.name,version:pkg.version,node:process.version,platform:`${process.platform}/${process.arch}`,os:os.release(),recordedAt:new Date().toISOString(),...results};

@@ -4,7 +4,7 @@
   "device": "your-device-name",
   "tier": "STATIC_MATCH",
   "verdict": "REVIEW_REQUIRED",
-  "toolVersion": "0.2.2",
+  "toolVersion": "0.3.0",
   "date": "2026-12-24",
   "contributor": "your-github-login",
   "link": "https://github.com/you/your-repo/tree/main/edge-audit",

@@ -7,11 +7,18 @@
   <link rel="alternate" type="text/html" href="https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/"/>
   <author><name>Vatsal Shah</name></author>
   <entry>
+    <id>tag:edgesutra-ai,2026:edgesutra:changelog:0.3.0</id>
+    <title>EdgeSutra AI 0.3.0</title>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/shahvatsalofficial/edgesutra-ai/releases/tag/v0.3.0"/>
+    <summary>Device examples gallery in devices/ (Raspberry Pi 5, Jetson Orin Nano, Pixel 10, Copilot+ NPU class, ESP32-S3). Numbers are as declared by vendor with a cited spec sheet. Checks: npm run check:devices</summary>
+  </entry>
+  <entry>
     <id>tag:edgesutra-ai,2026:edgesutra:changelog:unreleased</id>
     <title>EdgeSutra AI Unreleased</title>
     <updated>2026-12-24T00:00:00Z</updated>
     <link rel="alternate" type="text/html" href="https://shahvatsalofficial.github.io/edgesutra-ai/whats-new/"/>
-    <summary>Device examples gallery in devices/ (Raspberry Pi 5, Jetson Orin Nano, Pixel 10, Copilot+ NPU class, ESP32-S3). Numbers are as declared by vendor with a cited spec sheet. Checks: npm run check:devices</summary>
+    <summary>Unreleased EdgeSutra AI changes</summary>
   </entry>
   <entry>
     <id>tag:edgesutra-ai,2026:llama-cpp:b13679</id>

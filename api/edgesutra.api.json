@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.2.2",
+  "packageVersion": "0.3.0",
   "surface": {
     "subpath:.": "./packages/api/index.mjs",
     "subpath:./schemas/*": "./schemas/*",
