@@ -13,7 +13,7 @@ jobs:
   test:
     name: test (${{ matrix.os }}, node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -27,17 +27,83 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build the docs site from sources
+        run: npm run docs
       - name: Unit, integration and security tests
         run: npm test
+      - name: Type-check the public API
+        run: npm run typecheck
+      - name: Generated types match the JSDoc
+        run: npm run check:types
+      - name: API report matches the public surface
+        run: npm run check:api
+      - name: TypeScript consumer fixture
+        run: npm run test:ts-consumer
+      - name: Zero runtime dependencies
+        run: npm run check:deps
+      - name: Every finding id and error code is explained and documented
+        run: npm run check:explain
+      - name: CLI reference matches the command metadata
+        run: npm run check:cli-docs
+      - name: Brand assets, pages and theme contrast
+        run: node scripts/check-brand.mjs
+      - name: Device gallery schema, provenance and README
+        run: npm run check:devices
+      - name: Device gallery audits match committed verdict snapshots
+        run: npm run audit:devices
+      - name: Skill linter (clean tree)
+        run: npm run lint:skills
+      - name: Skill linter negative fixture must fail
+        run: node -e "const r=require('child_process').spawnSync(process.execPath,['scripts/lint-skills.mjs','--root','fixtures/skills-negative']); process.exit(r.status===1?0:1)"
+      - name: Golden-prompt skill evals (offline, no model)
+        run: npm run eval:skills
+      - name: IDE install file presence
+        run: npm run check:ide-files
+      - name: Installer update lifecycle
+        run: npm run test:install
+      - name: Gallery schema and share-safe entries
+        run: npm run check:gallery
+      - name: Launch drafts pass the claim linter
+        run: npm run check:launch
+      - name: No workflow or script posts to a social network
+        run: npm run check:no-social
+      - name: Edge AI Watch data
+        run: node scripts/check-watch.mjs
+      - name: Edge AI Watch workflow
+        run: node scripts/check-watch-workflow.mjs
+      - name: Atom feed
+        run: node scripts/check-feed.mjs
+      - name: What is new page lists every watch entry
+        run: node scripts/check-whats-new.mjs
+      - name: Readiness pages match audit bundles
+        run: node scripts/check-readiness-pages.mjs
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo
         run: npm run demo
       - name: Audit report (JSON + MD + HTML)
         run: node packages/cli/index.mjs audit --out audit-out --runs 3 --iterations 10
+      - name: Result card and badge (SVG + PNG)
+        run: |
+          node packages/cli/index.mjs card audit-out --out card-out
+          node packages/cli/index.mjs badge audit-out --out card-out/edge-badge.svg
+      - name: xmllint the card SVG
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+          xmllint --noout card-out/card-light.svg card-out/card-dark.svg card-out/edge-badge.svg
+      - name: Upload result card
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '22'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-card
+          path: card-out
+          retention-days: 14
       - name: Upload audit report
         if: matrix.os == 'ubuntu-latest' && matrix.node == '22'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -53,19 +119,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - name: Pack
-        run: npm pack --silent
-      - name: Install tarball in empty project and run CLI
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Pack, install the tarball in an empty project and run the CLI
+        run: node scripts/smoke-install.mjs
+      - name: Packed tarball exports the public API
         run: |
-          mkdir smoke && cd smoke && npm init -y >/dev/null
+          npm pack --silent
+          mkdir smoke-api && cd smoke-api && npm init -y >/dev/null
           npm install ../edgesutra-ai-*.tgz
-          npx edgesutra --version
-          npx edgesutra doctor >/dev/null
-          npx edgesutra audit --out out --runs 2 --iterations 2 --inputs 3
-          test -f out/audit-report.html && test -f out/audit-report.md && test -f out/audit-report.json
+          node --input-type=module -e "const m=await import('edgesutra-ai'); const k=Object.keys(m).sort().join(','); if(k!=='audit,check,compare,inspect,plan,render,verify') {console.error(k); process.exit(1)}"
   secrets-scan:
     name: secret scan
     runs-on: ubuntu-latest

@@ -74,7 +74,7 @@ Every artifact carries a SHA-256 over its canonical JSON. The edit is caught and
 
 @@term:s7@@
 
-Twenty role skills (Prime, Device Atlas, Runtime Bridge, Operator Sentinel, Quality Witness, Release Auditor and more) are copied into the project. The installer never overwrites and refuses symlinked destinations.
+Twenty role skills (Prime, Device Atlas, Runtime Bridge, Operator Sentinel, Quality Witness, Release Auditor and more) are copied into the project. The installer never overwrites a file it did not install, refuses symlinked destinations, and can update or uninstall from `.edgesutra-install.json`.
 
 > **Honest note:** copying files is not proof the IDE loads them. Native discovery is documented as not independently verified.
 

@@ -3,7 +3,7 @@ $ edgesutra doctor
 
 {
   "tool": "EdgeSutra AI",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "runtime": "v24.15.0",
   "capabilities": [
     "host-profile",
@@ -14,7 +14,8 @@ $ edgesutra doctor
     "audit-md-html",
     "report",
     "localhost-server",
-    "skill-install"
+    "skill-install",
+    "device-gallery"
   ],
   "noKey": true,
   "verifiedIdeActivation": false,

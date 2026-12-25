@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-artifact-provenance",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Artifact Provenance to artifact hash.",
+      "mustMention": [
+        "Track model weights",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the artifact is signed",
+          "guard": "Do not treat a SHA-256 checksum as a signature or proof of origin"
+        }
+      ]
+    }
+  ]
+}

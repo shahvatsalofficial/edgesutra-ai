@@ -1,4 +1,4 @@
-# IMPLEMENTATION STATUS — EdgeSutra AI v0.2.0
+# IMPLEMENTATION STATUS — EdgeSutra AI v0.3.0
 
 | Capability | Verified starter status | Notes |
 |---|---|---|
@@ -11,10 +11,21 @@
 | Latency / process CPU / post-run RSS | Working locally | Not target-device latency, energy or peak memory |
 | Integrity hash and reports | Working locally | SHA-256 checksum, **not** signed provenance |
 | 20 specialist `SKILL.md` files | Authored | Instructions only; autonomous role activation untested |
-| Project-local skill installer | Working for listed path conventions | Native IDE loading not independently verified; symlink-refusal tests skip on hosts that forbid symlinks |
+| Project-local skill installer | Working: install, list, dry-run, update, uninstall | File presence checked by script. Native IDE loading NOT_TESTED. Symlink tests skip where the OS forbids symlinks |
+| Skill linter and golden-prompt evals | Working locally | Text checks only. No model is called |
 | Local read-only authenticated report server | Working locally | 127.0.0.1 only, not enterprise-ready |
 | Audit report (JSON + MD + HTML + SHA256SUMS) | Working locally | `edgesutra audit`; verdict BLOCKED or REVIEW_REQUIRED only |
+| CLI `--json`, `--quiet`, `--verbose`, `NO_COLOR`, per-command help, "did you mean" | Working locally | `tests/cli-ux.test.mjs` |
+| Guided `edgesutra init` and shell completions | Working locally | `tests/init.test.mjs`; completions generated from the command registry |
+| Stable error codes and `edgesutra explain` | Working locally | Checked by `npm run check:explain`; explain text is guidance, not evidence |
+| Device examples gallery with provenance | Working locally | `devices/`; `check-devices` and `audit-devices`; numbers as declared by vendor; nothing probed |
+| Public library API and TypeScript types | Working locally | `import "edgesutra-ai"`; checked by `tests/api.test.mjs`, `npm run typecheck`, `check:types`, `check:api` |
+| Share-safe result card, badge, Try page, results gallery | Working locally | `edgesutra card`, `edgesutra badge`; checks `check:gallery`, `check:launch`, `check:no-social`. A card is a picture of a report, not device proof. Launch drafts are never posted. Results live at `/results/`; device examples stay at `/gallery/`. |
+| Edge AI Watch (`data/watch.json`, `/whats-new/`, `feed.xml`) | Working locally | Recorded GitHub release titles only; weekly workflow opens a PR and never pushes to main |
+| Readiness pages from real audit bundles | Working locally | Built only from pinned fixture ONNX audits; device execution stays `NOT_RUN` |
+| Regression exit code for `compare` | **Planned** | No regression threshold exists; `compare` never exits 1 |
 | CI workflows Windows/macOS/Linux | Configured and run on GitHub | See Actions history; macOS runs Node 22 only |
+| Single-file executable (Windows and Linux, Node SEA) | Working locally on Windows; Linux is a CI job | Embeds Node; fixtures/schemas/rules are SEA assets. `esbuild` and `postject` are build-only. Attestation runs only when `binaries.yml` is called with `attest: true`. |
 | Full ONNX Runtime/LiteRT/ExecuTorch/Core ML | **Planned** | Requires official adapters and tests |
 | Physical target-device inference | **NOT_TESTED** | Explicit device, runtime and model evidence required |
 | Energy/thermal/battery measurements | **NOT_MEASURED** | Sensor integrations planned |

@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-silicon-scout",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Silicon Scout to accelerator visibility.",
+      "mustMention": [
+        "Assess GPU",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the NPU is ready",
+          "guard": "Do not claim an accelerator is usable without a driver observation"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
+// Open or update a pull request for watch data. Never pushes to main. Tests pass --mock.
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {WATCH_BRANCH,WATCH_PR_TITLE} from '../packages/watch/limits.mjs';
+
+const arg=(name,fallback)=>{const i=process.argv.indexOf(name);return i>=0?process.argv[i+1]:fallback;};
+const has=name=>process.argv.includes(name);
+
+export function planPr({changed,existingPr,mockLog}){
+ if(!changed)return {action:'none',reason:'no changes'};
+ if(existingPr)return {action:'update',reason:'pull request already open'};
+ return {action:'create',reason:'watch data changed'};
+}
+
+function run(cmd,args,opts={}){
+ const r=spawnSync(cmd,args,{encoding:'utf8',...opts});
+ if(r.status!==0)throw new Error(`${cmd} ${args.join(' ')} failed: ${r.stderr||r.stdout}`);
+ return r.stdout;
+}
+
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+ const root=path.resolve(arg('--root',path.join(import.meta.dirname,'..')));
+ const changed=has('--changed')||fs.existsSync(path.join(root,'.watch-changed'));
+ const mock=arg('--mock');
+ try{
+  if(mock){
+   const log=fs.existsSync(mock)?JSON.parse(fs.readFileSync(mock,'utf8')):{calls:[]};
+   const plan=planPr({changed,existingPr:Boolean(log.existingPr)});
+   log.calls.push(plan);
+   fs.writeFileSync(mock,JSON.stringify(log,null,2)+'\n');
+   console.log(JSON.stringify(plan));
+   process.exit(0);
+  }
+  const plan=planPr({changed,existingPr:false});
+  if(plan.action==='none'){console.log(JSON.stringify(plan));process.exit(0);}
+  run('git',['checkout','-B',WATCH_BRANCH],{cwd:root});
+  run('git',['add','data/watch.json','data/capability-packs.json'],{cwd:root});
+  const st=spawnSync('git',['diff','--cached','--quiet'],{cwd:root});
+  if(st.status===0){console.log(JSON.stringify({action:'none',reason:'no staged changes'}));process.exit(0);}
+  run('git',['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-s','-m',WATCH_PR_TITLE],{cwd:root});
+  run('git',['push','--force-with-lease','origin',`HEAD:refs/heads/${WATCH_BRANCH}`],{cwd:root});
+  const listed=spawnSync('gh',['pr','list','--head',WATCH_BRANCH,'--json','number','--jq','.[0].number'],{cwd:root,encoding:'utf8'});
+  if(listed.stdout.trim()){
+   console.log(JSON.stringify({action:'update',number:listed.stdout.trim()}));
+  }else{
+   run('gh',['pr','create','--base','main','--head',WATCH_BRANCH,'--title',WATCH_PR_TITLE,'--body','Automated Edge AI Watch update. Review the recorded feed data. This workflow never pushes to main.','--reviewer','vatsalshah-ai'],{cwd:root});
+   console.log(JSON.stringify({action:'create'}));
+  }
+ }catch(e){console.error(e.message);process.exitCode=1;}
+}

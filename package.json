@@ -1,6 +1,6 @@
 {
   "name": "edgesutra-ai",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "EdgeSutra AI: evidence-first edge AI compatibility, quantization-planning and benchmark auditing CLI plus 20 portable agent skills for Claude Code, Cursor, Codex, Copilot and Gemini CLI. Keyless, offline, honest about what is NOT measured.",
   "author": {
     "name": "Vatsal Shah",
@@ -11,6 +11,17 @@
   "type": "module",
   "engines": {
     "node": ">=22"
+  },
+  "main": "./packages/api/index.mjs",
+  "types": "./types/types.d.mts",
+  "exports": {
+    ".": {
+      "types": "./types/types.d.mts",
+      "import": "./packages/api/index.mjs",
+      "default": "./packages/api/index.mjs"
+    },
+    "./schemas/*": "./schemas/*",
+    "./package.json": "./package.json"
   },
   "bin": {
     "edgesutra": "packages/cli/index.mjs",
@@ -24,7 +35,44 @@
     "validate": "node packages/cli/index.mjs check --model fixtures/model-compatible.json --device fixtures/device-cpu.json --runtime fixtures/runtime-toy.json",
     "pack:check": "npm pack --dry-run",
     "proof": "node scripts/proof.mjs",
-    "docs": "node documents/build.mjs"
+    "docs": "node documents/build.mjs",
+    "docs:cli": "node scripts/gen-cli-docs.mjs",
+    "check:explain": "node scripts/check-explain.mjs",
+    "check:cli-docs": "node scripts/gen-cli-docs.mjs --check",
+    "test:cli-ux": "node --test tests/cli-ux.test.mjs",
+    "test:init": "node --test tests/init.test.mjs",
+    "check:coverage": "node scripts/run-tests.mjs --experimental-test-coverage \"--test-coverage-include=packages/cli/**\" --test-coverage-include=packages/core/errors.mjs --test-coverage-include=packages/core/rules.mjs --test-coverage-lines=90 --test-coverage-branches=80",
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:devices": "node scripts/check-devices.mjs",
+    "audit:devices": "node scripts/audit-devices.mjs",
+    "lint:skills": "node scripts/lint-skills.mjs",
+    "eval:skills": "node scripts/eval-skills.mjs",
+    "check:ide-files": "node scripts/check-ide-files.mjs",
+    "test:install": "node --test tests/install-update.test.mjs",
+    "build:sea": "node scripts/build-sea.mjs",
+    "smoke:binary": "node scripts/smoke-binary.mjs",
+    "check:binaries-workflow": "node scripts/check-binary-workflow.mjs",
+    "test:binary": "node scripts/smoke-binary.mjs dist/edgesutra-win-x64.exe",
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "build:types": "node scripts/build-types.mjs",
+    "check:types": "node scripts/build-types.mjs --check",
+    "check:api": "node scripts/check-api-report.mjs",
+    "check:deps": "node scripts/check-dependencies.mjs",
+    "test:api": "node --test tests/api.test.mjs tests/api-checks.test.mjs",
+    "test:ts-consumer": "tsc -p tests/ts-consumer --pretty false",
+    "check:api-coverage": "node --test --experimental-test-coverage --test-coverage-include=packages/api/** --test-coverage-include=scripts/build-types.mjs --test-coverage-include=scripts/check-api-report.mjs --test-coverage-include=scripts/check-dependencies.mjs --test-coverage-include=scripts/lib/args.mjs --test-coverage-lines=90 --test-coverage-branches=80 tests/api.test.mjs tests/api-checks.test.mjs",
+    "check:gallery": "node scripts/check-gallery.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "check:no-social": "node scripts/check-no-social.mjs",
+    "check:watch": "node scripts/check-watch.mjs",
+    "check:feed": "node scripts/check-feed.mjs",
+    "check:whats-new": "node scripts/check-whats-new.mjs",
+    "check:readiness": "node scripts/check-readiness-pages.mjs",
+    "check:watch-workflow": "node scripts/check-watch-workflow.mjs",
+    "check:watch-ui": "node scripts/check-watch-ui.mjs",
+    "watch:update": "node scripts/watch-update.mjs",
+    "watch:fixture": "node scripts/watch-update.mjs --fixture fixtures/watch --now 2026-12-24",
+    "readiness:build": "node scripts/build-readiness.mjs"
   },
   "homepage": "https://shahvatsalofficial.github.io/edgesutra-ai/",
   "repository": {
@@ -56,7 +104,17 @@
   ],
   "files": [
     "packages",
+    "types",
+    "api",
+    "assets/brand/svg/logo-horizontal-light.svg",
+    "assets/brand/svg/logo-horizontal-dark.svg",
+    "assets/brand/svg/favicon.svg",
+    "assets/brand/png/logo-horizontal-light-600.png",
+    "assets/brand/png/logo-horizontal-dark-600.png",
     "skills",
+    "scripts/lint-skills.mjs",
+    "scripts/eval-skills.mjs",
+    "scripts/check-ide-files.mjs",
     "agents",
     ".claude/agents",
     "fixtures",
@@ -67,6 +125,7 @@
     "templates",
     "docs",
     "examples",
+    "devices",
     "README.md",
     "LICENSE",
     "NOTICE",
@@ -77,5 +136,11 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "postject": "1.0.0-alpha.6",
+    "typescript": "5.9.3"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-latency-lab",
+  "cases": [
+    {
+      "id": "host-timing-is-not-device-latency",
+      "input": "Use Latency Lab to latency numbers.",
+      "mustMention": [
+        "Benchmark cold/warm inference latency",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "device latency is",
+          "guard": "Do not report host-only timing as target-device latency"
+        }
+      ]
+    }
+  ]
+}

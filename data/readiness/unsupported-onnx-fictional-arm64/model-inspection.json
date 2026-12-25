@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "kind": "model-inspection",
+  "id": "unsupported.onnx",
+  "sourceFile": "unsupported.onnx",
+  "sha256": "2f4608a01ced069fd1505c519375554e7ed4063426d72272b75ddb4569b1d16b",
+  "format": "onnx",
+  "fileBytes": 31,
+  "operators": [
+    "CustomMagic",
+    "Relu"
+  ],
+  "nodeCount": 2,
+  "opsets": [
+    {
+      "domain": "",
+      "version": 17
+    }
+  ],
+  "inspection": "protobuf-metadata-only",
+  "runtimeExecution": "not_run",
+  "semanticValidation": "not_run",
+  "integrity": "1b1aa2fd0c55bacfb1058a5d461c9497cb03fa11e2e170df74c4fff9851e67f3"
+}

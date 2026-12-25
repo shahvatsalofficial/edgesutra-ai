@@ -16,10 +16,11 @@ The same layers, in detail:
 | Layer | Path | Responsibility | Depends on |
 |---|---|---|---|
 | CLI | `packages/cli/index.mjs` | Strict argument parsing, exit codes, file I/O | core, reporting, server |
-| Core | `packages/core/*.mjs` | Pure functions: `inspectOnnx`, `checkCompatibility`, `makePlan`, `benchmarkToy`, `runAudit`, `installSkills` | Node built-ins |
+| Library | `packages/api/index.mjs` | Public functions: `audit`, `inspect`, `check`, `plan`, `compare`, `verify`, `render`. Import as `edgesutra-ai`. | Node built-ins |
+| Core | `packages/core/*.mjs` | Private engine behind the library and the CLI | Node built-ins |
 | Reporting | `packages/reporting/report.mjs` | One block model → Markdown and HTML | core/util |
 | Server | `packages/server/index.mjs` | 127.0.0.1, GET-only, bearer auth, filename allowlist | core/util |
-| Skills | `skills/*/SKILL.md`, `agents/`, `.claude/agents/` | Role instructions for host agents | none (data) |
+| Skills | `skills/*/SKILL.md`, `skills/edgesutra-shared/`, `agents/`, `.claude/agents/` | Role instructions for host agents | none (data) |
 | Governance | `rules/`, `policies/`, `workflows/`, `schemas/` | Contracts the roles and reports follow | none (data) |
 
 ## Key decisions (ADR summaries)

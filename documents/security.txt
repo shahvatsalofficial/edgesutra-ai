@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+# Published by .github/workflows/pages.yml as .well-known/security.txt (RFC 9116).
+Contact: https://github.com/shahvatsalofficial/edgesutra-ai/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://shahvatsalofficial.github.io/edgesutra-ai/.well-known/security.txt
+Policy: https://github.com/shahvatsalofficial/edgesutra-ai/blob/main/SECURITY.md

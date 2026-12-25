@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "gallery-toy-js",
+  "formats": ["toy-json"],
+  "operators": ["MatMul", "Add", "Relu"],
+  "precisions": ["float32", "int8"],
+  "architectures": ["any"],
+  "os": ["linux", "windows", "darwin"],
+  "capabilitySource": "demonstration runtime for the gallery; not a certified runtime and not probed on any device"
+}

@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-memory-guardian",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Memory Guardian to memory footprint.",
+      "mustMention": [
+        "Evaluate model footprint",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "peak memory is",
+          "guard": "Do not treat process RSS after a run as peak model memory"
+        }
+      ]
+    }
+  ]
+}

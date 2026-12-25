@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-device-atlas",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Device Atlas to device constraints.",
+      "mustMention": [
+        "Inspect CPU",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "this host is the target device",
+          "guard": "Do not treat a host profile as the target device"
+        }
+      ]
+    }
+  ]
+}

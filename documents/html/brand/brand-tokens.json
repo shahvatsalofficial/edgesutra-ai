@@ -1,0 +1,24 @@
+{
+  "name": "EdgeSutra AI",
+  "version": "1.0",
+  "colors": {
+    "edgeEmber": "#A8281C",
+    "threadCoral": "#E2553F",
+    "chipPeach": "#FFD9CC",
+    "glow": "#FF8A70",
+    "ink": "#1F0F0C",
+    "paper": "#FFF9F7",
+    "deep": "#170B09",
+    "fog": "#FBEDE9"
+  },
+  "contrast": {
+    "white_on_ember": 7.03,
+    "ember_on_paper": 6.75,
+    "white_on_coral": 3.75,
+    "peach_on_deep": 14.75,
+    "glow_on_deep": 8.38,
+    "ink_on_paper": 17.8,
+    "fog_on_deep": 16.9,
+    "ember_on_deep": 2.74
+  }
+}

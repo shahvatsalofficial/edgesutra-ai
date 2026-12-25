@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "pixel-android",
+  "os": "android",
+  "architecture": "arm64",
+  "availableMemoryMB": 12288,
+  "installedRuntimes": [],
+  "capabilitySource": "as declared by vendor; not probed",
+  "gallery": {
+    "title": "Pixel 10 (Android)",
+    "summary": "Vendor-declared Pixel 10 with 12 GB RAM. Nothing on a phone was probed.",
+    "sourceTag": "declared",
+    "specSheet": {
+      "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "publisher": "Google",
+      "recordedOn": "2026-12-23",
+      "stale": false
+    },
+    "numbers": {
+      "availableMemoryMB": {
+        "value": 12288,
+        "unit": "MB",
+        "label": "as declared by vendor",
+        "source": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+      }
+    }
+  }
+}

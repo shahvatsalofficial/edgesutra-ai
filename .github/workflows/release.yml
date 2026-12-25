@@ -1,33 +1,143 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+#
+# A tag vX.Y.Z builds, attests, publishes to npm and creates the GitHub Release.
+# Publishing happens here because a release created with GITHUB_TOKEN triggers no other workflow.
+# npm trusted publishing is bound to this file name (release.yml); renaming it breaks publishing.
+# Running by hand (workflow_dispatch) on a branch builds the assets only.
 name: Release
+
 on:
   push:
     tags: ['v*.*.*']
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  build:
+    name: Build release assets
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
-          registry-url: 'https://registry.npmjs.org'
+          node-version: '24'
           package-manager-cache: false
+      - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Verify tag matches package version
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Pack
-        run: npm pack
-      - name: Use npm with trusted-publishing (OIDC) support
-        run: npm install -g npm@latest
+      - name: Pack, CycloneDX SBOM and SHA256SUMS (fails if the tag does not match package.json)
+        run: node scripts/release-assets.mjs dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: dist
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: Attest and publish to npm
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write      # npm trusted publishing and Sigstore signing
+      attestations: write  # store the artifact attestations
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: dist
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tgz
+            dist/*.cdx.json
+            dist/SHA256SUMS
+      - name: Attest SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*.tgz
+          sbom-path: dist/edgesutra-ai.cdx.json
+      # Node 24 bundles an npm that supports trusted publishing, so nothing extra is installed.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - name: Publish to npm (trusted publishing, no token)
-        run: npm publish --provenance --access public
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          tarball="./dist/edgesutra-ai-${version}.tgz"
+          built="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+          published="$(npm view "edgesutra-ai@${version}" dist.integrity)"
+          if [ -z "$published" ]; then
+            # Verbose so a rejected OIDC token exchange is visible in the log.
+            npm publish "$tarball" --provenance --access public --loglevel verbose
+          elif [ "$published" = "$built" ]; then
+            echo "edgesutra-ai@${version} is already on npm with identical contents."
+          else
+            echo "::error::edgesutra-ai@${version} is already on npm with different contents."
+            exit 1
+          fi
+
+  binaries:
+    name: Build and attest binaries
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    uses: ./.github/workflows/binaries.yml
+    with:
+      attest: true
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+
+  github-release:
+    name: Create the GitHub Release
+    needs: [publish, binaries]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # create the release and upload its assets
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: edgesutra-binaries
+          path: dist-bins
+      - name: Add binaries and rewrite SHA256SUMS
+        run: |
+          cp dist-bins/edgesutra-win-x64.exe dist-bins/edgesutra-linux-x64 dist/
+          node scripts/write-sha256sums.mjs dist
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "EdgeSutra AI ${GITHUB_REF_NAME#v}" --generate-notes
+          fi

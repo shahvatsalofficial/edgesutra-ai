@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24",
+  "entries": [
+    {
+      "id": "onnx:v1.24.0",
+      "source": "onnx",
+      "kind": "format",
+      "name": "ONNX",
+      "version": "v1.24.0",
+      "date": "2026-12-18",
+      "url": "https://github.com/onnx/onnx/releases/tag/v1.24.0",
+      "title": "v1.24.0",
+      "summary": "v1.24.0"
+    }
+  ]
+}

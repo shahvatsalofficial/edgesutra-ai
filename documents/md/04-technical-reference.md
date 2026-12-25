@@ -2,7 +2,9 @@
 
 ## CLI
 ```
-edgesutra doctor|profile|version
+edgesutra doctor|profile|devices|version
+edgesutra help      [command]
+edgesutra explain   [ES-id]
 edgesutra inspect   --input model.onnx [--out file]
 edgesutra check     --model f --device f --runtime f [--out file]
 edgesutra plan      --model f --device f --runtime f [--precision int8|float16] [--out file]
@@ -11,9 +13,14 @@ edgesutra compare   --baseline f --candidate f
 edgesutra verify    --input report.json
 edgesutra render    --input report.json --format md|html --out file
 edgesutra audit     --out dir [--model f --device f --runtime f | --onnx model.onnx] [--runs n --iterations n --inputs n]
-edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
+edgesutra install   --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir [--update] [--dry-run] [--list]
+edgesutra uninstall --ide claude|cursor|codex|gemini|copilot|opencode|antigravity --project dir
 edgesutra serve     --reports dir [--port 8847]   # env EDGESUTRA_BEARER_TOKEN (≥16 chars)
+edgesutra init      [--yes --model file] [--dir dir] [--force] [--dry-run]
+edgesutra completion powershell|bash|zsh
 ```
+
+Every command accepts `--json`, `--quiet`, `--verbose` and `--help`. Options, error codes and finding ids are listed in the [CLI reference](15-cli-reference.md).
 
 ## Exit codes
 | Code | Meaning |
@@ -24,7 +31,7 @@ edgesutra serve     --reports dir [--port 8847]   # env EDGESUTRA_BEARER_TOKEN (
 
 ## Manifests (schemaVersion 1)
 - **Model:** `id`, `format`, `operators[]`, optional `precision`, `requiredMemoryMB`.
-- **Device:** `id`, `architecture`, `availableMemoryMB`, optional `os`, `installedRuntimes[]`.
+- **Device:** `id`, `architecture`, `availableMemoryMB`, optional `os`, `installedRuntimes[]`. Gallery records also carry `gallery.specSheet` (https URL, `recordedOn`) and `gallery.numbers.*.label` = `as declared by vendor`.
 - **Runtime:** `id`, `formats[]`, `operators[]`, `precisions[]`, optional `architectures[]`, `os[]`.
 
 ## Check names

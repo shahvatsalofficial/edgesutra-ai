@@ -2,6 +2,7 @@
 
 - [ ] Verify global brand, domain, package and trademark availability.
 - [ ] Run CI on supported operating systems and exact Node versions.
+- [ ] Build `edgesutra-win-x64.exe` and `edgesutra-linux-x64` via `.github/workflows/binaries.yml` (`workflow_call`), smoke with `node scripts/smoke-binary.mjs`, attach binaries, `SHA256SUMS`, and the GitHub attestation. Do not ship `esbuild` or `postject`.
 - [ ] Verify all CLI artifacts with negative and tamper tests.
 - [ ] Run actual hardware benchmark only on authorized test devices and state device IDs.
 - [ ] Distinguish metadata-only checks from official runtime execution.

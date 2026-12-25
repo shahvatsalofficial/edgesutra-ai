@@ -1,0 +1,5 @@
+{
+  "retries": 0,
+  "browserStartRetry": 1,
+  "note": "No retries by default. One retry is allowed only if Chromium fails to start, and that case is listed here."
+}

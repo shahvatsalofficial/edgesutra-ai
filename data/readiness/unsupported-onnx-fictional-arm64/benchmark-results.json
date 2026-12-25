@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "kind": "toy-benchmark",
+  "status": "HOST_ONLY_TEST",
+  "recordedAt": "2026-12-25T01:06:45.466Z",
+  "host": {
+    "id": "host-a4e38df95a-win32-x64",
+    "platform": "win32",
+    "architecture": "x64",
+    "nodeVersion": "v24.15.0",
+    "logicalCores": 14
+  },
+  "targetDevice": {
+    "status": "NOT_TESTED",
+    "note": "This demo executes a tiny JavaScript model on the current host CPU, not an edge runtime or physical target device."
+  },
+  "runtime": "nodejs-toy-js",
+  "runs": 3,
+  "workload": {
+    "id": "edgesutra-toy-dense-v1",
+    "inputs": 8,
+    "iterationsPerRun": 20,
+    "inputDimension": 18,
+    "outputDimension": 10,
+    "inputHash": "0f052649bb6293c1551e63c3b7785cda228f3f5d1b0cb3c902ed0453f24411e9",
+    "modelHash": "40d648f3d7d8744d5a6f37c60aca69493d49276b6e3f4ca4c9e155b87ce818df"
+  },
+  "baseline": {
+    "variant": "float32",
+    "timing": {
+      "wallClock": {
+        "unit": "ms",
+        "samples": [
+          0.2366999999999848,
+          0.11789999999999168,
+          0.22090000000000032
+        ],
+        "mean": 0.1918333333333256,
+        "p50": 0.22090000000000032,
+        "p95": 0.23511999999998637,
+        "min": 0.11789999999999168,
+        "max": 0.2366999999999848
+      },
+      "cpu": {
+        "unit": "process-cpu-ms",
+        "samples": [
+          0,
+          0,
+          0
+        ]
+      },
+      "memory": {
+        "unit": "process-rss-bytes-after-run",
+        "samples": [
+          60112896,
+          60112896,
+          60190720
+        ],
+        "notPeak": true
+      }
+    }
+  },
+  "candidate": {
+    "variant": "int8-sim",
+    "timing": {
+      "wallClock": {
+        "unit": "ms",
+        "samples": [
+          0.27479999999999905,
+          0.18700000000001182,
+          0.24190000000001532
+        ],
+        "mean": 0.2345666666666754,
+        "p50": 0.24190000000001532,
+        "p95": 0.2715100000000007,
+        "min": 0.18700000000001182,
+        "max": 0.27479999999999905
+      },
+      "cpu": {
+        "unit": "process-cpu-ms",
+        "samples": [
+          0,
+          0,
+          0
+        ]
+      },
+      "memory": {
+        "unit": "process-rss-bytes-after-run",
+        "samples": [
+          60313600,
+          60338176,
+          60350464
+        ],
+        "notPeak": true
+      }
+    }
+  },
+  "quality": {
+    "metric": "elementwise-absolute-error",
+    "reference": "toy float32",
+    "meanAbsoluteError": 0.00024152184794507328,
+    "maxAbsoluteError": 0.001406682636378373,
+    "examplesBelowMeanError001": 8,
+    "totalExamples": 8
+  },
+  "measurements": {
+    "energyWh": {
+      "status": "NOT_MEASURED"
+    },
+    "carbonGrams": {
+      "status": "NOT_MEASURED"
+    },
+    "peakMemoryBytes": {
+      "status": "NOT_MEASURED"
+    },
+    "targetLatency": {
+      "status": "NOT_MEASURED"
+    }
+  },
+  "limitations": [
+    "Small synthetic dense layer, not ONNX/LiteRT/CoreML/ExecuTorch execution",
+    "Process RSS is after-run and not model-exclusive or peak usage",
+    "Wall-clock timings do not establish energy, speed on a target device or optimized performance"
+  ],
+  "integrity": "752a0e0caedb4eb59f601e0d2c63170f9557c81bd058375cb40de0793478a5bd"
+}

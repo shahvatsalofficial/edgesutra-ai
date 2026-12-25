@@ -10,5 +10,14 @@ coverage/
 *.onnx.tmp
 *.tgz
 audit-out/
+dist/
+dist-test*/
+card-out/
+edgesutra-card/
+test-results/
+watch-ui-artifacts/
+.watch-changed
 smoke/
 .remember/
+sea-prep.blob
+*.exe

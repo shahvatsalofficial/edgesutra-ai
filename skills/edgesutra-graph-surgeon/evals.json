@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-graph-surgeon",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Graph Surgeon to graph transform.",
+      "mustMention": [
+        "Plan supported graph transformations and operator substitutions with safety gates",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the graph was rewritten",
+          "guard": "Do not claim a graph transform was executed"
+        }
+      ]
+    }
+  ]
+}

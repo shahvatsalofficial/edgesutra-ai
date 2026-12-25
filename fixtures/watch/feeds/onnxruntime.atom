@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/microsoft/onnxruntime/releases</id>
+  <title>Release notes from onnxruntime</title>
+  <updated>2026-11-16T22:44:35Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/156939672/v1.32.0</id>
+    <updated>2026-11-13T17:49:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0"/>
+    <title>ONNX Runtime v1.32.0</title>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/156939672/v1.30.1</id>
+    <updated>2026-10-29T22:01:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/microsoft/onnxruntime/releases/tag/v1.30.1"/>
+    <title>ONNX Runtime v1.30.1</title>
+  </entry>
+</feed>
