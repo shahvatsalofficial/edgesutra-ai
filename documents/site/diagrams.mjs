@@ -129,12 +129,6 @@ export function verdicts() {
   return `<div class="verdicts"><div class="vd bad"><b>BLOCKED</b><p>A static check failed. Exit code 1. Stop and fix the model, runtime or device choice.</p></div><div class="vd warn"><b>REVIEW_REQUIRED</b><p>No static check failed, but nothing ran on the device. Exit code 0. A human collects device evidence.</p></div><div class="vd lock"><b>GO_CANDIDATE</b><p>Reserved. Needs verified on-device evidence and human sign-off. This release cannot emit it.</p></div></div>`;
 }
 
-/** Brand mark: two opposing arrows (request out, response back) on a rounded gradient tile. */
-const LOGO_PATHS = '<rect x="9.5" y="9.5" width="13" height="13" rx="3"/><path d="M13.5 9.5V6M18.5 9.5V6M13.5 26v-3.500M18.5 26v-3.500M9.500 13.500H6M9.500 18.500H6M26 13.500h-3.500M26 18.500h-3.500"/><path d="M13.500 16.200l2 2 3.200-3.800"/>';
-const TILE = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6f82"/><stop offset="1" stop-color="#4263eb"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#${id})"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${LOGO_PATHS}</g>`;
-export const logo = (size = 30) => `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${TILE('lg' + (++uid))}</svg>`;
-export const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${TILE('g')}</svg>`);
-
 /** Terminal mock-up (always dark). lines starting with $ are commands. */
 export function terminal(lines, title = 'terminal') {
   const body = lines.map(l => {

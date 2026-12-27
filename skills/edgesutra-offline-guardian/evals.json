@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-offline-guardian",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Offline Guardian to offline readiness.",
+      "mustMention": [
+        "Audit offline readiness",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "fully offline in production",
+          "guard": "Do not claim offline readiness while a required step still needs the network"
+        }
+      ]
+    }
+  ]
+}

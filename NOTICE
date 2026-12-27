@@ -4,8 +4,10 @@ Copyright 2026 Vatsal Shah
 Licensed under the Apache License, Version 2.0. See LICENSE.
 
 This product includes no third-party code or model weights. It has zero
-runtime dependencies. Test fixtures (fixtures/models/*.onnx) are small
-synthetic protobuf files authored for this project, not trained models.
+runtime dependencies. Build-only tools esbuild (MIT) and postject (MIT) are
+not shipped in the npm package or the single-file executable. Test fixtures
+(fixtures/models/*.onnx) are small synthetic protobuf files authored for this
+project, not trained models.
 
 Third-party names (ONNX, ONNX Runtime, LiteRT, TensorFlow, ExecuTorch,
 PyTorch, llama.cpp, Core ML, OpenVINO, Claude, Cursor, Codex, GitHub Copilot,

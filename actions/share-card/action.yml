@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+# Composite action: make the share-safe result card for an audit bundle, add it to the job summary
+# and upload it as an artifact. It posts nothing anywhere else.
+name: EdgeSutra share card
+description: Write a share-safe result card (SVG and PNG) for an EdgeSutra audit bundle, show it in the job summary and upload it as an artifact.
+inputs:
+  bundle:
+    description: Audit output directory written by "edgesutra audit --out"
+    required: true
+  artifact-name:
+    description: Name of the uploaded artifact
+    required: false
+    default: edgesutra-card
+runs:
+  using: composite
+  steps:
+    - name: Make the result card
+      shell: bash
+      env:
+        EDGESUTRA_BUNDLE: ${{ inputs.bundle }}
+        EDGESUTRA_ACTION: ${{ github.action_path }}
+      run: node "$EDGESUTRA_ACTION/../../packages/cli/index.mjs" card "$EDGESUTRA_BUNDLE" --out edgesutra-card
+    - name: Add the card to the job summary
+      shell: bash
+      env:
+        EDGESUTRA_BUNDLE: ${{ inputs.bundle }}
+        EDGESUTRA_ACTION: ${{ github.action_path }}
+      run: |
+        node "$EDGESUTRA_ACTION/../../scripts/action-summary.mjs" "$EDGESUTRA_BUNDLE" edgesutra-card/summary.md
+        cat edgesutra-card/summary.md >> "$GITHUB_STEP_SUMMARY"
+    - name: Upload the card
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: edgesutra-card
+        retention-days: 14
+        if-no-files-found: error

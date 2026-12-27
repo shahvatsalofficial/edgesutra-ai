@@ -1,13 +1,13 @@
 {
   "tool": "edgesutra-ai",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "node": "v24.15.0",
   "platform": "win32/x64",
   "os": "10.0.26300",
-  "recordedAt": "2026-11-24T19:49:04.587Z",
-  "tests": 90,
-  "pass": 86,
+  "recordedAt": "2026-12-25T02:22:48.369Z",
+  "tests": 393,
+  "pass": 384,
   "fail": 0,
-  "skipped": 4,
+  "skipped": 9,
   "exitCode": 0
 }

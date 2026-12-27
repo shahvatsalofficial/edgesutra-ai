@@ -1,0 +1,6 @@
+/* EdgeSutra AI brand tokens v1.0. data-theme = auto | light | dark | mix */
+:root{--es-ember:#A8281C;--es-coral:#E2553F;--es-peach:#FFD9CC;--es-glow:#FF8A70;--es-ink:#1F0F0C;--es-paper:#FFF9F7;--es-deep:#170B09;--es-fog:#FBEDE9;
+--es-bg:var(--es-paper);--es-fg:var(--es-ink);--es-accent:var(--es-ember);--es-panel:#fff;--es-border:#F0D9D2;--es-head-bg:var(--es-paper);--es-head-fg:var(--es-ink);--es-btn-fg:#fff}
+:root[data-theme=dark]{--es-bg:var(--es-deep);--es-fg:var(--es-fog);--es-accent:var(--es-glow);--es-panel:#241310;--es-border:#3B2420;--es-head-bg:var(--es-deep);--es-head-fg:var(--es-fog);--es-btn-fg:var(--es-deep)}
+:root[data-theme=mix]{--es-head-bg:var(--es-deep);--es-head-fg:var(--es-fog)}
+@media(prefers-color-scheme:dark){:root[data-theme=auto],:root:not([data-theme]){--es-bg:var(--es-deep);--es-fg:var(--es-fog);--es-accent:var(--es-glow);--es-panel:#241310;--es-border:#3B2420;--es-head-bg:var(--es-deep);--es-head-fg:var(--es-fog);--es-btn-fg:var(--es-deep)}}

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  title:
+    name: PR title follows Conventional Commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|release|revert|style|test)(\([A-Za-z0-9._/-]+\))?!?: [^ ].*'
+          # The title is untrusted input, so it is matched and never printed.
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::Use 'type(scope): summary', for example 'fix(onnx): reject duplicate graphs'."
+            exit 1
+          fi

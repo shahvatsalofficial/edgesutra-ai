@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-runtime-bridge",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Runtime Bridge to runtime interface.",
+      "mustMention": [
+        "Map ONNX Runtime",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "the runtime is installed and working",
+          "guard": "Do not claim a runtime is installed from a manifest field alone"
+        }
+      ]
+    }
+  ]
+}

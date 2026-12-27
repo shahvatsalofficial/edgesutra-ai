@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "conversion-plan",
+  "modelId": "unsupported.onnx",
+  "deviceId": "fictional-arm64-prototype",
+  "runtimeId": "onnx-cpu-declared",
+  "requestedPrecision": "int8",
+  "sourceManifestHash": "d5a5953d95aa0ee5273a4df66b0e668407f1b64b2fceced0bd458f1d27a0cbfc",
+  "targetManifestHash": "38a9ea95222106b2048ae47959e53ec8a605a2178464200b9d4217f96ee52f89",
+  "runtimeManifestHash": "16c43ff8dfac54cdfbcb851c49c3cd56648419d8b34c36a0221629f31a1f40cd",
+  "compatibilityStatus": "INCOMPATIBLE",
+  "stages": [
+    {
+      "action": "validate-export",
+      "status": "PLANNED",
+      "description": "Inspect actual model graph with format-specific converter; manifest alone is insufficient"
+    },
+    {
+      "action": "calibration",
+      "status": "PLANNED",
+      "description": "Collect licensed representative input data with consent; record dataset version and distribution"
+    },
+    {
+      "action": "convert",
+      "status": "PLANNED",
+      "description": "Run supported conversion to int8 in an approved isolated toolchain"
+    },
+    {
+      "action": "correctness",
+      "status": "PLANNED",
+      "description": "Compare original/converted model outputs on held-out task-relevant examples"
+    },
+    {
+      "action": "target-device-benchmark",
+      "status": "PLANNED",
+      "description": "Measure warm/cold latency, memory, thermal and energy where sensors are available"
+    },
+    {
+      "action": "release-gate",
+      "status": "PLANNED",
+      "description": "Require verified accuracy, latency, memory, signed artifact provenance and human approval"
+    }
+  ],
+  "approvalRequired": true,
+  "conversionExecuted": false,
+  "noHardwareBenchmarks": true,
+  "limitations": "This is a planning artifact. No model conversion or device deployment has occurred.",
+  "integrity": "76911d01071f57620a163421d49c4b8a7dc2902388aaec0d12326eaa96a36bc3"
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/google-ai-edge/LiteRT/releases</id>
+  <title>Release notes from LiteRT</title>
+  <updated>2026-12-17T06:25:59Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/851997597/v2.5.0</id>
+    <updated>2026-12-17T06:25:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.0"/>
+    <title>v2.5.0</title>
+  </entry>
+</feed>

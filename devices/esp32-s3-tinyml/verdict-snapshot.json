@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "device-verdict-snapshot",
+  "deviceId": "esp32-s3-tinyml",
+  "modelId": "gallery-reference-toy-v1",
+  "runtimeId": "gallery-toy-js",
+  "verdict": "BLOCKED",
+  "compatibilityStatus": "INCOMPATIBLE",
+  "deviceExecution": "NOT_RUN",
+  "memoryLabel": "as declared by vendor",
+  "sourceTag": "declared",
+  "checks": [
+    {
+      "name": "model-format",
+      "result": "pass"
+    },
+    {
+      "name": "operators",
+      "result": "pass"
+    },
+    {
+      "name": "precision",
+      "result": "pass"
+    },
+    {
+      "name": "memory-estimate",
+      "result": "fail"
+    },
+    {
+      "name": "architecture",
+      "result": "pass"
+    },
+    {
+      "name": "os",
+      "result": "fail"
+    },
+    {
+      "name": "runtime-present",
+      "result": "unknown"
+    },
+    {
+      "name": "real-device-execution",
+      "result": "unknown"
+    }
+  ],
+  "findingIds": [
+    "ES-COMPAT-MEMORY-ESTIMATE",
+    "ES-COMPAT-OS",
+    "ES-UNKNOWN-RUNTIME-PRESENT",
+    "ES-UNKNOWN-REAL-DEVICE-EXECUTION",
+    "ES-NOT-RUN-DEVICE",
+    "ES-NOT-MEASURED-ENERGY",
+    "ES-SYNTHETIC-INPUT"
+  ]
+}

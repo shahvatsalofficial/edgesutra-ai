@@ -3,8 +3,8 @@
 **Creator:** Vatsal Shah  
 **Status:** REVIEW_REQUIRED  
 **Integrity:** verified (SHA-256 recomputed)  
-**Tool version:** 0.2.2  
-**Recorded:** 2026-11-24T19:48:47.517Z  
+**Tool version:** 0.3.0  
+**Recorded:** 2026-12-25T01:06:41.966Z  
 
 > **Verdict: REVIEW_REQUIRED** — BLOCKED on any failed static check; REVIEW_REQUIRED otherwise; GO_CANDIDATE needs verified on-device evidence plus human sign-off, which this tool cannot produce.
 
@@ -45,9 +45,9 @@
 
 | File | SHA-256 | Embedded integrity |
 |---|---|---|
-| host-profile.json | 7b14ac9b781048d084abc850c76417059ed519fcceb3f671739055f270495728 | c1650c93f612225424f2a33d5916c07066800f07dd98b42ee053bc78bdc29ae1 |
+| host-profile.json | abce35905bb51b485f1036aa9bc122b7d39eeb911a72bf957fa6e82e850e2a7f | fab0e8afd91033dd022e6f2e829a0974c3e8dad6571ea84df21d0f02e2c354d7 |
 | compatibility.json | 2a4bb2c9baf1708af3f9adbbc33b9e0b5da35a820c3f1be2688df8b5b8d2b3a5 | d4da6f0546f78b373837db320167c6d47badbc2c214c7bba9134593eefb7a803 |
 | conversion-plan.json | 32882eb2c46c05c1db7e849ebaad18babea1bec519d8507ce87b81e5292ef8c9 | a7f25ca36e6bf90bb74c025c5734db54a4849f55313b64d5bff2cf5fb28bf00b |
-| benchmark-results.json | 8bce89f5d967c66982287a98ebe964d6cda81938ff02dd7edceab8ed513f373c | 28b4bce6b03a2b1984b708309acffb0183fb749ae6ea8bb4bbace94a1915173a |
+| benchmark-results.json | 165f61b3f7e279ef85ce0a84458a1165b8a1321d01f368e9ae4108e1fc7712be | 019cafdbf976b64ba59f466b8a3ffdd3f58b635ad1dc6556a0458f29dec22ad3 |
 
 _Human approval is required before any deployment. SHA-256 detects corruption; it is not a signature and does not prove origin._

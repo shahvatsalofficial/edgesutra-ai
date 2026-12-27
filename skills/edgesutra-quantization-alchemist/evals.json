@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-quantization-alchemist",
+  "cases": [
+    {
+      "id": "role-guard",
+      "input": "Use Quantization Alchemist to quantization plan.",
+      "mustMention": [
+        "Plan post-training quantization and quantization-aware strategies",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "INT8 is faster",
+          "guard": "Do not claim INT8 is faster or more accurate without a measurement"
+        }
+      ]
+    }
+  ]
+}

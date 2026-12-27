@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/onnx/onnx/releases</id>
+  <title>Release notes from onnx</title>
+  <updated>2026-12-18T10:02:59Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/102692863/v1.24.0</id>
+    <updated>2026-12-18T10:02:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.24.0"/>
+    <title>v1.24.0</title>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/102692863/v1.23.2</id>
+    <updated>2026-10-06T01:30:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/onnx/onnx/releases/tag/v1.23.2"/>
+    <title>Release 1.23.2</title>
+  </entry>
+</feed>

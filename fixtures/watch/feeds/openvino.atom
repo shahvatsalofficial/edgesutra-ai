@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/openvinotoolkit/openvino/releases</id>
+  <title>Release notes from openvino</title>
+  <updated>2026-12-09T15:30:36Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/openvino/2026.5.1</id>
+    <updated>2026-12-09T15:30:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.1"/>
+    <title>2026.5.1</title>
+  </entry>
+</feed>

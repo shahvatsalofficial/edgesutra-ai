@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24",
+  "packs": [
+    {
+      "id": "onnxruntime",
+      "name": "ONNX Runtime",
+      "repo": "microsoft/onnxruntime",
+      "recordedVersion": "v1.32.0",
+      "recordedAt": "2026-11-13",
+      "status": "draft-update-pending",
+      "operators": null,
+      "note": "ONNX Runtime v1.32.0 recorded from the GitHub release feed. Operator lists are not claimed."
+    },
+    {
+      "id": "litert",
+      "name": "LiteRT",
+      "repo": "google-ai-edge/LiteRT",
+      "recordedVersion": "v2.5.0",
+      "recordedAt": "2026-12-17",
+      "status": "draft-update-pending",
+      "operators": null,
+      "note": "LiteRT v2.5.0 recorded from the GitHub release feed. Operator lists are not claimed."
+    },
+    {
+      "id": "executorch",
+      "name": "ExecuTorch",
+      "repo": "pytorch/executorch",
+      "recordedVersion": "v1.6.0",
+      "recordedAt": "2026-11-12",
+      "status": "draft",
+      "operators": null,
+      "note": "ExecuTorch v1.6.0 recorded from the GitHub release feed. Operator lists are not claimed."
+    },
+    {
+      "id": "openvino",
+      "name": "OpenVINO",
+      "repo": "openvinotoolkit/openvino",
+      "recordedVersion": "2026.5.1",
+      "recordedAt": "2026-12-09",
+      "status": "draft",
+      "operators": null,
+      "note": "OpenVINO 2026.5.1 recorded from the GitHub release feed. Operator lists are not claimed."
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "recordedVersion": "b13682",
+      "recordedAt": "2026-12-24",
+      "status": "draft-update-pending",
+      "operators": null,
+      "note": "llama.cpp b13682 recorded from the GitHub release feed. Operator lists are not claimed."
+    }
+  ]
+}

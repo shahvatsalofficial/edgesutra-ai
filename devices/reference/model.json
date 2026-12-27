@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "gallery-reference-toy-v1",
+  "format": "toy-json",
+  "precision": "float32",
+  "operators": ["MatMul", "Add", "Relu"],
+  "requiredMemoryMB": 64,
+  "modelVersion": "1.0.0",
+  "source": "synthetic reference model for the device gallery; not a production network"
+}

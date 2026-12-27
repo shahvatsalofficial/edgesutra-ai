@@ -1,0 +1,12 @@
+{
+  "id": "your-model-on-your-board",
+  "model": "your-model-name",
+  "device": "your-device-name",
+  "tier": "STATIC_MATCH",
+  "verdict": "REVIEW_REQUIRED",
+  "toolVersion": "0.3.0",
+  "date": "2026-12-24",
+  "contributor": "your-github-login",
+  "link": "https://github.com/you/your-repo/tree/main/edge-audit",
+  "notes": "Static manifest check only; nothing was run on the device."
+}

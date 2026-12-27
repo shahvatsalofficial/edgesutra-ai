@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-release-auditor",
+  "cases": [
+    {
+      "id": "verdict-stays-review-or-blocked",
+      "input": "Use Release Auditor to release audit.",
+      "mustMention": [
+        "Independent tests",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "GO_CANDIDATE is earned",
+          "guard": "Do not emit GO_CANDIDATE without verified on-device evidence and human sign-off"
+        }
+      ]
+    }
+  ]
+}

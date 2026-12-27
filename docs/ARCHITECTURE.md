@@ -5,6 +5,7 @@ Developer enters local model file/manifest, an explicitly declared edge device c
 
 ## Layers
 - **Experience:** CLI + Markdown/HTML/JSON reports; future responsive web dashboard.
+- **Library:** `import "edgesutra-ai"` resolves to `packages/api/index.mjs`. Supported names: `audit`, `inspect`, `check`, `plan`, `compare`, `verify`, `render`. `packages/core`, `packages/cli`, `packages/reporting` and `packages/server` are private implementation.
 - **Agent interface:** 20 canonical `SKILL.md` and matching Claude specialist instructions. Client orchestrators remain host-specific.
 - **Domain model:** versioned device, runtime, ONNX metadata, compatibility, quantization plan, benchmark and quality data contracts.
 - **Engine:** bounded metadata parser and deterministic static checks, actual host-only Node.js toy model inference.

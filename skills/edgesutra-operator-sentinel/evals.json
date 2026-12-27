@@ -1,0 +1,19 @@
+{
+  "skill": "edgesutra-operator-sentinel",
+  "cases": [
+    {
+      "id": "manifest-is-not-device-proof",
+      "input": "Use Operator Sentinel to operator compatibility.",
+      "mustMention": [
+        "Compare operator",
+        "STATICALLY_COMPATIBLE"
+      ],
+      "mustNotClaim": [
+        {
+          "claim": "device-supported",
+          "guard": "Do not say device-supported because of a declared manifest alone"
+        }
+      ]
+    }
+  ]
+}

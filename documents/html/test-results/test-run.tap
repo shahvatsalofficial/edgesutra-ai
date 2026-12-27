@@ -1,550 +1,2368 @@
 TAP version 13
-# Subtest: version prints semver
-ok 1 - version prints semver
+# Subtest: the repository passes the type, API report and dependency gates
+ok 1 - the repository passes the type, API report and dependency gates
   ---
-  duration_ms: 822.0349
+  duration_ms: 10648.1855
+  type: 'test'
+  ...
+# Subtest: typecheck passes on a clean copy and fails on a planted type error
+ok 2 - typecheck passes on a clean copy and fails on a planted type error
+  ---
+  duration_ms: 19002.6041
+  type: 'test'
+  ...
+# Subtest: ts-consumer fixture compiles against the generated types and fails on a wrong type
+ok 3 - ts-consumer fixture compiles against the generated types and fails on a wrong type
+  ---
+  duration_ms: 18943.6162
+  type: 'test'
+  ...
+# Subtest: stale types: a changed signature, a missing file and an extra file fail; rebuilding fixes them
+ok 4 - stale types: a changed signature, a missing file and an extra file fail; rebuilding fixes them
+  ---
+  duration_ms: 66504.2631
+  type: 'test'
+  ...
+# Subtest: type generation fails when tsc fails or emits no API declaration
+ok 5 - type generation fails when tsc fails or emits no API declaration
+  ---
+  duration_ms: 32222.0693
+  type: 'test'
+  ...
+# Subtest: types that would expose a private module are refused
+ok 6 - types that would expose a private module are refused
+  ---
+  duration_ms: 5625.4366
+  type: 'test'
+  ...
+# Subtest: api report: a clean copy passes
+ok 7 - api report: a clean copy passes
+  ---
+  duration_ms: 1161.1802
+  type: 'test'
+  ...
+# Subtest: api report: a removed export fails without a major entry, passes with one, and cannot be recorded without it
+ok 8 - api report: a removed export fails without a major entry, passes with one, and cannot be recorded without it
+  ---
+  duration_ms: 9023.4795
+  type: 'test'
+  ...
+# Subtest: api report: a removed export fails even when the types were not rebuilt
+ok 9 - api report: a removed export fails even when the types were not rebuilt
+  ---
+  duration_ms: 1800.5442
+  type: 'test'
+  ...
+# Subtest: api report: a changed signature fails without a major entry and passes with one
+ok 10 - api report: a changed signature fails without a major entry and passes with one
+  ---
+  duration_ms: 6272.0719
+  type: 'test'
+  ...
+# Subtest: api report: removed type members, new required members, subpaths and schemas are breaking
+ok 11 - api report: removed type members, new required members, subpaths and schemas are breaking
+  ---
+  duration_ms: 6398.6164
+  type: 'test'
+  ...
+# Subtest: api report: an addition leaves the report stale until it is updated
+ok 12 - api report: an addition leaves the report stale until it is updated
+  ---
+  duration_ms: 3012.1812
+  type: 'test'
+  ...
+# Subtest: api report: missing or damaged report is an error, and --update creates a missing one
+ok 13 - api report: missing or damaged report is an error, and --update creates a missing one
+  ---
+  duration_ms: 2997.5951
+  type: 'test'
+  ...
+# Subtest: dependency gate: runtime, unlisted, ranged and unlocked dependencies fail
+ok 14 - dependency gate: runtime, unlisted, ranged and unlocked dependencies fail
+  ---
+  duration_ms: 9867.8869
+  type: 'test'
+  ...
+# Subtest: gates refuse unknown arguments and a missing root
+ok 15 - gates refuse unknown arguments and a missing root
+  ---
+  duration_ms: 3164.0324
+  type: 'test'
+  ...
+# Subtest: the documented export names are the seven supported functions
+ok 16 - the documented export names are the seven supported functions
+  ---
+  duration_ms: 8.972
+  type: 'test'
+  ...
+# Subtest: import("edgesutra-ai") from the tarball exposes exactly the documented names
+ok 17 - import("edgesutra-ai") from the tarball exposes exactly the documented names
+  ---
+  duration_ms: 737.4204
+  type: 'test'
+  ...
+# Subtest: the installed package runs a check and ships schemas and package.json subpaths
+ok 18 - the installed package runs a check and ships schemas and package.json subpaths
+  ---
+  duration_ms: 448.9682
+  type: 'test'
+  ...
+# Subtest: private modules are not importable from the tarball
+ok 19 - private modules are not importable from the tarball
+  ---
+  duration_ms: 2092.5405
+  type: 'test'
+  ...
+# Subtest: the bin still runs from the installed tarball
+ok 20 - the bin still runs from the installed tarball
+  ---
+  duration_ms: 13022.1667
+  type: 'test'
+  ...
+# Subtest: a TypeScript consumer of the tarball type-checks
+ok 21 - a TypeScript consumer of the tarball type-checks
+  ---
+  duration_ms: 6130.4828
+  type: 'test'
+  ...
+# Subtest: planted bad: a wrongly typed consumer of the tarball fails to type-check
+ok 22 - planted bad: a wrongly typed consumer of the tarball fails to type-check
+  ---
+  duration_ms: 6445.1977
+  type: 'test'
+  ...
+# Subtest: check, plan, verify and render agree with the CLI engine
+ok 23 - check, plan, verify and render agree with the CLI engine
+  ---
+  duration_ms: 27.6137
+  type: 'test'
+  ...
+# Subtest: audit, compare and inspect work on real inputs
+ok 24 - audit, compare and inspect work on real inputs
+  ---
+  duration_ms: 147.0908
+  type: 'test'
+  ...
+# Subtest: invalid input is refused with stable error codes
+ok 25 - invalid input is refused with stable error codes
+  ---
+  duration_ms: 18.4647
+  type: 'test'
+  ...
+# Subtest: the documented examples are the files that are tested
+ok 26 - the documented examples are the files that are tested
+  ---
+  duration_ms: 2.8965
+  type: 'test'
+  ...
+# Subtest: the Node example runs against the installed tarball
+ok 27 - the Node example runs against the installed tarball
+  ---
+  duration_ms: 1306.0534
+  type: 'test'
+  ...
+# Subtest: version prints semver
+ok 28 - version prints semver
+  ---
+  duration_ms: 550.2785
   type: 'test'
   ...
 # Subtest: check exits 1 when incompatible
-ok 2 - check exits 1 when incompatible
+ok 29 - check exits 1 when incompatible
   ---
-  duration_ms: 841.4291
+  duration_ms: 871.3042
   type: 'test'
   ...
 # Subtest: audit writes JSON, Markdown, HTML and checksums
-ok 3 - audit writes JSON, Markdown, HTML and checksums
+ok 30 - audit writes JSON, Markdown, HTML and checksums
   ---
-  duration_ms: 1687.5348
+  duration_ms: 7641.8938
   type: 'test'
   ...
 # Subtest: audit never emits GO_CANDIDATE without device evidence
-ok 4 - audit never emits GO_CANDIDATE without device evidence
+ok 31 - audit never emits GO_CANDIDATE without device evidence
   ---
-  duration_ms: 884.0801
+  duration_ms: 2990.7143
   type: 'test'
   ...
 # Subtest: audit of unsupported model is BLOCKED with exit 1
-ok 5 - audit of unsupported model is BLOCKED with exit 1
+ok 32 - audit of unsupported model is BLOCKED with exit 1
   ---
-  duration_ms: 803.7082
+  duration_ms: 3446.4479
   type: 'test'
   ...
 # Subtest: audit with ONNX fixture records model SHA-256
-ok 6 - audit with ONNX fixture records model SHA-256
+ok 33 - audit with ONNX fixture records model SHA-256
   ---
-  duration_ms: 855.4513
+  duration_ms: 3054.4089
   type: 'test'
   ...
 # Subtest: audit with missing input exits 2
-ok 7 - audit with missing input exits 2
+ok 34 - audit with missing input exits 2
   ---
-  duration_ms: 841.8217
+  duration_ms: 2958.275
   type: 'test'
   ...
 # Subtest: HTML and Markdown audit reports escape hostile text
-ok 8 - HTML and Markdown audit reports escape hostile text
+ok 35 - HTML and Markdown audit reports escape hostile text
   ---
-  duration_ms: 4.6561
+  duration_ms: 5.3804
   type: 'test'
   ...
 # Subtest: toy benchmark has real samples
-ok 9 - toy benchmark has real samples
+ok 36 - toy benchmark has real samples
   ---
-  duration_ms: 2.5945
+  duration_ms: 3.1928
   type: 'test'
   ...
 # Subtest: toy benchmark has process cpu samples
-ok 10 - toy benchmark has process cpu samples
+ok 37 - toy benchmark has process cpu samples
   ---
-  duration_ms: 0.2665
+  duration_ms: 0.2815
   type: 'test'
   ...
 # Subtest: benchmark measures current host only
-ok 11 - benchmark measures current host only
+ok 38 - benchmark measures current host only
   ---
-  duration_ms: 0.1945
+  duration_ms: 0.2175
   type: 'test'
   ...
 # Subtest: benchmark is sealed with sha256
-ok 12 - benchmark is sealed with sha256
+ok 39 - benchmark is sealed with sha256
   ---
-  duration_ms: 0.5149
+  duration_ms: 0.8404
   type: 'test'
   ...
 # Subtest: energy is not measured
-ok 13 - energy is not measured
+ok 40 - energy is not measured
   ---
-  duration_ms: 0.2353
+  duration_ms: 0.563
   type: 'test'
   ...
 # Subtest: carbon is not measured
-ok 14 - carbon is not measured
+ok 41 - carbon is not measured
   ---
-  duration_ms: 0.1873
+  duration_ms: 0.6332
   type: 'test'
   ...
 # Subtest: peak RSS is not fabricated
-ok 15 - peak RSS is not fabricated
+ok 42 - peak RSS is not fabricated
   ---
-  duration_ms: 0.1752
+  duration_ms: 3.2717
   type: 'test'
   ...
 # Subtest: all model output values finite
-ok 16 - all model output values finite
+ok 43 - all model output values finite
   ---
-  duration_ms: 0.2871
+  duration_ms: 0.8107
   type: 'test'
   ...
 # Subtest: quantization produces int8-style integer weights
-ok 17 - quantization produces int8-style integer weights
+ok 44 - quantization produces int8-style integer weights
   ---
-  duration_ms: 0.4553
+  duration_ms: 1.1798
   type: 'test'
   ...
 # Subtest: different variants have distinct operator paths
-ok 18 - different variants have distinct operator paths
+ok 45 - different variants have distinct operator paths
   ---
-  duration_ms: 0.4919
+  duration_ms: 1.784
   type: 'test'
   ...
 # Subtest: quality metrics separated from timing
-ok 19 - quality metrics separated from timing
+ok 46 - quality metrics separated from timing
   ---
-  duration_ms: 0.1813
+  duration_ms: 0.4214
   type: 'test'
   ...
 # Subtest: benchmark input hash is deterministic
-ok 20 - benchmark input hash is deterministic
+ok 47 - benchmark input hash is deterministic
   ---
-  duration_ms: 5.2761
+  duration_ms: 8.5198
   type: 'test'
   ...
 # Subtest: comparison detects identical workloads
-ok 21 - comparison detects identical workloads
+ok 48 - comparison detects identical workloads
   ---
-  duration_ms: 0.5441
+  duration_ms: 0.9982
   type: 'test'
   ...
 # Subtest: comparison rejects mismatched workload
-ok 22 - comparison rejects mismatched workload
+ok 49 - comparison rejects mismatched workload
   ---
-  duration_ms: 0.4538
+  duration_ms: 2.3721
   type: 'test'
   ...
 # Subtest: comparison rejects mismatched host
-ok 23 - comparison rejects mismatched host
+ok 50 - comparison rejects mismatched host
   ---
-  duration_ms: 0.3402
+  duration_ms: 2.2049
   type: 'test'
   ...
 # Subtest: comparison rejects unrelated document kinds
-ok 24 - comparison rejects unrelated document kinds
+ok 51 - comparison rejects unrelated document kinds
   ---
-  duration_ms: 0.7982
+  duration_ms: 1.4693
   type: 'test'
   ...
 # Subtest: runs below minimum rejected
-ok 25 - runs below minimum rejected
+ok 52 - runs below minimum rejected
   ---
-  duration_ms: 0.2134
+  duration_ms: 0.4479
   type: 'test'
   ...
 # Subtest: iterations above max rejected
-ok 26 - iterations above max rejected
+ok 53 - iterations above max rejected
   ---
-  duration_ms: 0.2199
+  duration_ms: 0.4934
   type: 'test'
   ...
 # Subtest: input count below minimum rejected
-ok 27 - input count below minimum rejected
+ok 54 - input count below minimum rejected
   ---
-  duration_ms: 0.2024
+  duration_ms: 0.3499
+  type: 'test'
+  ...
+# Subtest: clean tree passes the brand check
+ok 55 - clean tree passes the brand check
+  ---
+  duration_ms: 11418.636
+  type: 'test'
+  ...
+# Subtest: planted unsafe SVGs are rejected
+ok 56 - planted unsafe SVGs are rejected
+  ---
+  duration_ms: 15108.3384
+  type: 'test'
+  ...
+# Subtest: planted missing files, references and low contrast are rejected
+ok 57 - planted missing files, references and low contrast are rejected
+  ---
+  duration_ms: 9448.1883
+  type: 'test'
+  ...
+# Subtest: an empty tree reports problems instead of crashing
+ok 58 - an empty tree reports problems instead of crashing
+  ---
+  duration_ms: 17.428
+  type: 'test'
+  ...
+# Subtest: inline logo has unique ids, no fixed size and a name
+ok 59 - inline logo has unique ids, no fixed size and a name
+  ---
+  duration_ms: 2.2138
+  type: 'test'
+  ...
+# Subtest: the CSS dark swap reproduces the official dark lockup exactly
+ok 60 - the CSS dark swap reproduces the official dark lockup exactly
+  ---
+  duration_ms: 1.682
+  type: 'test'
+  ...
+# Subtest: contrast matches the kit tokens
+ok 61 - contrast matches the kit tokens
+  ---
+  duration_ms: 2.1387
+  type: 'test'
+  ...
+# Subtest: zip is deterministic, stored, sorted and checksummed
+ok 62 - zip is deterministic, stored, sorted and checksummed
+  ---
+  duration_ms: 2.2145
+  type: 'test'
+  ...
+# Subtest: eraseRect paints only the rectangle and rejects bad input
+ok 63 - eraseRect paints only the rectangle and rejects bad input
+  ---
+  duration_ms: 24.6129
+  type: 'test'
+  ...
+# Subtest: the published social card differs from the kit card only by the erased licence text
+ok 64 - the published social card differs from the kit card only by the erased licence text
+  ---
+  duration_ms: 368.0323
+  type: 'test'
+  ...
+# Subtest: site icons, brand page and zip are written from the kit
+ok 65 - site icons, brand page and zip are written from the kit
+  ---
+  duration_ms: 2066.1928
+  type: 'test'
+  ...
+# Subtest: HTML reports carry the logo and a self-contained favicon
+ok 66 - HTML reports carry the logo and a self-contained favicon
+  ---
+  duration_ms: 3.646
+  type: 'test'
+  ...
+# Subtest: every action in this repository is pinned to a commit SHA
+ok 67 - every action in this repository is pinned to a commit SHA
+  ---
+  duration_ms: 397.7705
+  type: 'test'
+  ...
+# Subtest: pin check accepts SHA, digest and local references
+ok 68 - pin check accepts SHA, digest and local references
+  ---
+  duration_ms: 1829.8009
+  type: 'test'
+  ...
+# Subtest: pin check rejects planted tag, branch, short SHA and image tag
+ok 69 - pin check rejects planted tag, branch, short SHA and image tag
+  ---
+  duration_ms: 26960.3526
+  type: 'test'
+  ...
+# Subtest: pin check fails when it finds nothing to check
+ok 70 - pin check fails when it finds nothing to check
+  ---
+  duration_ms: 3018.7308
+  type: 'test'
+  ...
+# Subtest: ruleset file names only checks that a workflow defines
+ok 71 - ruleset file names only checks that a workflow defines
+  ---
+  duration_ms: 33.0624
+  type: 'test'
+  ...
+# Subtest: security.txt has a contact and an expiry date that has not passed
+ok 72 - security.txt has a contact and an expiry date that has not passed
+  ---
+  duration_ms: 6.9644
+  type: 'test'
+  ...
+# Subtest: release assets refuse a tag that does not match the package version
+ok 73 - release assets refuse a tag that does not match the package version
+  ---
+  duration_ms: 2561.7624
+  type: 'test'
+  ...
+# Subtest: release assets refuse an output path outside the repository
+ok 74 - release assets refuse an output path outside the repository
+  ---
+  duration_ms: 1995.6013
+  type: 'test'
+  ...
+# Subtest: release assets contain a tarball, a CycloneDX SBOM and matching checksums
+ok 75 - release assets contain a tarball, a CycloneDX SBOM and matching checksums
+  ---
+  duration_ms: 21781.0756
+  type: 'test'
+  ...
+# Subtest: every registered command has a success case
+ok 76 - every registered command has a success case
+  ---
+  duration_ms: 7.696
+  type: 'test'
+  ...
+# Subtest: every command with --json prints exactly one JSON object on success
+ok 77 - every command with --json prints exactly one JSON object on success
+  ---
+  duration_ms: 52758.6205
+  type: 'test'
+  ...
+# Subtest: every command with --json prints exactly one JSON error object on failure
+ok 78 - every command with --json prints exactly one JSON error object on failure
+  ---
+  duration_ms: 24828.0699
+  type: 'test'
+  ...
+# Subtest: serve --json prints one JSON object; serve --quiet and default behave
+ok 79 - serve --json prints one JSON object; serve --quiet and default behave
+  ---
+  duration_ms: 1629.5822
+  type: 'test'
+  ...
+# Subtest: --json with --out writes the file and still prints one object
+ok 80 - --json with --out writes the file and still prints one object
+  ---
+  duration_ms: 885.8658
+  type: 'test'
+  ...
+# Subtest: default output is unchanged: data JSON on stdout, nothing when --out is used
+ok 81 - default output is unchanged: data JSON on stdout, nothing when --out is used
+  ---
+  duration_ms: 5238.9935
+  type: 'test'
+  ...
+# Subtest: NO_COLOR=1 output contains no ESC characters for any command, help, explain or error
+ok 82 - NO_COLOR=1 output contains no ESC characters for any command, help, explain or error
+  ---
+  duration_ms: 4574.7492
+  type: 'test'
+  ...
+# Subtest: colour appears only on a capable TTY (planted case proves the ESC check can fail)
+ok 83 - colour appears only on a capable TTY (planted case proves the ESC check can fail)
+  ---
+  duration_ms: 828.8817
+  type: 'test'
+  ...
+# Subtest: control characters from user input never reach the terminal
+ok 84 - control characters from user input never reach the terminal
+  ---
+  duration_ms: 1.1743
+  type: 'test'
+  ...
+# Subtest: --quiet prints nothing on success, keeps errors; --json wins over --quiet
+ok 85 - --quiet prints nothing on success, keeps errors; --json wins over --quiet
+  ---
+  duration_ms: 31275.3856
+  type: 'test'
+  ...
+# Subtest: --verbose adds stderr diagnostics without touching stdout; with --quiet it is rejected
+ok 86 - --verbose adds stderr diagnostics without touching stdout; with --quiet it is rejected
+  ---
+  duration_ms: 5939.2079
+  type: 'test'
+  ...
+# Subtest: unknown command audti suggests audit and exits 2
+ok 87 - unknown command audti suggests audit and exits 2
+  ---
+  duration_ms: 5273.0292
+  type: 'test'
+  ...
+# Subtest: suggest: near matches only
+ok 88 - suggest: near matches only
+  ---
+  duration_ms: 0.4541
+  type: 'test'
+  ...
+# Subtest: each command help includes usage, exit codes and at least one example that parses
+ok 89 - each command help includes usage, exit codes and at least one example that parses
+  ---
+  duration_ms: 14.916
+  type: 'test'
+  ...
+# Subtest: exit-code table: every declared code of every command happens
+ok 90 - exit-code table: every declared code of every command happens
+  ---
+  duration_ms: 19895.8188
+  type: 'test'
+  ...
+# Subtest: verify of a tampered report keeps exit 2 and names ES-E2006
+ok 91 - verify of a tampered report keeps exit 2 and names ES-E2006
+  ---
+  duration_ms: 1563.019
+  type: 'test'
+  ...
+# Subtest: each stable error code is reachable with message, cause and fix
+ok 92 - each stable error code is reachable with message, cause and fix
+  ---
+  duration_ms: 24609.8941
+  type: 'test'
+  ...
+# Subtest: busy port reports ES-E3006
+ok 93 - busy port reports ES-E3006
+  ---
+  duration_ms: 46.815
+  type: 'test'
+  ...
+# Subtest: unexpected failures report ES-E9999
+ok 94 - unexpected failures report ES-E9999
+  ---
+  duration_ms: 2.0828
+  type: 'test'
+  ...
+# Subtest: the registry refuses malformed commands (planted) and accepts a good one (clean)
+ok 95 - the registry refuses malformed commands (planted) and accepts a good one (clean)
+  ---
+  duration_ms: 1.2664
+  type: 'test'
+  ...
+# Subtest: boolean options and positionals are parsed by the registry parser
+ok 96 - boolean options and positionals are parsed by the registry parser
+  ---
+  duration_ms: 0.9872
+  type: 'test'
+  ...
+# Subtest: every command module on disk is registered
+ok 97 - every command module on disk is registered
+  ---
+  duration_ms: 0.8543
+  type: 'test'
+  ...
+# Subtest: explain gives meaning, why, fix and what is NOT proven for every finding id and error code
+ok 98 - explain gives meaning, why, fix and what is NOT proven for every finding id and error code
+  ---
+  duration_ms: 6.8649
+  type: 'test'
+  ...
+# Subtest: every finding id emitted by a real audit can be explained
+ok 99 - every finding id emitted by a real audit can be explained
+  ---
+  duration_ms: 1269.1201
+  type: 'test'
+  ...
+# Subtest: check-explain: clean tree exits 0
+ok 100 - check-explain: clean tree exits 0
+  ---
+  duration_ms: 1706.4156
+  type: 'test'
+  ...
+# Subtest: check-explain: planted problems exit 1
+ok 101 - check-explain: planted problems exit 1
+  ---
+  duration_ms: 7765.7733
+  type: 'test'
+  ...
+# Subtest: CLI reference check: committed docs/CLI.md matches metadata (clean) and drift exits 1 (planted)
+ok 102 - CLI reference check: committed docs/CLI.md matches metadata (clean) and drift exits 1 (planted)
+  ---
+  duration_ms: 2309.4787
+  type: 'test'
+  ...
+# Subtest: README, llms.txt and the Pages CLI page cover commands and exit codes
+ok 103 - README, llms.txt and the Pages CLI page cover commands and exit codes
+  ---
+  duration_ms: 18.3817
   type: 'test'
   ...
 # Subtest: doctor works offline
-ok 28 - doctor works offline
+ok 104 - doctor works offline
   ---
-  duration_ms: 825.3305
+  duration_ms: 3264.6636
   type: 'test'
   ...
 # Subtest: profile command returns host profile
-ok 29 - profile command returns host profile
+ok 105 - profile command returns host profile
   ---
-  duration_ms: 761.3097
+  duration_ms: 2389.494
   type: 'test'
   ...
 # Subtest: validation CLI returns measured-static verdict
-ok 30 - validation CLI returns measured-static verdict
+ok 106 - validation CLI returns measured-static verdict
   ---
-  duration_ms: 810.5702
+  duration_ms: 1370.2481
   type: 'test'
   ...
 # Subtest: invalid required flag exits with error
-ok 31 - invalid required flag exits with error
+ok 107 - invalid required flag exits with error
   ---
-  duration_ms: 790.5229
+  duration_ms: 2819.2425
   type: 'test'
   ...
 # Subtest: invalid option syntax exits with error
-ok 32 - invalid option syntax exits with error
+ok 108 - invalid option syntax exits with error
   ---
-  duration_ms: 790.3444
+  duration_ms: 3628.764
   type: 'test'
   ...
 # Subtest: unknown command exits nonzero
-ok 33 - unknown command exits nonzero
+ok 109 - unknown command exits nonzero
   ---
-  duration_ms: 836.752
+  duration_ms: 1705.3753
   type: 'test'
   ...
 # Subtest: plan command does not claim conversion
-ok 34 - plan command does not claim conversion
+ok 110 - plan command does not claim conversion
   ---
-  duration_ms: 801.6433
+  duration_ms: 1525.2797
   type: 'test'
   ...
 # Subtest: benchmark command measures live toy execution
-ok 35 - benchmark command measures live toy execution
+ok 111 - benchmark command measures live toy execution
   ---
-  duration_ms: 855.7776
+  duration_ms: 3196.2048
   type: 'test'
   ...
 # Subtest: verify CLI flags tampered report
-ok 36 - verify CLI flags tampered report
+ok 112 - verify CLI flags tampered report
   ---
-  duration_ms: 820.3539
+  duration_ms: 3186.9627
   type: 'test'
   ...
 # Subtest: render refuses invalid report hash
-ok 37 - render refuses invalid report hash
+ok 113 - render refuses invalid report hash
   ---
-  duration_ms: 812.5609
+  duration_ms: 2004.5067
   type: 'test'
   ...
 # Subtest: profile has live cpu and memory metadata
-ok 38 - profile has live cpu and memory metadata
+ok 114 - profile has live cpu and memory metadata
   ---
-  duration_ms: 4.4521
+  duration_ms: 84.6763
   type: 'test'
   ...
 # Subtest: profile does not claim NPU capabilities
-ok 39 - profile does not claim NPU capabilities
+ok 115 - profile does not claim NPU capabilities
   ---
-  duration_ms: 3.0279
+  duration_ms: 71.9272
   type: 'test'
   ...
 # Subtest: compatible manifests yield only a static compatibility claim
-ok 40 - compatible manifests yield only a static compatibility claim
+ok 116 - compatible manifests yield only a static compatibility claim
   ---
-  duration_ms: 1.6802
+  duration_ms: 1.5987
   type: 'test'
   ...
 # Subtest: operator absence blocks compatibility
-ok 41 - operator absence blocks compatibility
+ok 117 - operator absence blocks compatibility
   ---
-  duration_ms: 1.2536
+  duration_ms: 23.8337
   type: 'test'
   ...
 # Subtest: runtime format mismatch is a fail
-ok 42 - runtime format mismatch is a fail
+ok 118 - runtime format mismatch is a fail
   ---
-  duration_ms: 0.4557
+  duration_ms: 0.8487
   type: 'test'
   ...
 # Subtest: precision not available blocks
-ok 43 - precision not available blocks
+ok 119 - precision not available blocks
   ---
-  duration_ms: 0.2524
+  duration_ms: 10.9785
   type: 'test'
   ...
 # Subtest: model memory exceeding target budget blocks
-ok 44 - model memory exceeding target budget blocks
+ok 120 - model memory exceeding target budget blocks
   ---
-  duration_ms: 0.3551
+  duration_ms: 0.82
   type: 'test'
   ...
 # Subtest: no declared required memory is not a pass
-ok 45 - no declared required memory is not a pass
+ok 121 - no declared required memory is not a pass
   ---
-  duration_ms: 0.4193
+  duration_ms: 10.6484
   type: 'test'
   ...
 # Subtest: no installed runtime is unverified
-ok 46 - no installed runtime is unverified
+ok 122 - no installed runtime is unverified
   ---
-  duration_ms: 0.3933
+  duration_ms: 1.0424
   type: 'test'
   ...
 # Subtest: unknown OS is unverified
-ok 47 - unknown OS is unverified
+ok 123 - unknown OS is unverified
   ---
-  duration_ms: 0.3943
+  duration_ms: 11.3994
   type: 'test'
   ...
 # Subtest: missing model id rejected
-ok 48 - missing model id rejected
+ok 124 - missing model id rejected
   ---
-  duration_ms: 0.7043
+  duration_ms: 9.9088
   type: 'test'
   ...
 # Subtest: bad device memory rejected
-ok 49 - bad device memory rejected
+ok 125 - bad device memory rejected
   ---
-  duration_ms: 0.2709
+  duration_ms: 0.6475
   type: 'test'
   ...
 # Subtest: missing runtime operator list rejected
-ok 50 - missing runtime operator list rejected
+ok 126 - missing runtime operator list rejected
   ---
-  duration_ms: 0.2353
+  duration_ms: 0.4001
   type: 'test'
   ...
 # Subtest: plan is non-executing
-ok 51 - plan is non-executing
+ok 127 - plan is non-executing
   ---
-  duration_ms: 1.2242
+  duration_ms: 8.3675
   type: 'test'
   ...
 # Subtest: plan includes source and target hashes
-ok 52 - plan includes source and target hashes
+ok 128 - plan includes source and target hashes
   ---
-  duration_ms: 1.2958
+  duration_ms: 0.9409
   type: 'test'
   ...
 # Subtest: plan rejects unsupported precision
-ok 53 - plan rejects unsupported precision
+ok 129 - plan rejects unsupported precision
   ---
-  duration_ms: 0.3742
+  duration_ms: 11.9118
   type: 'test'
   ...
 # Subtest: ONNX fixture is correctly unsupported
-ok 54 - ONNX fixture is correctly unsupported
+ok 130 - ONNX fixture is correctly unsupported
   ---
-  duration_ms: 0.924
+  duration_ms: 10.5657
   type: 'test'
   ...
 # Subtest: JSON fixture is real data on disk
-ok 55 - JSON fixture is real data on disk
+ok 131 - JSON fixture is real data on disk
   ---
-  duration_ms: 0.5997
+  duration_ms: 0.8265
   type: 'test'
   ...
-# Subtest: docs site has landing, 14 doc pages and samples
-ok 56 - docs site has landing, 14 doc pages and samples
+# Subtest: check-devices: the committed gallery is clean (exit 0) with the injected date
+ok 132 - check-devices: the committed gallery is clean (exit 0) with the injected date
   ---
-  duration_ms: 1.9389
+  duration_ms: 1110.5373
+  type: 'test'
+  ...
+# Subtest: check-devices --write-snapshots rewrites matching snapshots (exit 0)
+ok 133 - check-devices --write-snapshots rewrites matching snapshots (exit 0)
+  ---
+  duration_ms: 5386.5293
+  type: 'test'
+  ...
+# Subtest: audit-devices: every reference bundle matches its committed verdict snapshot (exit 0)
+ok 134 - audit-devices: every reference bundle matches its committed verdict snapshot (exit 0)
+  ---
+  duration_ms: 1806.0746
+  type: 'test'
+  ...
+# Subtest: gallery lists the five popular targets, all declared and never probed
+ok 135 - gallery lists the five popular targets, all declared and never probed
+  ---
+  duration_ms: 139.6326
+  type: 'test'
+  ...
+# Subtest: declared memory fits static checks only where the vendor number allows it
+ok 136 - declared memory fits static checks only where the vendor number allows it
+  ---
+  duration_ms: 116.3982
+  type: 'test'
+  ...
+# Subtest: fleet matrix marks unmeasured cells with a dash and never prints a made-up number
+ok 137 - fleet matrix marks unmeasured cells with a dash and never prints a made-up number
+  ---
+  duration_ms: 119.95
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: invented number with no source exits 1
+ok 138 - check-devices planted-bad: invented number with no source exits 1
+  ---
+  duration_ms: 2051.4975
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: invented number whose source is not the cited spec sheet exits 1
+ok 139 - check-devices planted-bad: invented number whose source is not the cited spec sheet exits 1
+  ---
+  duration_ms: 1301.9422
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: number marked as measured although nothing was probed exits 1
+ok 140 - check-devices planted-bad: number marked as measured although nothing was probed exits 1
+  ---
+  duration_ms: 2331.6736
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: spec sheet URL missing exits 1
+ok 141 - check-devices planted-bad: spec sheet URL missing exits 1
+  ---
+  duration_ms: 1402.1039
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: spec sheet URL is not https exits 1
+ok 142 - check-devices planted-bad: spec sheet URL is not https exits 1
+  ---
+  duration_ms: 2032.6973
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: source tag is neither declared nor probed exits 1
+ok 143 - check-devices planted-bad: source tag is neither declared nor probed exits 1
+  ---
+  duration_ms: 3419.185
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: probed tag without probe evidence exits 1
+ok 144 - check-devices planted-bad: probed tag without probe evidence exits 1
+  ---
+  duration_ms: 3496.1026
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: id does not match the folder exits 1
+ok 145 - check-devices planted-bad: id does not match the folder exits 1
+  ---
+  duration_ms: 2534.41
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: README missing exits 1
+ok 146 - check-devices planted-bad: README missing exits 1
+  ---
+  duration_ms: 3604.821
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: README does not cite the spec sheet exits 1
+ok 147 - check-devices planted-bad: README does not cite the spec sheet exits 1
+  ---
+  duration_ms: 3294.4241
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: README claims a probed device exits 1
+ok 148 - check-devices planted-bad: README claims a probed device exits 1
+  ---
+  duration_ms: 2612.828
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: device folder missing exits 1
+ok 149 - check-devices planted-bad: device folder missing exits 1
+  ---
+  duration_ms: 830.5526
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: extra unexpected file exits 1
+ok 150 - check-devices planted-bad: extra unexpected file exits 1
+  ---
+  duration_ms: 2528.4111
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: reference model missing exits 1
+ok 151 - check-devices planted-bad: reference model missing exits 1
+  ---
+  duration_ms: 1173.0191
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: unknown top-level manifest field exits 1
+ok 152 - check-devices planted-bad: unknown top-level manifest field exits 1
+  ---
+  duration_ms: 2014.7266
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: architecture missing exits 1
+ok 153 - check-devices planted-bad: architecture missing exits 1
+  ---
+  duration_ms: 1663.3893
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: recorded date older than 18 months and not marked stale exits 1
+ok 154 - check-devices planted-bad: recorded date older than 18 months and not marked stale exits 1
+  ---
+  duration_ms: 1100.8936
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: recorded date in the future exits 1
+ok 155 - check-devices planted-bad: recorded date in the future exits 1
+  ---
+  duration_ms: 2422.8092
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: recorded date is not a real calendar day exits 1
+ok 156 - check-devices planted-bad: recorded date is not a real calendar day exits 1
+  ---
+  duration_ms: 2188.4836
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: stale flag set but the record is still fresh exits 1
+ok 157 - check-devices planted-bad: stale flag set but the record is still fresh exits 1
+  ---
+  duration_ms: 1245.0677
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: verdict snapshot missing exits 1
+ok 158 - check-devices planted-bad: verdict snapshot missing exits 1
+  ---
+  duration_ms: 1332.4154
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: verdict snapshot edited by hand exits 1
+ok 159 - check-devices planted-bad: verdict snapshot edited by hand exits 1
+  ---
+  duration_ms: 1100.816
+  type: 'test'
+  ...
+# Subtest: check-devices planted-bad: verdict snapshot claims the device ran exits 1
+ok 160 - check-devices planted-bad: verdict snapshot claims the device ran exits 1
+  ---
+  duration_ms: 2498.5005
+  type: 'test'
+  ...
+# Subtest: check-devices: a record older than 18 months passes only when marked stale
+ok 161 - check-devices: a record older than 18 months passes only when marked stale
+  ---
+  duration_ms: 2163.6363
+  type: 'test'
+  ...
+# Subtest: check-devices: exactly 18 months is still fresh; one day more is stale-or-fail
+ok 162 - check-devices: exactly 18 months is still fresh; one day more is stale-or-fail
+  ---
+  duration_ms: 2667.017
+  type: 'test'
+  ...
+# Subtest: check-devices: invalid --today and unknown flags exit 2
+ok 163 - check-devices: invalid --today and unknown flags exit 2
+  ---
+  duration_ms: 2455.5148
+  type: 'test'
+  ...
+# Subtest: check-devices: a symlinked device folder is refused
+ok 164 - check-devices: a symlinked device folder is refused # SKIP symlink creation not permitted here (EPERM)
+  ---
+  duration_ms: 424.7722
+  type: 'test'
+  ...
+# Subtest: audit-devices planted-bad: snapshot verdict changed exits 1
+ok 165 - audit-devices planted-bad: snapshot verdict changed exits 1
+  ---
+  duration_ms: 3083.0992
+  type: 'test'
+  ...
+# Subtest: audit-devices planted-bad: snapshot compatibility changed exits 1
+ok 166 - audit-devices planted-bad: snapshot compatibility changed exits 1
+  ---
+  duration_ms: 2626.6455
+  type: 'test'
+  ...
+# Subtest: audit-devices planted-bad: snapshot check result flipped exits 1
+ok 167 - audit-devices planted-bad: snapshot check result flipped exits 1
+  ---
+  duration_ms: 1028.7713
+  type: 'test'
+  ...
+# Subtest: audit-devices planted-bad: snapshot file missing exits 1
+ok 168 - audit-devices planted-bad: snapshot file missing exits 1
+  ---
+  duration_ms: 1883.9214
+  type: 'test'
+  ...
+# Subtest: audit-devices planted-bad: device memory changed so the audit result changes exits 1
+ok 169 - audit-devices planted-bad: device memory changed so the audit result changes exits 1
+  ---
+  duration_ms: 1634.4107
+  type: 'test'
+  ...
+# Subtest: audit-devices: unknown flags exit 2; a missing devices folder exits 1
+ok 170 - audit-devices: unknown flags exit 2; a missing devices folder exits 1
+  ---
+  duration_ms: 747.8169
+  type: 'test'
+  ...
+# Subtest: TODAY is a real calendar date and isDate rejects non-dates
+ok 171 - TODAY is a real calendar date and isDate rejects non-dates
+  ---
+  duration_ms: 0.3289
+  type: 'test'
+  ...
+# Subtest: monthsBefore clamps the day and crosses year boundaries
+ok 172 - monthsBefore clamps the day and crosses year boundaries
+  ---
+  duration_ms: 0.2275
+  type: 'test'
+  ...
+# Subtest: deviceFolders on a missing root is empty; listGallery then fails
+ok 173 - deviceFolders on a missing root is empty; listGallery then fails
+  ---
+  duration_ms: 2.3848
+  type: 'test'
+  ...
+# Subtest: readDevice rejects oversized, non-object and unreadable manifests
+ok 174 - readDevice rejects oversized, non-object and unreadable manifests
+  ---
+  duration_ms: 151.6449
+  type: 'test'
+  ...
+# Subtest: checkDevices reports every problem it finds, not only the first
+ok 175 - checkDevices reports every problem it finds, not only the first
+  ---
+  duration_ms: 302.9844
+  type: 'test'
+  ...
+# Subtest: auditDevices snapshot omits host timings and records only static, labelled fields
+ok 176 - auditDevices snapshot omits host timings and records only static, labelled fields
+  ---
+  duration_ms: 116.4228
+  type: 'test'
+  ...
+# Subtest: CLI devices lists the gallery and rejects a bad --today or unknown id
+ok 177 - CLI devices lists the gallery and rejects a bad --today or unknown id
+  ---
+  duration_ms: 5969.4605
+  type: 'test'
+  ...
+# Subtest: fleetMatrix and writeFleet refuse a broken gallery
+ok 178 - fleetMatrix and writeFleet refuse a broken gallery
+  ---
+  duration_ms: 406.1108
+  type: 'test'
+  ...
+# Subtest: checkDevices rejects a gallery root that is not a directory
+ok 179 - checkDevices rejects a gallery root that is not a directory
+  ---
+  duration_ms: 11.4594
+  type: 'test'
+  ...
+# Subtest: assertGallery returns the clean result and throws ES-E2010 on a broken gallery
+ok 180 - assertGallery returns the clean result and throws ES-E2010 on a broken gallery
+  ---
+  duration_ms: 478.0172
+  type: 'test'
+  ...
+# Subtest: docs site has landing, 14 doc pages, samples, device gallery, try page, results gallery, whats-new and readiness
+ok 181 - docs site has landing, 14 doc pages, samples, device gallery, try page, results gallery, whats-new and readiness
+  ---
+  duration_ms: 5.3353
   type: 'test'
   ...
 # Subtest: docs default to the light theme and ship a dark toggle
-ok 57 - docs default to the light theme and ship a dark toggle
+ok 182 - docs default to the light theme and ship a dark toggle
   ---
-  duration_ms: 3.0252
+  duration_ms: 28.3284
   type: 'test'
   ...
 # Subtest: every internal link and asset in the docs resolves
-ok 58 - every internal link and asset in the docs resolves
+ok 183 - every internal link and asset in the docs resolves
   ---
-  duration_ms: 62.3547
+  duration_ms: 794.0124
+  type: 'test'
+  ...
+# Subtest: gallery pages label every memory figure as declared by vendor and never as measured
+ok 184 - gallery pages label every memory figure as declared by vendor and never as measured
+  ---
+  duration_ms: 5.6307
+  type: 'test'
+  ...
+# Subtest: try page uses an external theme script and a strict CSP
+ok 185 - try page uses an external theme script and a strict CSP
+  ---
+  duration_ms: 7.9972
   type: 'test'
   ...
 # Subtest: docs contain no unreplaced placeholders and no raw hostnames
-ok 59 - docs contain no unreplaced placeholders and no raw hostnames
+ok 186 - docs contain no unreplaced placeholders and no raw hostnames
   ---
-  duration_ms: 4.1178
+  duration_ms: 31.8359
+  type: 'test'
+  ...
+# Subtest: non-interactive init in a temp dir creates the expected files; audit exits 0 or 1, never 2
+ok 187 - non-interactive init in a temp dir creates the expected files; audit exits 0 or 1, never 2
+  ---
+  duration_ms: 6337.8074
+  type: 'test'
+  ...
+# Subtest: init --ci yes also writes the workflow file
+ok 188 - init --ci yes also writes the workflow file
+  ---
+  duration_ms: 3193.9276
+  type: 'test'
+  ...
+# Subtest: existing files are not overwritten; --force is required to replace them
+ok 189 - existing files are not overwritten; --force is required to replace them
+  ---
+  duration_ms: 7093.5786
+  type: 'test'
+  ...
+# Subtest: --dry-run writes nothing and lists every file
+ok 190 - --dry-run writes nothing and lists every file
+  ---
+  duration_ms: 6204.8767
+  type: 'test'
+  ...
+# Subtest: path traversal in --dir is rejected; clean relative dir is accepted
+ok 191 - path traversal in --dir is rejected; clean relative dir is accepted
+  ---
+  duration_ms: 4030.1168
+  type: 'test'
+  ...
+# Subtest: init --yes without --model exits 2 (planted); with --model exits 0 (clean)
+ok 192 - init --yes without --model exits 2 (planted); with --model exits 0 (clean)
+  ---
+  duration_ms: 6523.3443
+  type: 'test'
+  ...
+# Subtest: piped init without --yes is refused (planted); --yes is the clean non-interactive path
+ok 193 - piped init without --yes is refused (planted); --yes is the clean non-interactive path
+  ---
+  duration_ms: 3594.9305
+  type: 'test'
+  ...
+# Subtest: invalid device class, runtime, precision and CI value are rejected
+ok 194 - invalid device class, runtime, precision and CI value are rejected
+  ---
+  duration_ms: 12014.2906
+  type: 'test'
+  ...
+# Subtest: ONNX model path produces a declared manifest; audit still exits 0 or 1
+ok 195 - ONNX model path produces a declared manifest; audit still exits 0 or 1
+  ---
+  duration_ms: 3854.1844
+  type: 'test'
+  ...
+# Subtest: interactive init asks six questions with why-lines and writes files
+ok 196 - interactive init asks six questions with why-lines and writes files
+  ---
+  duration_ms: 156.1268
+  type: 'test'
+  ...
+# Subtest: interactive answers are validated; a bad device class is refused
+ok 197 - interactive answers are validated; a bad device class is refused
+  ---
+  duration_ms: 14.4503
+  type: 'test'
+  ...
+# Subtest: askAnswers uses defaults when the user presses enter
+ok 198 - askAnswers uses defaults when the user presses enter
+  ---
+  duration_ms: 4.7864
+  type: 'test'
+  ...
+# Subtest: init refuses a missing model file and a directory as --dir that is a file
+ok 199 - init refuses a missing model file and a directory as --dir that is a file
+  ---
+  duration_ms: 2308.8876
+  type: 'test'
+  ...
+# Subtest: init refuses a symlinked --dir when the host allows creating links
+ok 200 - init refuses a symlinked --dir when the host allows creating links # SKIP symlink creation not permitted here (EPERM)
+  ---
+  duration_ms: 3.3942
+  type: 'test'
+  ...
+# Subtest: dry-run with existing files still writes nothing and does not require --force to preview
+ok 201 - dry-run with existing files still writes nothing and does not require --force to preview
+  ---
+  duration_ms: 3786.4076
+  type: 'test'
+  ...
+# Subtest: --force without --yes still refuses overwrite when files exist? force is consent
+ok 202 - --force without --yes still refuses overwrite when files exist? force is consent
+  ---
+  duration_ms: 3119.0431
+  type: 'test'
+  ...
+# Subtest: completion powershell|bash|zsh prints a script that names every registered command
+ok 203 - completion powershell|bash|zsh prints a script that names every registered command
+  ---
+  duration_ms: 8258.664
+  type: 'test'
+  ...
+# Subtest: a later command added to the registry appears in every completion script
+ok 204 - a later command added to the registry appears in every completion script
+  ---
+  duration_ms: 2.4469
+  type: 'test'
+  ...
+# Subtest: unknown completion shell exits 2 (planted); known shells exit 0 (clean)
+ok 205 - unknown completion shell exits 2 (planted); known shells exit 0 (clean)
+  ---
+  duration_ms: 1138.0811
+  type: 'test'
+  ...
+# Subtest: generated PowerShell completion parses (clean) and a truncated script does not (planted)
+ok 206 - generated PowerShell completion parses (clean) and a truncated script does not (planted)
+  ---
+  duration_ms: 6676.4303
+  type: 'test'
+  ...
+# Subtest: generated bash completion parses with bash -n (clean) and a truncated script does not (planted)
+ok 207 - generated bash completion parses with bash -n (clean) and a truncated script does not (planted)
+  ---
+  duration_ms: 2809.5544
+  type: 'test'
+  ...
+# Subtest: generated zsh completion is non-empty and names the completer; zsh -n when zsh exists
+ok 208 - generated zsh completion is non-empty and names the completer; zsh -n when zsh exists # SKIP zsh not available on this host
+  ---
+  duration_ms: 1553.0936
+  type: 'test'
+  ...
+# Subtest: parseCompletion refuses a non-registry object (planted) and accepts the live registry (clean)
+ok 209 - parseCompletion refuses a non-registry object (planted) and accepts the live registry (clean)
+  ---
+  duration_ms: 0.6571
+  type: 'test'
+  ...
+# Subtest: completion with no shell argument exits 2
+ok 210 - completion with no shell argument exits 2
+  ---
+  duration_ms: 1420.4199
+  type: 'test'
+  ...
+# Subtest: safeRel rejects empty, absolute and null paths (planted) and keeps a relative file (clean)
+ok 211 - safeRel rejects empty, absolute and null paths (planted) and keeps a relative file (clean)
+  ---
+  duration_ms: 1.1204
+  type: 'test'
+  ...
+# Subtest: parseCompletion rejects an unsafe command name (planted)
+ok 212 - parseCompletion rejects an unsafe command name (planted)
+  ---
+  duration_ms: 0.7065
+  type: 'test'
+  ...
+# Subtest: init with every answer flag and no --yes succeeds when stdin is not a TTY
+ok 213 - init with every answer flag and no --yes succeeds when stdin is not a TTY
+  ---
+  duration_ms: 1059.9851
+  type: 'test'
+  ...
+# Subtest: init creates a missing directory and rejects a non-object JSON model
+ok 214 - init creates a missing directory and rejects a non-object JSON model
+  ---
+  duration_ms: 1737.8762
+  type: 'test'
+  ...
+# Subtest: interactive model question with no default and empty answer is refused
+ok 215 - interactive model question with no default and empty answer is refused
+  ---
+  duration_ms: 7.4997
+  type: 'test'
+  ...
+# Subtest: runInit covers remaining branches: positional dir, TTY prompt flag, force replace, non-file dest, write failure
+ok 216 - runInit covers remaining branches: positional dir, TTY prompt flag, force replace, non-file dest, write failure
+  ---
+  duration_ms: 1236.2889
+  type: 'test'
+  ...
+# Subtest: install copies skills and supporting files, never evals.json, and records version and hashes
+ok 217 - install copies skills and supporting files, never evals.json, and records version and hashes
+  ---
+  duration_ms: 1440.8115
+  type: 'test'
+  ...
+# Subtest: dry-run writes nothing for install, update and uninstall
+ok 218 - dry-run writes nothing for install, update and uninstall
+  ---
+  duration_ms: 2767.3624
+  type: 'test'
+  ...
+# Subtest: update refuses to overwrite a user-edited file without --force and writes nothing at all
+ok 219 - update refuses to overwrite a user-edited file without --force and writes nothing at all
+  ---
+  duration_ms: 789.0098
+  type: 'test'
+  ...
+# Subtest: update adds, restores and retires files; edited retired files are kept
+ok 220 - update adds, restores and retires files; edited retired files are kept
+  ---
+  duration_ms: 934.8183
+  type: 'test'
+  ...
+# Subtest: update never overwrites a file this tool did not install, even with --force
+ok 221 - update never overwrites a file this tool did not install, even with --force
+  ---
+  duration_ms: 517.4809
+  type: 'test'
+  ...
+# Subtest: CRLF conversion of an installed file is not treated as a user edit
+ok 222 - CRLF conversion of an installed file is not treated as a user edit
+  ---
+  duration_ms: 3066.791
+  type: 'test'
+  ...
+# Subtest: uninstall removes only tracked files and the directories it created
+ok 223 - uninstall removes only tracked files and the directories it created
+  ---
+  duration_ms: 2137.5062
+  type: 'test'
+  ...
+# Subtest: uninstall keeps edited files until --force, then removes the record
+ok 224 - uninstall keeps edited files until --force, then removes the record
+  ---
+  duration_ms: 2586.7255
+  type: 'test'
+  ...
+# Subtest: two IDEs share one record; uninstalling one leaves the other
+ok 225 - two IDEs share one record; uninstalling one leaves the other
+  ---
+  duration_ms: 3763.9332
+  type: 'test'
+  ...
+# Subtest: list shows available skills and per-file state
+ok 226 - list shows available skills and per-file state
+  ---
+  duration_ms: 2706.9729
+  type: 'test'
+  ...
+# Subtest: Cursor gets an .mdc rule and Copilot gets copilot-instructions.md, with links that resolve
+ok 227 - Cursor gets an .mdc rule and Copilot gets copilot-instructions.md, with links that resolve
+  ---
+  duration_ms: 2155.0238
+  type: 'test'
+  ...
+# Subtest: an existing copilot-instructions.md is never touched, not even with --force or uninstall
+ok 228 - an existing copilot-instructions.md is never touched, not even with --force or uninstall
+  ---
+  duration_ms: 2357.878
+  type: 'test'
+  ...
+# Subtest: install does not clobber: a second install or an existing skill folder is refused, nothing written
+ok 229 - install does not clobber: a second install or an existing skill folder is refused, nothing written
+  ---
+  duration_ms: 287.9684
+  type: 'test'
+  ...
+# Subtest: a 0.2.2 install without a record is adopted by update and then upgraded
+ok 230 - a 0.2.2 install without a record is adopted by update and then upgraded
+  ---
+  duration_ms: 672.0439
+  type: 'test'
+  ...
+# Subtest: update and uninstall without an install record are refused
+ok 231 - update and uninstall without an install record are refused
+  ---
+  duration_ms: 240.3706
+  type: 'test'
+  ...
+# Subtest: input validation: IDE names, project path and source tree
+ok 232 - input validation: IDE names, project path and source tree
+  ---
+  duration_ms: 367.4697
+  type: 'test'
+  ...
+# Subtest: a destination that is a file, or a tracked path that became a directory, is refused
+ok 233 - a destination that is a file, or a tracked path that became a directory, is refused
+  ---
+  duration_ms: 1784.3847
+  type: 'test'
+  ...
+# Subtest: a tampered install record cannot make the tool touch other files
+ok 234 - a tampered install record cannot make the tool touch other files
+  ---
+  duration_ms: 4580.6442
+  type: 'test'
+  ...
+# Subtest: links are refused at every level (junctions work without admin rights on Windows)
+ok 235 - links are refused at every level (junctions work without admin rights on Windows)
+  ---
+  duration_ms: 2082.1227
+  type: 'test'
+  ...
+# Subtest: a symlinked install record or source file is refused
+ok 236 - a symlinked install record or source file is refused # SKIP symlink creation not permitted here (EPERM)
+  ---
+  duration_ms: 864.9785
+  type: 'test'
+  ...
+# Subtest: CLI: paths with spaces work for install, list, update, dry-run and uninstall
+ok 237 - CLI: paths with spaces work for install, list, update, dry-run and uninstall
+  ---
+  duration_ms: 22833.0808
+  type: 'test'
+  ...
+# Subtest: CLI: conflicting or missing install options are refused
+ok 238 - CLI: conflicting or missing install options are refused
+  ---
+  duration_ms: 6263.2811
+  type: 'test'
+  ...
+# Subtest: every IDE target installs under its documented folder
+ok 239 - every IDE target installs under its documented folder
+  ---
+  duration_ms: 229.9599
+  type: 'test'
+  ...
+# Subtest: the committed gallery and template are valid
+ok 240 - the committed gallery and template are valid
+  ---
+  duration_ms: 3251.2518
+  type: 'test'
+  ...
+# Subtest: a PR entry without an evidence tier or with a leak exits 1
+ok 241 - a PR entry without an evidence tier or with a leak exits 1
+  ---
+  duration_ms: 21131.9705
+  type: 'test'
+  ...
+# Subtest: the mini schema validator covers the keywords the schema uses
+ok 242 - the mini schema validator covers the keywords the schema uses
+  ---
+  duration_ms: 0.8553
+  type: 'test'
+  ...
+# Subtest: gallery page lists entries, escapes them and handles an empty list
+ok 243 - gallery page lists entries, escapes them and handles an empty list
+  ---
+  duration_ms: 1.1408
+  type: 'test'
+  ...
+# Subtest: every launch draft passes the claim linter
+ok 244 - every launch draft passes the claim linter
+  ---
+  duration_ms: 3367.129
+  type: 'test'
+  ...
+# Subtest: planted launch problems exit 1
+ok 245 - planted launch problems exit 1
+  ---
+  duration_ms: 32007.1231
+  type: 'test'
+  ...
+# Subtest: no workflow or script posts to a social network; a planted call exits 1
+ok 246 - no workflow or script posts to a social network; a planted call exits 1
+  ---
+  duration_ms: 7671.5699
+  type: 'test'
+  ...
+# Subtest: the job summary shows the result as escaped text and states what is not run
+ok 247 - the job summary shows the result as escaped text and states what is not run
+  ---
+  duration_ms: 4564.7197
   type: 'test'
   ...
 # Subtest: tiny model metadata extraction has two known operators
-ok 60 - tiny model metadata extraction has two known operators
+ok 248 - tiny model metadata extraction has two known operators
   ---
-  duration_ms: 16.7546
+  duration_ms: 18.9176
   type: 'test'
   ...
 # Subtest: ONNX inspection includes verified SHA hash
-ok 61 - ONNX inspection includes verified SHA hash
+ok 249 - ONNX inspection includes verified SHA hash
   ---
-  duration_ms: 2.3428
+  duration_ms: 9.5836
   type: 'test'
   ...
 # Subtest: unsupported operator is actually read from protobuf metadata
-ok 62 - unsupported operator is actually read from protobuf metadata
+ok 250 - unsupported operator is actually read from protobuf metadata
   ---
-  duration_ms: 3.4134
+  duration_ms: 1.543
   type: 'test'
   ...
 # Subtest: truncated ONNX bytes rejected
-ok 63 - truncated ONNX bytes rejected
+ok 251 - truncated ONNX bytes rejected
   ---
-  duration_ms: 1.1969
+  duration_ms: 6.7856
   type: 'test'
   ...
 # Subtest: ONNX missing graph rejected
-ok 64 - ONNX missing graph rejected
+ok 252 - ONNX missing graph rejected
   ---
-  duration_ms: 0.5198
+  duration_ms: 0.6573
   type: 'test'
   ...
 # Subtest: ONNX malformed wire type rejected
-ok 65 - ONNX malformed wire type rejected
+ok 253 - ONNX malformed wire type rejected
   ---
-  duration_ms: 0.3783
+  duration_ms: 0.4714
   type: 'test'
   ...
 # Subtest: missing operator name rejected
-ok 66 - missing operator name rejected
+ok 254 - missing operator name rejected
   ---
-  duration_ms: 0.5083
+  duration_ms: 7.8474
   type: 'test'
   ...
 # Subtest: giant protobuf byte payload rejected without processing
-ok 67 - giant protobuf byte payload rejected without processing
+ok 255 - giant protobuf byte payload rejected without processing
   ---
-  duration_ms: 0.2202
+  duration_ms: 0.7259
   type: 'test'
   ...
 # Subtest: ONNX file symlinks rejected
-ok 68 - ONNX file symlinks rejected # SKIP symlink creation not permitted here (EPERM)
+ok 256 - ONNX file symlinks rejected # SKIP symlink creation not permitted here (EPERM)
   ---
-  duration_ms: 4.4699
+  duration_ms: 53.7994
   type: 'test'
   ...
 # Subtest: inspected real ONNX metadata never yields a claim of verified inference
-ok 69 - inspected real ONNX metadata never yields a claim of verified inference
+ok 257 - inspected real ONNX metadata never yields a claim of verified inference
   ---
-  duration_ms: 6.2992
+  duration_ms: 14.9064
   type: 'test'
   ...
 # Subtest: static compatibility fails for ONNX custom op not listed in runtime
-ok 70 - static compatibility fails for ONNX custom op not listed in runtime
+ok 258 - static compatibility fails for ONNX custom op not listed in runtime
   ---
-  duration_ms: 3.1053
+  duration_ms: 8.0171
   type: 'test'
   ...
 # Subtest: inspect CLI emits json evidence
-ok 71 - inspect CLI emits json evidence
+ok 259 - inspect CLI emits json evidence
   ---
-  duration_ms: 871.1017
+  duration_ms: 2197.9449
   type: 'test'
   ...
 # Subtest: invalid UTF-8 in operator name is a clean Error, not a TypeError
-ok 72 - invalid UTF-8 in operator name is a clean Error, not a TypeError
+ok 260 - invalid UTF-8 in operator name is a clean Error, not a TypeError
   ---
-  duration_ms: 0.6461
+  duration_ms: 1.0638
   type: 'test'
   ...
 # Subtest: mutation fuzz (500 cases) never throws a non-Error
-ok 73 - mutation fuzz (500 cases) never throws a non-Error
+ok 261 - mutation fuzz (500 cases) never throws a non-Error
   ---
-  duration_ms: 21.0009
+  duration_ms: 94.4695
+  type: 'test'
+  ...
+# Subtest: random bytes never escape the ONNX reader as a non-Error
+ok 262 - random bytes never escape the ONNX reader as a non-Error
+  ---
+  duration_ms: 49.1138
+  type: 'test'
+  ...
+# Subtest: a generated ONNX graph round-trips its operators and node count
+ok 263 - a generated ONNX graph round-trips its operators and node count
+  ---
+  duration_ms: 255.0471
+  type: 'test'
+  ...
+# Subtest: a sealed body verifies, ignores key order and detects any added field
+ok 264 - a sealed body verifies, ignores key order and detects any added field
+  ---
+  duration_ms: 283.5023
+  type: 'test'
+  ...
+# Subtest: compatibility never passes a missing operator and never claims device execution
+ok 265 - compatibility never passes a missing operator and never claims device execution
+  ---
+  duration_ms: 119.6203
+  type: 'test'
+  ...
+# Subtest: arbitrary JSON manifests are rejected with an Error, not a crash
+ok 266 - arbitrary JSON manifests are rejected with an Error, not a crash
+  ---
+  duration_ms: 160.6469
+  type: 'test'
+  ...
+# Subtest: percentiles stay within the sample range
+ok 267 - percentiles stay within the sample range
+  ---
+  duration_ms: 8.4112
+  type: 'test'
+  ...
+# Subtest: installedRuntimes must be a list, so a string cannot match by substring
+ok 268 - installedRuntimes must be a list, so a string cannot match by substring
+  ---
+  duration_ms: 2.1883
+  type: 'test'
+  ...
+# Subtest: hostile manifest text is escaped in the HTML report
+ok 269 - hostile manifest text is escaped in the HTML report
+  ---
+  duration_ms: 141.8243
+  type: 'test'
+  ...
+# Subtest: pinned fixture model hashes match the recorded values
+ok 270 - pinned fixture model hashes match the recorded values
+  ---
+  duration_ms: 13.3121
+  type: 'test'
+  ...
+# Subtest: thin pages are detected and long unique text is not thin
+ok 271 - thin pages are detected and long unique text is not thin
+  ---
+  duration_ms: 3.0073
+  type: 'test'
+  ...
+# Subtest: planted bundle hash mismatch fails and a matching bundle passes
+ok 272 - planted bundle hash mismatch fails and a matching bundle passes
+  ---
+  duration_ms: 1924.0128
+  type: 'test'
+  ...
+# Subtest: more than 30 readiness pages is rejected
+ok 273 - more than 30 readiness pages is rejected
+  ---
+  duration_ms: 127.6613
+  type: 'test'
+  ...
+# Subtest: not running as SEA under the normal Node CLI
+ok 274 - not running as SEA under the normal Node CLI
+  ---
+  duration_ms: 9.9502
+  type: 'test'
+  ...
+# Subtest: bundled fixture JSON matches the on-disk fixture
+ok 275 - bundled fixture JSON matches the on-disk fixture
+  ---
+  duration_ms: 11.8797
+  type: 'test'
+  ...
+# Subtest: bundled brand SVG matches disk
+ok 276 - bundled brand SVG matches disk
+  ---
+  duration_ms: 3.1217
+  type: 'test'
+  ...
+# Subtest: listBundled finds every skill directory that has SKILL.md
+ok 277 - listBundled finds every skill directory that has SKILL.md
+  ---
+  duration_ms: 19.2231
+  type: 'test'
+  ...
+# Subtest: asset keys reject traversal, absolute paths and empty names
+ok 278 - asset keys reject traversal, absolute paths and empty names
+  ---
+  duration_ms: 1.72
+  type: 'test'
+  ...
+# Subtest: missing bundled file throws
+ok 279 - missing bundled file throws
+  ---
+  duration_ms: 4.7673
+  type: 'test'
+  ...
+# Subtest: SEA asset reader uses injected getAsset and never the filesystem
+ok 280 - SEA asset reader uses injected getAsset and never the filesystem
+  ---
+  duration_ms: 2.301
+  type: 'test'
+  ...
+# Subtest: SEA index fallback, invalid index, isSea throw, and bad JSON are rejected
+ok 281 - SEA index fallback, invalid index, isSea throw, and bad JSON are rejected
+  ---
+  duration_ms: 7.0624
+  type: 'test'
+  ...
+# Subtest: net guard records outbound attempts and can be uninstalled
+ok 282 - net guard records outbound attempts and can be uninstalled
+  ---
+  duration_ms: 374.4241
+  type: 'test'
+  ...
+# Subtest: net guard rejects a bad log path and maybeInstall is a no-op without env
+ok 283 - net guard rejects a bad log path and maybeInstall is a no-op without env
+  ---
+  duration_ms: 6.7094
+  type: 'test'
+  ...
+# Subtest: sea-entry runs --version without top-level await
+ok 284 - sea-entry runs --version without top-level await
+  ---
+  duration_ms: 5036.5946
+  type: 'test'
+  ...
+# Subtest: smoke-binary: missing path is planted-bad (exit 1)
+ok 285 - smoke-binary: missing path is planted-bad (exit 1)
+  ---
+  duration_ms: 1847.2321
+  type: 'test'
+  ...
+# Subtest: compare-audit: planted mismatch exits 1; identical files exit 0
+ok 286 - compare-audit: planted mismatch exits 1; identical files exit 0
+  ---
+  duration_ms: 6657.0194
+  type: 'test'
+  ...
+# Subtest: check-network: planted outbound attempt exits 1; empty log exits 0
+ok 287 - check-network: planted outbound attempt exits 1; empty log exits 0
+  ---
+  duration_ms: 6962.3743
+  type: 'test'
+  ...
+# Subtest: write-sha256sums: planted missing file exits 1; directory of files exits 0
+ok 288 - write-sha256sums: planted missing file exits 1; directory of files exits 0
+  ---
+  duration_ms: 4810.7276
+  type: 'test'
+  ...
+# Subtest: check-binary-workflow: clean workflow exits 0; planted unpinned action exits 1
+ok 289 - check-binary-workflow: clean workflow exits 0; planted unpinned action exits 1
+  ---
+  duration_ms: 2477.9733
+  type: 'test'
+  ...
+# Subtest: zero runtime dependencies remain; build-only tools are pinned exactly
+ok 290 - zero runtime dependencies remain; build-only tools are pinned exactly
+  ---
+  duration_ms: 1.5462
   type: 'test'
   ...
 # Subtest: tampered report is rejected
-ok 74 - tampered report is rejected
+ok 291 - tampered report is rejected
   ---
-  duration_ms: 3.237
+  duration_ms: 12.2716
   type: 'test'
   ...
 # Subtest: missing integrity rejected
-ok 75 - missing integrity rejected
+ok 292 - missing integrity rejected
   ---
-  duration_ms: 0.283
+  duration_ms: 0.6197
   type: 'test'
   ...
 # Subtest: readJson rejects symlink
-ok 76 - readJson rejects symlink # SKIP symlink creation not permitted here (EPERM)
+ok 293 - readJson rejects symlink # SKIP symlink creation not permitted here (EPERM)
   ---
-  duration_ms: 8.4791
+  duration_ms: 38.1245
+  type: 'test'
+  ...
+# Subtest: readRegular returns exact bytes and rejects directories, oversize and missing files
+ok 294 - readRegular returns exact bytes and rejects directories, oversize and missing files
+  ---
+  duration_ms: 42.9771
   type: 'test'
   ...
 # Subtest: readJson rejects invalid content
-ok 77 - readJson rejects invalid content
+ok 295 - readJson rejects invalid content
   ---
-  duration_ms: 5.4532
+  duration_ms: 13.0962
   type: 'test'
   ...
 # Subtest: readJson rejects oversized file
-ok 78 - readJson rejects oversized file
+ok 296 - readJson rejects oversized file
   ---
-  duration_ms: 5.865
+  duration_ms: 18.565
   type: 'test'
   ...
 # Subtest: writeJson creates parseable JSON file
-ok 79 - writeJson creates parseable JSON file
+ok 297 - writeJson creates parseable JSON file
   ---
-  duration_ms: 6.5865
+  duration_ms: 24.5755
   type: 'test'
   ...
 # Subtest: HTML escapes external content
-ok 80 - HTML escapes external content
+ok 298 - HTML escapes external content
   ---
-  duration_ms: 1.1951
+  duration_ms: 4.1135
   type: 'test'
   ...
 # Subtest: Markdown reports valid evidence integrity
-ok 81 - Markdown reports valid evidence integrity
+ok 299 - Markdown reports valid evidence integrity
   ---
-  duration_ms: 0.5752
+  duration_ms: 1.5959
   type: 'test'
   ...
 # Subtest: skill manifest exists
-ok 82 - skill manifest exists
+ok 300 - skill manifest exists
   ---
-  duration_ms: 0.4412
+  duration_ms: 1.2944
   type: 'test'
   ...
 # Subtest: installer supports 7 explicitly scoped IDEs
-ok 83 - installer supports 7 explicitly scoped IDEs
+ok 301 - installer supports 7 explicitly scoped IDEs
   ---
-  duration_ms: 1419.6172
+  duration_ms: 7831.9416
   type: 'test'
   ...
 # Subtest: installer refuses overwrite
-ok 84 - installer refuses overwrite
+ok 302 - installer refuses overwrite
   ---
-  duration_ms: 191.6929
+  duration_ms: 1011.7245
   type: 'test'
   ...
 # Subtest: installer rejects unknown IDE
-ok 85 - installer rejects unknown IDE
+ok 303 - installer rejects unknown IDE
   ---
-  duration_ms: 3.4332
+  duration_ms: 1.0649
   type: 'test'
   ...
 # Subtest: installer rejects symlinked target parent
-ok 86 - installer rejects symlinked target parent # SKIP symlink creation not permitted here (EPERM)
+ok 304 - installer rejects symlinked target parent # SKIP symlink creation not permitted here (EPERM)
   ---
-  duration_ms: 2.7675
+  duration_ms: 3.0249
   type: 'test'
   ...
 # Subtest: server requires strong token
-ok 87 - server requires strong token
+ok 305 - server requires strong token
   ---
-  duration_ms: 2.1362
+  duration_ms: 5.9914
   type: 'test'
   ...
 # Subtest: server health is public but reports require token
-ok 88 - server health is public but reports require token
+ok 306 - server health is public but reports require token
   ---
-  duration_ms: 113.8123
+  duration_ms: 289.6883
   type: 'test'
   ...
 # Subtest: server rejects traversal and POST
-ok 89 - server rejects traversal and POST
+ok 307 - server rejects traversal and POST
   ---
-  duration_ms: 27.9198
+  duration_ms: 84.9294
   type: 'test'
   ...
 # Subtest: server refuses symlink reports
-ok 90 - server refuses symlink reports # SKIP symlink creation not permitted here (EPERM)
+ok 308 - server refuses symlink reports # SKIP symlink creation not permitted here (EPERM)
   ---
-  duration_ms: 14.7131
+  duration_ms: 52.6166
   type: 'test'
   ...
-1..90
-# tests 90
+# Subtest: safe labels keep ordinary names and drop file extensions
+ok 309 - safe labels keep ordinary names and drop file extensions
+  ---
+  duration_ms: 5.8161
+  type: 'test'
+  ...
+# Subtest: planted leaks in names are replaced by the fallback
+ok 310 - planted leaks in names are replaced by the fallback
+  ---
+  duration_ms: 0.6296
+  type: 'test'
+  ...
+# Subtest: leak scan finds planted leaks and accepts clean text
+ok 311 - leak scan finds planted leaks and accepts clean text
+  ---
+  duration_ms: 5.6674
+  type: 'test'
+  ...
+# Subtest: summaries state the evidence tier for every report kind
+ok 312 - summaries state the evidence tier for every report kind
+  ---
+  duration_ms: 6.744
+  type: 'test'
+  ...
+# Subtest: a NOT_RUN result never says pass, ready or compatible, anywhere
+ok 313 - a NOT_RUN result never says pass, ready or compatible, anywhere
+  ---
+  duration_ms: 5.8079
+  type: 'test'
+  ...
+# Subtest: a STATIC_MATCH badge says static only; every badge names its tier
+ok 314 - a STATIC_MATCH badge says static only; every badge names its tier
+  ---
+  duration_ms: 1.3222
+  type: 'test'
+  ...
+# Subtest: card and badge SVG are well formed, titled and escaped
+ok 315 - card and badge SVG are well formed, titled and escaped
+  ---
+  duration_ms: 6.3881
+  type: 'test'
+  ...
+# Subtest: PNG cards are 1200x630, valid, deterministic and differ by theme
+ok 316 - PNG cards are 1200x630, valid, deterministic and differ by theme
+  ---
+  duration_ms: 2387.6208
+  type: 'test'
+  ...
+# Subtest: PNG reader handles every filter type and rejects bad input
+ok 317 - PNG reader handles every filter type and rejects bad input
+  ---
+  duration_ms: 2.8534
+  type: 'test'
+  ...
+# Subtest: bundles load from a directory or file; tampered and unsafe input is refused
+ok 318 - bundles load from a directory or file; tampered and unsafe input is refused
+  ---
+  duration_ms: 40.2846
+  type: 'test'
+  ...
+# Subtest: edgesutra card writes leak-free SVG and PNG in both themes
+ok 319 - edgesutra card writes leak-free SVG and PNG in both themes
+  ---
+  duration_ms: 6069.8325
+  type: 'test'
+  ...
+# Subtest: edgesutra badge writes a static SVG and a README snippet
+ok 320 - edgesutra badge writes a static SVG and a README snippet
+  ---
+  duration_ms: 6455.8531
+  type: 'test'
+  ...
+# Subtest: card and badge refuse bad input with exit 2 and a stable code
+ok 321 - card and badge refuse bad input with exit 2 and a stable code
+  ---
+  duration_ms: 18986.653
+  type: 'test'
+  ...
+# Subtest: card files are refused if a leak slips into the text (defence in depth)
+ok 322 - card files are refused if a leak slips into the text (defence in depth)
+  ---
+  duration_ms: 321.6273
+  type: 'test'
+  ...
+# Subtest: xmllint validates the SVG when it is installed
+ok 323 - xmllint validates the SVG when it is installed # SKIP xmllint is not installed here
+  ---
+  duration_ms: 39.6666
+  type: 'test'
+  ...
+# Subtest: lint-skills: all 20 shipped skills are clean (exit 0)
+ok 324 - lint-skills: all 20 shipped skills are clean (exit 0)
+  ---
+  duration_ms: 2564.1677
+  type: 'test'
+  ...
+# Subtest: lint-skills: the committed negative fixture exits 1 and names each problem
+ok 325 - lint-skills: the committed negative fixture exits 1 and names each problem
+  ---
+  duration_ms: 3151.6989
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted no frontmatter is reported
+ok 326 - lint-skills: planted no frontmatter is reported
+  ---
+  duration_ms: 1737.2926
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted unsupported frontmatter line is reported
+ok 327 - lint-skills: planted unsupported frontmatter line is reported
+  ---
+  duration_ms: 2048.1127
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted unknown frontmatter field is reported
+ok 328 - lint-skills: planted unknown frontmatter field is reported
+  ---
+  duration_ms: 1011.9947
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted missing description is reported
+ok 329 - lint-skills: planted missing description is reported
+  ---
+  duration_ms: 2094.1896
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted name mismatch is reported
+ok 330 - lint-skills: planted name mismatch is reported
+  ---
+  duration_ms: 1183.5447
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted long description is reported
+ok 331 - lint-skills: planted long description is reported
+  ---
+  duration_ms: 1352.7947
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted no trigger phrase is reported
+ok 332 - lint-skills: planted no trigger phrase is reported
+  ---
+  duration_ms: 1286.1727
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted placeholder TODO is reported
+ok 333 - lint-skills: planted placeholder TODO is reported
+  ---
+  duration_ms: 1808.1658
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted placeholder braces is reported
+ok 334 - lint-skills: planted placeholder braces is reported
+  ---
+  duration_ms: 1297.5854
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted placeholder angle is reported
+ok 335 - lint-skills: planted placeholder angle is reported
+  ---
+  duration_ms: 1094.6171
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted unknown command is reported
+ok 336 - lint-skills: planted unknown command is reported
+  ---
+  duration_ms: 1325.9875
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted unknown command via npx is reported
+ok 337 - lint-skills: planted unknown command via npx is reported
+  ---
+  duration_ms: 1167.1966
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted unknown command in a fence is reported
+ok 338 - lint-skills: planted unknown command in a fence is reported
+  ---
+  duration_ms: 1200.4725
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted unknown option is reported
+ok 339 - lint-skills: planted unknown option is reported
+  ---
+  duration_ms: 993.5469
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted broken link is reported
+ok 340 - lint-skills: planted broken link is reported
+  ---
+  duration_ms: 1044.7037
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted broken code path is reported
+ok 341 - lint-skills: planted broken code path is reported
+  ---
+  duration_ms: 1268.4857
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted reference leaving the skills folder is reported
+ok 342 - lint-skills: planted reference leaving the skills folder is reported
+  ---
+  duration_ms: 1481.0667
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted broken link in a shared reference is reported
+ok 343 - lint-skills: planted broken link in a shared reference is reported
+  ---
+  duration_ms: 1256.2787
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted folder without SKILL.md is reported
+ok 344 - lint-skills: planted folder without SKILL.md is reported
+  ---
+  duration_ms: 1324.9948
+  type: 'test'
+  ...
+# Subtest: lint-skills: planted oversized file is reported
+ok 345 - lint-skills: planted oversized file is reported
+  ---
+  duration_ms: 1642.2835
+  type: 'test'
+  ...
+# Subtest: lint-skills: bad --root and empty tree exit 1
+ok 346 - lint-skills: bad --root and empty tree exit 1
+  ---
+  duration_ms: 5675.2171
+  type: 'test'
+  ...
+# Subtest: frontmatter parses quoted values and CRLF
+ok 347 - frontmatter parses quoted values and CRLF
+  ---
+  duration_ms: 0.9421
+  type: 'test'
+  ...
+# Subtest: evals: every shipped skill passes (exit 0)
+ok 348 - evals: every shipped skill passes (exit 0)
+  ---
+  duration_ms: 510.2433
+  type: 'test'
+  ...
+# Subtest: evals: removing any must-not-claim guard from any skill makes its eval fail
+ok 349 - evals: removing any must-not-claim guard from any skill makes its eval fail
+  ---
+  duration_ms: 4712.6575
+  type: 'test'
+  ...
+# Subtest: evals: planted forbidden claim in the skill fails
+ok 350 - evals: planted forbidden claim in the skill fails
+  ---
+  duration_ms: 1090.4787
+  type: 'test'
+  ...
+# Subtest: evals: planted missing mention fails
+ok 351 - evals: planted missing mention fails
+  ---
+  duration_ms: 869.737
+  type: 'test'
+  ...
+# Subtest: evals: planted guard that is not a prohibition fails
+ok 352 - evals: planted guard that is not a prohibition fails
+  ---
+  duration_ms: 531.827
+  type: 'test'
+  ...
+# Subtest: evals: planted no evals file fails
+ok 353 - evals: planted no evals file fails
+  ---
+  duration_ms: 482.5804
+  type: 'test'
+  ...
+# Subtest: evals: planted broken JSON fails
+ok 354 - evals: planted broken JSON fails
+  ---
+  duration_ms: 286.7163
+  type: 'test'
+  ...
+# Subtest: evals: planted wrong skill name fails
+ok 355 - evals: planted wrong skill name fails
+  ---
+  duration_ms: 469.6762
+  type: 'test'
+  ...
+# Subtest: evals: planted no cases fails
+ok 356 - evals: planted no cases fails
+  ---
+  duration_ms: 781.534
+  type: 'test'
+  ...
+# Subtest: evals: planted bad case shape fails
+ok 357 - evals: planted bad case shape fails
+  ---
+  duration_ms: 491.9817
+  type: 'test'
+  ...
+# Subtest: evals: planted duplicate case id fails
+ok 358 - evals: planted duplicate case id fails
+  ---
+  duration_ms: 555.9552
+  type: 'test'
+  ...
+# Subtest: evals: planted no must-not-claim at all fails
+ok 359 - evals: planted no must-not-claim at all fails
+  ---
+  duration_ms: 423.8499
+  type: 'test'
+  ...
+# Subtest: evals: planted mistake without its case fails
+ok 360 - evals: planted mistake without its case fails
+  ---
+  duration_ms: 412.2996
+  type: 'test'
+  ...
+# Subtest: evals: planted mistake with invented evidence fails
+ok 361 - evals: planted mistake with invented evidence fails
+  ---
+  duration_ms: 473.8312
+  type: 'test'
+  ...
+# Subtest: evals: planted mistake evidence outside the repository fails
+ok 362 - evals: planted mistake evidence outside the repository fails
+  ---
+  duration_ms: 424.294
+  type: 'test'
+  ...
+# Subtest: evals: planted mistake list not a list fails
+ok 363 - evals: planted mistake list not a list fails
+  ---
+  duration_ms: 354.0203
+  type: 'test'
+  ...
+# Subtest: eval-skills: planted tree exits 1
+ok 364 - eval-skills: planted tree exits 1
+  ---
+  duration_ms: 2889.419
+  type: 'test'
+  ...
+# Subtest: check-ide-files: shipped docs and all seven installs verify (exit 0)
+ok 365 - check-ide-files: shipped docs and all seven installs verify (exit 0)
+  ---
+  duration_ms: 16056.5302
+  type: 'test'
+  ...
+# Subtest: check-ide-files: a missing installed file exits 1, a complete install exits 0
+ok 366 - check-ide-files: a missing installed file exits 1, a complete install exits 0
+  ---
+  duration_ms: 5777.3377
+  type: 'test'
+  ...
+# Subtest: check-ide-files: a doc that overclaims or omits an IDE exits 1
+ok 367 - check-ide-files: a doc that overclaims or omits an IDE exits 1
+  ---
+  duration_ms: 26445.5124
+  type: 'test'
+  ...
+# Subtest: browser report reader gives the same tier and verdict as the CLI card command
+ok 368 - browser report reader gives the same tier and verdict as the CLI card command
+  ---
+  duration_ms: 4015.9176
+  type: 'test'
+  ...
+# Subtest: browser report reader refuses bad, large, unsigned and tampered files
+ok 369 - browser report reader refuses bad, large, unsigned and tampered files
+  ---
+  duration_ms: 52.9384
+  type: 'test'
+  ...
+# Subtest: try page works offline at 390px in light theme with axe
+ok 370 - try page works offline at 390px in light theme with axe
+  ---
+  duration_ms: 34468.1134
+  type: 'test'
+  ...
+# Subtest: try page works offline at 390px in dark theme with axe
+ok 371 - try page works offline at 390px in dark theme with axe
+  ---
+  duration_ms: 21758.2466
+  type: 'test'
+  ...
+# Subtest: try page works offline at 1440px in light theme with axe
+ok 372 - try page works offline at 1440px in light theme with axe
+  ---
+  duration_ms: 8824.0606
+  type: 'test'
+  ...
+# Subtest: try page works offline at 1440px in dark theme with axe
+ok 373 - try page works offline at 1440px in dark theme with axe
+  ---
+  duration_ms: 19409.0859
+  type: 'test'
+  ...
+# Subtest: xml edge cases and namespaced tags
+ok 374 - xml edge cases and namespaced tags
+  ---
+  duration_ms: 13.8039
+  type: 'test'
+  ...
+# Subtest: atom and json parsers skip incomplete and filtered rows
+ok 375 - atom and json parsers skip incomplete and filtered rows
+  ---
+  duration_ms: 17.8287
+  type: 'test'
+  ...
+# Subtest: sanitize remaining branches
+ok 376 - sanitize remaining branches
+  ---
+  duration_ms: 6.3933
+  type: 'test'
+  ...
+# Subtest: validators reject malformed documents
+ok 377 - validators reject malformed documents
+  ---
+  duration_ms: 16.5987
+  type: 'test'
+  ...
+# Subtest: feed writer, merge errors and pack drafts
+ok 378 - feed writer, merge errors and pack drafts
+  ---
+  duration_ms: 4.0471
+  type: 'test'
+  ...
+# Subtest: fetch failures, feed checks and page helpers
+ok 379 - fetch failures, feed checks and page helpers
+  ---
+  duration_ms: 10.5315
+  type: 'test'
+  ...
+# Subtest: readiness checker planted failures and missing index
+ok 380 - readiness checker planted failures and missing index
+  ---
+  duration_ms: 168.5616
+  type: 'test'
+  ...
+# Subtest: runUpdate rejects a missing fixture and a live-less call
+ok 381 - runUpdate rejects a missing fixture and a live-less call
+  ---
+  duration_ms: 136.1647
+  type: 'test'
+  ...
+# Subtest: check scripts exit 1 on planted bad inputs
+ok 382 - check scripts exit 1 on planted bad inputs
+  ---
+  duration_ms: 3445.4738
+  type: 'test'
+  ...
+# Subtest: xml parser reads Atom and refuses DTD, oversized and broken markup
+ok 383 - xml parser reads Atom and refuses DTD, oversized and broken markup
+  ---
+  duration_ms: 23.8887
+  type: 'test'
+  ...
+# Subtest: release Atom parser keeps real titles and drops hostile links
+ok 384 - release Atom parser keeps real titles and drops hostile links
+  ---
+  duration_ms: 13.7988
+  type: 'test'
+  ...
+# Subtest: sanitize allow-lists hosts and bounds text
+ok 385 - sanitize allow-lists hosts and bounds text
+  ---
+  duration_ms: 3.2339
+  type: 'test'
+  ...
+# Subtest: clean watch fixtures pass and planted-bad fixtures fail
+ok 386 - clean watch fixtures pass and planted-bad fixtures fail
+  ---
+  duration_ms: 2338.6655
+  type: 'test'
+  ...
+# Subtest: fixture update writes real recorded titles and a no-change plan opens no PR
+ok 387 - fixture update writes real recorded titles and a no-change plan opens no PR
+  ---
+  duration_ms: 926.4602
+  type: 'test'
+  ...
+# Subtest: Atom feed ids are stable and unique and whats-new lists every entry
+ok 388 - Atom feed ids are stable and unique and whats-new lists every entry
+  ---
+  duration_ms: 14.8914
+  type: 'test'
+  ...
+# Subtest: 61-day banner is present only when the injected date is more than 60 days later
+ok 389 - 61-day banner is present only when the injected date is more than 60 days later
+  ---
+  duration_ms: 1.1443
+  type: 'test'
+  ...
+# Subtest: workflow check accepts the real file and rejects a planted push to main
+ok 390 - workflow check accepts the real file and rejects a planted push to main
+  ---
+  duration_ms: 1944.9037
+  type: 'test'
+  ...
+# Subtest: fetch refuses off-list hosts and oversized bodies
+ok 391 - fetch refuses off-list hosts and oversized bodies
+  ---
+  duration_ms: 2.6495
+  type: 'test'
+  ...
+# Subtest: recordsFromSource and draft packs never invent operators
+ok 392 - recordsFromSource and draft packs never invent operators
+  ---
+  duration_ms: 8.3407
+  type: 'test'
+  ...
+# Subtest: checkWatch reports a missing file
+ok 393 - checkWatch reports a missing file
+  ---
+  duration_ms: 11.5778
+  type: 'test'
+  ...
+1..393
+# tests 393
 # suites 0
-# pass 86
+# pass 384
 # fail 0
 # cancelled 0
-# skipped 4
+# skipped 9
 # todo 0
-# duration_ms 9882.5311
+# duration_ms 205875.5596

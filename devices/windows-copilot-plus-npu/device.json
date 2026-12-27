@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "windows-copilot-plus-npu",
+  "os": "windows",
+  "architecture": "x64",
+  "availableMemoryMB": 16384,
+  "installedRuntimes": [],
+  "capabilitySource": "as declared by vendor; not probed",
+  "gallery": {
+    "title": "Windows Copilot+ NPU laptop (class minimum)",
+    "summary": "Vendor-declared Copilot+ PC class minimum: 16 GB RAM and a 40+ TOPS NPU. No laptop was probed.",
+    "sourceTag": "declared",
+    "specSheet": {
+      "url": "https://www.microsoft.com/en-us/windows/windows-11-specifications",
+      "publisher": "Microsoft",
+      "recordedOn": "2026-12-23",
+      "stale": false
+    },
+    "numbers": {
+      "availableMemoryMB": {
+        "value": 16384,
+        "unit": "MB",
+        "label": "as declared by vendor",
+        "source": "https://www.microsoft.com/en-us/windows/windows-11-specifications"
+      }
+    }
+  }
+}

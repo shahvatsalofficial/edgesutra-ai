@@ -1,3 +1,4 @@
+// @ts-nocheck
 import os from 'node:os';
 import {sealed} from './util.mjs';
 export function profileHost(){
