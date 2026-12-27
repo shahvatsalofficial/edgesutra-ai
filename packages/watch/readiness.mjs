@@ -33,7 +33,7 @@ export function verifyBundle(dir){
 }
 
 export function uniqueWords(html){
- const text=String(html??'').replace(/<script[\s\S]*?<\/script\s*>/gi,' ').replace(/<style[\s\S]*?<\/style\s*>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase();
+ const text=String(html??'').replace(/<script[\s\S]*?<\/script[^>]*>/gi,' ').replace(/<style[\s\S]*?<\/style[^>]*>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase();
  return new Set(text.split(/[^a-z0-9]+/).filter(w=>w.length>1)).size;
 }
 

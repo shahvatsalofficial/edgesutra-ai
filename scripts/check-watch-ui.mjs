@@ -7,6 +7,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
 import {whatsNewBody,staleBanner} from '../packages/watch/pages.mjs';
 
 const NOW=process.env.EDGE_WATCH_NOW??'2026-12-24';
@@ -18,17 +19,13 @@ export function fixturePage(now=NOW){
  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watch fixture</title></head><body>${body}</body></html>`;
 }
 
-async function loadPlaywright(){
- try{return await import('playwright');}
- catch{
-  try{return await import('playwright-core');}
-  catch{
-   try{
-    const local=pathToFileURL(path.join(path.resolve(import.meta.dirname,'..'),'.github/ci-tools/node_modules/playwright/index.js')).href;
-    return await import(local);
-   }catch{return null;}
-  }
+function loadPlaywright(){
+ const root=path.resolve(import.meta.dirname,'..');
+ for(const from of [root,path.join(root,'.github/ci-tools')]){
+  try{return createRequire(path.join(from,'package.json'))('playwright');}
+  catch{/* try next */}
  }
+ return null;
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]).href){

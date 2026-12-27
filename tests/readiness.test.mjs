@@ -23,6 +23,7 @@ test('thin pages are detected and long unique text is not thin',()=>{
  const words=Array.from({length:260},(_,i)=>'word'+i).join(' ');
  assert.equal(isThin(`<p>${words}</p>`),false);
  assert.ok(uniqueWords('<p>Alpha alpha beta</p>')>=2);
+ assert.equal(uniqueWords('<script>hiddenword</script\t\n bar><p>visibleword</p>'),1);
  assert.match(robotsMeta('<p>thin</p>'),/noindex/);
  assert.equal(robotsMeta(`<p>${words}</p>`),'');
 });
