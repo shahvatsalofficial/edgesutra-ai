@@ -127,11 +127,7 @@ jobs:
       - name: Pack, install the tarball in an empty project and run the CLI
         run: node scripts/smoke-install.mjs
       - name: Packed tarball exports the public API
-        run: |
-          npm pack --silent
-          mkdir smoke-api && cd smoke-api && npm init -y >/dev/null
-          npm install --offline --ignore-scripts --no-audit --no-fund ../edgesutra-ai-*.tgz
-          node --input-type=module -e "const m=await import('edgesutra-ai'); const k=Object.keys(m).sort().join(','); if(k!=='audit,check,compare,inspect,plan,render,verify') {console.error(k); process.exit(1)}"
+        run: node scripts/smoke-api.mjs
   secrets-scan:
     name: secret scan
     runs-on: ubuntu-latest

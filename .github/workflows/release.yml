@@ -97,6 +97,7 @@ jobs:
     name: Build and attest binaries
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
+    # actionlint 1.7.12 rejects GitHub's $/ self-repository syntax, so this stays ./.
     uses: ./.github/workflows/binaries.yml
     with:
       attest: true

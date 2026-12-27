@@ -58,7 +58,7 @@
 
 ### Fixed
 - Unused imports and an ambiguous condition reported by CodeQL.
-- File reads and writes no longer check a path and then use it. `init` creates files with exclusive open. Release pack and smoke install run npm through `npm-cli.js` with argument arrays. Browser CI tools install from `.github/ci-tools/package-lock.json`.
+- File reads and writes no longer check a path and then use it. `init` creates files with exclusive open. Release pack and smoke install run npm through `npm-cli.js` with argument arrays. Browser CI tools install from `.github/ci-tools/package-lock.json`. The packed public API check now runs from `scripts/smoke-api.mjs` instead of an ad-hoc `npm install` in the workflow.
 - A `installedRuntimes` value that is not a list no longer crashes `check`, and a string can no longer match the runtime id by substring.
 - File reads check and read the same open descriptor (JSON input, ONNX inspection, report server), closing a swap-between-check-and-read race.
 
