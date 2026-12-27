@@ -23,5 +23,7 @@ if(!/tags:\s*\['v\*\.\*\.\*'\]/.test(text))fail.push('tag trigger missing');
 if(!/npm publish/.test(text))fail.push('npm publish missing');
 if(!/dist\.integrity \|\| true/.test(text))fail.push('npm view must tolerate a missing version');
 if(/published="\$\(npm view "edgesutra-ai@\$\{version\}" dist\.integrity\)"/.test(text))fail.push('unguarded npm view fails the first publish of a new version');
+if(!/needs: \[build, binaries\]/.test(text))fail.push('GitHub Release must not wait on npm publish');
+if(/needs: \[publish, binaries\]/.test(text))fail.push('GitHub Release still waits on npm publish');
 if(fail.length){for(const f of fail)console.error(f);process.exit(1);}
 console.log('release.yml structural check ok');
