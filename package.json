@@ -52,6 +52,7 @@
     "build:sea": "node scripts/build-sea.mjs",
     "smoke:binary": "node scripts/smoke-binary.mjs",
     "check:binaries-workflow": "node scripts/check-binary-workflow.mjs",
+    "check:release-workflow": "node scripts/check-release-workflow.mjs",
     "test:binary": "node scripts/smoke-binary.mjs dist/edgesutra-win-x64.exe",
     "typecheck": "tsc -p tsconfig.json --pretty false",
     "build:types": "node scripts/build-types.mjs",

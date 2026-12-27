@@ -163,6 +163,9 @@ test('check-binary-workflow: clean workflow exits 0; planted unpinned action exi
  fs.mkdirSync(path.join(d,'.github/workflows'),{recursive:true});
  fs.writeFileSync(path.join(d,'.github/workflows/binaries.yml'),'name: Binaries\non: push\njobs:\n  x:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n');
  assert.equal(run('scripts/check-binary-workflow.mjs',['--root',d]).status,1);
+ assert.equal(run('scripts/check-release-workflow.mjs').status,0);
+ fs.writeFileSync(path.join(d,'.github/workflows/release.yml'),'name: Release\non:\n  push:\n    tags: [\'v*.*.*\']\njobs:\n  publish:\n    steps:\n      - run: |\n          published="$(npm view "edgesutra-ai@${version}" dist.integrity)"\n          npm publish "$tarball"\n');
+ assert.equal(run('scripts/check-release-workflow.mjs',['--root',d]).status,1);
 });
 
 test('zero runtime dependencies remain; build-only tools are pinned exactly',()=>{
