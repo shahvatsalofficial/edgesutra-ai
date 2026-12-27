@@ -82,7 +82,8 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           tarball="./dist/edgesutra-ai-${version}.tgz"
           built="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
-          published="$(npm view "edgesutra-ai@${version}" dist.integrity)"
+          # npm view exits 1 with E404 when this version is not on the registry yet.
+          published="$(npm view "edgesutra-ai@${version}" dist.integrity || true)"
           if [ -z "$published" ]; then
             # Verbose so a rejected OIDC token exchange is visible in the log.
             npm publish "$tarball" --provenance --access public --loglevel verbose
