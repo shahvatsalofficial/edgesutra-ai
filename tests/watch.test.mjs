@@ -11,7 +11,7 @@ import {parseReleaseAtom,parseReleaseJson,FeedError} from '../packages/watch/ato
 import {allowUrl,plainTitle,clip,isIsoDate,isFutureDate,ageDays,isStale,tagFromReleaseUrl,versionFromTag,matchTag,compilePattern,dateFromAtom} from '../packages/watch/sanitize.mjs';
 import {validateWatch,validateSources,validatePacks} from '../packages/watch/validate.mjs';
 import {atomFeed,changelogEntries,feedEntries,atomIds} from '../packages/watch/atom-write.mjs';
-import {recordsFromSource,mergeWatch,draftPacks,entryId,sameWatch} from '../packages/watch/update.mjs';
+import {recordsFromSource,draftPacks,entryId,sameWatch} from '../packages/watch/update.mjs';
 import {fetchCapped,loadSource,FetchError} from '../packages/watch/fetch.mjs';
 import {checkWatch} from '../scripts/check-watch.mjs';
 import {checkFeed} from '../scripts/check-feed.mjs';

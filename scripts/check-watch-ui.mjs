@@ -22,7 +22,12 @@ async function loadPlaywright(){
  try{return await import('playwright');}
  catch{
   try{return await import('playwright-core');}
-  catch{return null;}
+  catch{
+   try{
+    const local=pathToFileURL(path.join(path.resolve(import.meta.dirname,'..'),'.github/ci-tools/node_modules/playwright/index.js')).href;
+    return await import(local);
+   }catch{return null;}
+  }
  }
 }
 

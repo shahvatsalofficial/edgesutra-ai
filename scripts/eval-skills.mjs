@@ -46,8 +46,10 @@ function checkMistakes(root,base,casesBySkill,problems){
   const cases=casesBySkill.get(row.skill);
   if(!cases||!cases.has(row.case))problems.push(`real-mistakes.json: ${row.skill} has no case ${row.case}`);
   const src=path.resolve(base,row.source);
-  if(!fs.existsSync(src)||!fs.statSync(src).isFile()){problems.push(`real-mistakes.json: evidence not found: ${row.source}`);continue;}
-  if(!fs.readFileSync(src,'utf8').includes(row.evidence))problems.push(`real-mistakes.json: evidence not found: ${row.evidence}`);
+  let evidenceText;
+  try{evidenceText=fs.readFileSync(src,'utf8');}
+  catch{problems.push(`real-mistakes.json: evidence not found: ${row.source}`);continue;}
+  if(!evidenceText.includes(row.evidence))problems.push(`real-mistakes.json: evidence not found: ${row.evidence}`);
  }
  return list.length;
 }

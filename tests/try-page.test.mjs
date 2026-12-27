@@ -48,7 +48,7 @@ test('browser report reader refuses bad, large, unsigned and tampered files',asy
 
 async function browser(t){
  let pw;
- for(const from of [ROOT,'E:/Ai-Agents/EvalSutra-AI']){try{pw=createRequire(path.join(from,'package.json'))('playwright');break;}catch{/* try next */}}
+ for(const from of [ROOT,path.join(ROOT,'.github/ci-tools'),'E:/Ai-Agents/EvalSutra-AI']){try{pw=createRequire(path.join(from,'package.json'))('playwright');break;}catch{/* try next */}}
  if(!pw){t.skip('Playwright is not installed here; the CI browser job runs this check');return null;}
  return pw.chromium.launch();
 }
@@ -77,7 +77,7 @@ for(const [width,theme] of [[390,'light'],[390,'dark'],[1440,'light'],[1440,'dar
   await page.setInputFiles('#file',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"kind":"audit-report"}')});
   await page.waitForSelector('#error:not([hidden])');assert.match(await page.locator('#error').textContent(),/seal/);
   let axe=null;
-  for(const from of [ROOT,'E:/Ai-Agents/EvalSutra-AI','E:/Ai-Agents/RachnaSutra-AI']){try{axe=createRequire(path.join(from,'package.json')).resolve('axe-core/axe.min.js');break;}catch{/* next */}}
+  for(const from of [ROOT,path.join(ROOT,'.github/ci-tools'),'E:/Ai-Agents/EvalSutra-AI','E:/Ai-Agents/RachnaSutra-AI']){try{axe=createRequire(path.join(from,'package.json')).resolve('axe-core/axe.min.js');break;}catch{/* next */}}
   if(axe){
    await ctx.setOffline(false);
    await page.route('**/axe.min.js',route=>route.fulfill({path:axe,contentType:'text/javascript'}));

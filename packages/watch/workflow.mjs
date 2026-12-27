@@ -10,9 +10,6 @@ export function checkWatchWorkflow(yaml){
  if(/pull_request:/.test(text)||/^\s*push:/m.test(text))problems.push('watch workflow must not run on pull_request or push');
  if(/git push[^\n]*\bmain\b/.test(text)||/push.*refs\/heads\/main/.test(text))problems.push('workflow must never push to main');
  if(/macos-latest/.test(text))problems.push('macos-latest is not allowed');
- const jobs=text.split(/^  [a-z0-9-]+:/m);
- const writeJobs=[];
- const blocks=text.split(/\n  (?=[a-zA-Z])/);
  // permissions: contents write / pull-requests write must appear only in the open-pr job
  const pr=text.split(/\n  open-pr:/)[1]??'';
  const before=text.split(/\n  open-pr:/)[0]??text;

@@ -156,7 +156,7 @@ export function snapshotAudit(summary,compat,meta={}){
 }
 
 export async function liveSnapshot(name,root=ROOT){
- const {model,runtime}=loadRef(root);
+ loadRef(root);
  const body=readDevice(name,root);
  const {summary,artifacts}=await runAudit({model:join(root,'reference','model.json'),device:join(root,name,'device.json'),runtime:join(root,'reference','runtime.json'),bench:{runs:2,iterations:2,inputs:3}});
  return snapshotAudit(summary,artifacts['compatibility.json'],{memoryLabel:body.gallery?.numbers?.availableMemoryMB?.label,sourceTag:body.gallery?.sourceTag});

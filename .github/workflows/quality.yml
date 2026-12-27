@@ -72,10 +72,10 @@ jobs:
         with:
           node-version: '24'
       - run: node documents/build.mjs
-      - name: Install pinned Playwright and axe-core (test tools only; package.json stays empty)
-        run: npm install --no-save --no-package-lock playwright@1.66.1 axe-core@4.11.0
+      - name: Install locked Playwright and axe-core (CI tools only; package.json stays empty)
+        run: npm ci --prefix .github/ci-tools --ignore-scripts --no-audit --no-fund
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: node .github/ci-tools/node_modules/playwright/cli.js install --with-deps chromium
       - run: node --test tests/try-page.test.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -99,8 +99,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - run: npm install --no-save --no-package-lock playwright@1.66.1
-      - run: npx playwright install chromium
+      - run: npm ci --prefix .github/ci-tools --ignore-scripts --no-audit --no-fund
+      - run: node .github/ci-tools/node_modules/playwright/cli.js install chromium
       - run: node scripts/check-watch-ui.mjs
         env:
           WATCH_UI_REQUIRE: "1"

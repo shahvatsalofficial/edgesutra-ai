@@ -14,7 +14,7 @@ import {cardFiles,loadBundle} from '../packages/cli/bundle.mjs';
 import {sealed} from '../packages/core/util.mjs';
 import {wellFormed} from './helpers.mjs';
 
-const ROOT=path.resolve(import.meta.dirname,'..'),CLI=path.join(ROOT,'packages/cli/index.mjs'),FX=p=>path.join(ROOT,'fixtures',p);
+const ROOT=path.resolve(import.meta.dirname,'..'),CLI=path.join(ROOT,'packages/cli/index.mjs');
 const SMALL=['--runs','2','--iterations','2','--inputs','3'];
 const BANNED=/pass|ready|compatible/i;
 let dir;

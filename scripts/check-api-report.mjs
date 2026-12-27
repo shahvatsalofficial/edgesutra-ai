@@ -72,19 +72,22 @@ function diff(before,after){
 
 const current=await surface();
 const pkgVersion=JSON.parse(read('package.json')).version;
+const writeReport=()=>{
+ fs.mkdirSync(path.dirname(reportPath),{recursive:true});
+ fs.writeFileSync(reportPath,JSON.stringify({schemaVersion:1,packageVersion:pkgVersion,surface:current},null,2)+'\n');
+ console.log(`Wrote ${reportPath}`);
+};
 
-if(!fs.existsSync(reportPath)){
- if(update){
-  fs.mkdirSync(path.dirname(reportPath),{recursive:true});
-  fs.writeFileSync(reportPath,JSON.stringify({schemaVersion:1,packageVersion:pkgVersion,surface:current},null,2)+'\n');
-  console.log(`Wrote ${reportPath}`);
-  process.exit(0);
- }
+let reportText;
+try{reportText=fs.readFileSync(reportPath,'utf8');}
+catch(e){
+ if(e.code!=='ENOENT')fail('api/edgesutra.api.json is not valid JSON');
+ if(update){writeReport();process.exit(0);}
  fail('api/edgesutra.api.json is missing. Run: node scripts/check-api-report.mjs --update');
 }
 
 let report;
-try{report=JSON.parse(fs.readFileSync(reportPath,'utf8'));}
+try{report=JSON.parse(reportText);}
 catch{fail('api/edgesutra.api.json is not valid JSON');}
 if(!report||report.schemaVersion!==1||!report.surface||typeof report.surface!=='object'||Array.isArray(report.surface))fail('api/edgesutra.api.json is not an API report');
 
@@ -103,8 +106,7 @@ if(added.length&&!update){
 }
 if(update){
  if(breaking.length&&!majorBumpAllowed(report.packageVersion??'0.0.0'))process.exit(1);
- fs.writeFileSync(reportPath,JSON.stringify({schemaVersion:1,packageVersion:pkgVersion,surface:current},null,2)+'\n');
- console.log(`Wrote ${reportPath}`);
+ writeReport();
  process.exit(0);
 }
 if(!breaking.length&&!added.length)console.log('API report matches the public surface');

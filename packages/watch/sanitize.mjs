@@ -24,7 +24,7 @@ export function isIsoDate(s){
 
 export function dateFromAtom(updated){
  const s=String(updated??'').trim();
- const m=s.match(/^(\d{4}-\d{2}-\d{2})(?:[T ][\d:.+-Z]+)?$/);
+ const m=s.match(/^(\d{4}-\d{2}-\d{2})(?:[T ][\d:.+Z-]+)?$/);
  return m&&isIsoDate(m[1])?m[1]:null;
 }
 

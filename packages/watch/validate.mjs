@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Vatsal Shah
 // Validate data/watch.json and data/watch-sources.json. Dates are compared to an injected "now".
 
-import {ALLOW_HOSTS,KINDS,MAX_TEXT,MAX_VERSION,MAX_WATCH_ENTRIES,MAX_ENTRIES_PER_SOURCE,ID_RE,SOURCE_ID_RE,VERSION_RE,DATE_RE,REPO_RE} from './limits.mjs';
+import {ALLOW_HOSTS,KINDS,MAX_TEXT,MAX_VERSION,MAX_WATCH_ENTRIES,MAX_ENTRIES_PER_SOURCE,ID_RE,SOURCE_ID_RE,VERSION_RE,REPO_RE} from './limits.mjs';
 import {allowUrl,isIsoDate,isFutureDate,plainTitle} from './sanitize.mjs';
 
 const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);

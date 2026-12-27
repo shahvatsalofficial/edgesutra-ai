@@ -18,7 +18,7 @@ export function validate(schema,value,at='$',root=schema){
  if(schema.$ref)return validate(root.$defs[schema.$ref.split('/').pop()],value,at,root);
  const out=[],type=schema.type;
  if(type&&!typeOk[type](value))return [`${at}: must be ${type}`];
- if('const' in schema&&value!==schema.const)out.push(`${at}: must be ${JSON.stringify(schema.const)}`);
+ if('const' in schema && value!==schema.const)out.push(`${at}: must be ${JSON.stringify(schema.const)}`);
  if(schema.enum&&!schema.enum.includes(value))out.push(`${at}: must be one of ${schema.enum.join(', ')}`);
  if(type==='string'){
   if(schema.minLength!==undefined&&value.length<schema.minLength)out.push(`${at}: too short`);

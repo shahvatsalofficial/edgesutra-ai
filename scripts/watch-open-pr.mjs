@@ -29,7 +29,10 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const mock=arg('--mock');
  try{
   if(mock){
-   const log=fs.existsSync(mock)?JSON.parse(fs.readFileSync(mock,'utf8')):{calls:[]};
+   let log={calls:[]};
+   try{log=JSON.parse(fs.readFileSync(mock,'utf8'));}
+   catch(e){if(e.code!=='ENOENT')throw e;}
+   if(!Array.isArray(log.calls))log.calls=[];
    const plan=planPr({changed,existingPr:Boolean(log.existingPr)});
    log.calls.push(plan);
    fs.writeFileSync(mock,JSON.stringify(log,null,2)+'\n');

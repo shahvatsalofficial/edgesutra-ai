@@ -153,12 +153,40 @@ async function loadModel(modelPath,precision){
 
 function writeFileExclusive(file,text,force){
  fs.mkdirSync(path.dirname(file),{recursive:true});
- if(fs.existsSync(file)){
-  const st=fs.lstatSync(file);
+ const nofollow=fs.constants.O_NOFOLLOW??0;
+ const refuseExisting=()=>{
+  let st;
+  try{st=fs.lstatSync(file);}catch{throw new EsError('ES-E3010',`Refusing to overwrite existing file: ${path.basename(file)}`);}
   if(st.isSymbolicLink()||!st.isFile())throw new EsError('ES-E3010',`Refusing to replace non-file: ${file}`);
-  if(!force)throw new EsError('ES-E3010',`Refusing to overwrite existing file: ${path.basename(file)}`);
+  throw new EsError('ES-E3010',`Refusing to overwrite existing file: ${path.basename(file)}`);
+ };
+ if(!force){
+  let fd;
+  try{fd=fs.openSync(file,fs.constants.O_WRONLY|fs.constants.O_CREAT|fs.constants.O_EXCL|nofollow,0o600);}
+  catch(e){
+   if(e.code==='EEXIST'||e.code==='ELOOP')refuseExisting();
+   throw e;
+  }
+  try{fs.writeFileSync(fd,text);}finally{fs.closeSync(fd);}
+  return;
  }
- fs.writeFileSync(file,text,{mode:0o600});
+ let named;
+ try{named=fs.lstatSync(file);}catch(e){if(e.code!=='ENOENT')throw e;}
+ if(named&&(named.isSymbolicLink()||!named.isFile()))throw new EsError('ES-E3010',`Refusing to replace non-file: ${file}`);
+ const flags=named
+  ?(fs.constants.O_WRONLY|fs.constants.O_CREAT|fs.constants.O_TRUNC|nofollow)
+  :(fs.constants.O_WRONLY|fs.constants.O_CREAT|fs.constants.O_EXCL|nofollow);
+ let fd;
+ try{fd=fs.openSync(file,flags,0o600);}
+ catch(e){
+  if(e.code==='EEXIST'||e.code==='ELOOP')throw new EsError('ES-E3010',`Refusing to replace non-file: ${file}`);
+  throw e;
+ }
+ try{
+  const opened=fs.fstatSync(fd);
+  if(!opened.isFile())throw new EsError('ES-E3010',`Refusing to replace non-file: ${file}`);
+  fs.writeFileSync(fd,text);
+ }finally{fs.closeSync(fd);}
 }
 
 export async function runInit({options:o,args,stdin=process.stdin,stderr=process.stderr,interactive}){

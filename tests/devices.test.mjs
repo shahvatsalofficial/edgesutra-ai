@@ -13,7 +13,6 @@ import {assertGallery,auditDevices,checkDevices,deviceFolders,fleetMatrix,isDate
 import {runAudit} from '../packages/core/audit.mjs';
 import {EsError} from '../packages/core/errors.mjs';
 
-const ROOT=path.resolve('.');
 const FIXTURE_TODAY='2026-12-24';
 const NAMES=['esp32-s3-tinyml','jetson-orin-nano','pixel-android','raspberry-pi-5','windows-copilot-plus-npu'];
 let dir,seq=0;
@@ -218,6 +217,6 @@ test('checkDevices rejects a gallery root that is not a directory',()=>{
 test('assertGallery returns the clean result and throws ES-E2010 on a broken gallery',()=>{
  const ok=assertGallery({today:FIXTURE_TODAY});assert.equal(ok.ok,true);assert.equal(ok.names.length,5);
  const d=copyDevices();fs.rmSync(path.join(d,'raspberry-pi-5','README.md'));
- assert.throws(()=>assertGallery({root:d,today:FIXTURE_TODAY}),err=>err instanceof EsError&&err.code==='ES-E2010');
+ assert.throws(()=>assertGallery({root:d,today:FIXTURE_TODAY}),err=>err instanceof EsError && err.code==='ES-E2010');
  assert.equal(checkDevices({today:'nope'}).ok,false);
 });

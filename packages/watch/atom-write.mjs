@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Vatsal Shah
 // Write a stable Atom feed from watch.json and CHANGELOG headings. Ids never change for the same entry.
 
-import {FEED_URL,SITE,WHATS_NEW_URL} from './limits.mjs';
+import {FEED_URL,WHATS_NEW_URL} from './limits.mjs';
 import {escapeXml} from './xml.mjs';
 import {clip} from './sanitize.mjs';
 

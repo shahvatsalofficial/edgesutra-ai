@@ -119,7 +119,7 @@ test('default output is unchanged: data JSON on stdout, nothing when --out is us
 test('NO_COLOR=1 output contains no ESC characters for any command, help, explain or error',async()=>{
  const cases=[[],['--help'],['audti'],['explain'],['explain','ES-E1001'],['explain','nope']];
  for(const c of commands)cases.push(['help',c.name],[c.name,'--bogus','x']);
- for(const [name,args] of Object.entries(SUCCESS))if(args)cases.push(args());
+ for(const args of Object.values(SUCCESS))if(args)cases.push(args());
  for(const a of cases){
   const r=await inproc(a,{tty:true,env:{NO_COLOR:'1'}});
   assert.ok(!(r.out+r.err).includes('\x1b'),`ESC in ${a.join(' ')}`);
