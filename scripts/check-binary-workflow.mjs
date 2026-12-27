@@ -33,6 +33,8 @@ for(const u of uses){
  if(!/@[0-9a-f]{40}$/.test(u))fail.push(`action not pinned by commit SHA: ${u}`);
 }
 if(!/attest-build-provenance@[0-9a-f]{40}/.test(text))fail.push('attest-build-provenance pin missing');
+if(!/if:\s*\$\{\{\s*inputs\.attest\s*\}\}/.test(text))fail.push('attest job must run when inputs.attest is true');
+if(/github\.event_name == 'workflow_call'/.test(text))fail.push('attest job must not key off workflow_call; called workflows keep the caller event name');
 if(!/SHA256SUMS/.test(text))fail.push('SHA256SUMS step missing');
 if(fail.length){for(const f of fail)console.error(f);process.exit(1);}
 console.log('binaries.yml structural check ok');

@@ -109,7 +109,8 @@ jobs:
 
   github-release:
     name: Create the GitHub Release
-    needs: [publish, binaries]
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, binaries]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
