@@ -16,4 +16,6 @@ Title format: `type(scope): summary` (Conventional Commits).
 
 ## Required reviewers
 
-vatsalshah-ai (requested automatically through CODEOWNERS; green checks gate the merge)
+- Request review from `vatsalshah-ai` and `vatsalshah12`.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. Do not claim Gold.
+- vatsalshah-ai is also requested automatically through CODEOWNERS; green checks gate the merge.

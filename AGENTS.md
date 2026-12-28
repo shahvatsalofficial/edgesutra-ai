@@ -8,3 +8,13 @@ You are contributing to EdgeSutra AI (creator Vatsal Shah). First read `README.m
 4. Keep portable skills neutral. File copy is not native IDE activation; record untested hosts as NOT_TESTED.
 5. Request explicit human approval for software installations, paid services, invasive profiling, remote connections or hardware changes.
 6. Maintain clean license attribution and truthful status. Do not mark future adapters implemented.
+
+
+## Work tracker and review
+
+- Track work in JIRA project `OSC` only (`https://vatsalshahofficial.atlassian.net`). Do not create, comment, or transition ClickUp tasks. Old ClickUp IDs in history stay as history. Do not paste `steering/` into JIRA.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. On every pull request, request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim OpenSSF Gold. Requesting those two accounts does not by itself prove a second unrelated contributor.
+
+## Terminal timeout
+
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
