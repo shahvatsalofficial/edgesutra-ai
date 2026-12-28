@@ -12,3 +12,5 @@
 - [ ] Confirm server authentication and hardening before external hosting.
 - [ ] Validate every claimed IDE skill discovery and actual role activation.
 - [ ] Obtain release sign-off from human maintainer.
+
+Track work in JIRA project `OSC` only. Comment the `OSC` issue after merge or release. Transition to Done only when acceptance is true. Do not use ClickUp.
