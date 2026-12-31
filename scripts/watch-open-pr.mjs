@@ -20,6 +20,16 @@ export function planPr({changed,existingPr,mockLog}){
 // Repo policy may forbid Actions from opening PRs; the branch is already pushed, so a maintainer can open it.
 export const prBlocked=message=>/not permitted to create or approve pull requests/.test(message);
 
+const BLOCKED_TITLE='Edge AI Watch: open the update pull request';
+
+// One open issue at a time, so a weekly run does not pile up copies.
+export function openBlockedIssue(gh,link){
+ const open=JSON.parse(gh(['issue','list','--state','open','--search',`"${BLOCKED_TITLE}" in:title`,'--json','title'])||'[]');
+ if(open.some(i=>i.title===BLOCKED_TITLE))return 'exists';
+ gh(['issue','create','--title',BLOCKED_TITLE,'--body',`New watch data is pushed, but Actions may not open pull requests here. Open it by hand: ${link}`]);
+ return 'created';
+}
+
 function run(cmd,args,opts={}){
  const r=spawnSync(cmd,args,{encoding:'utf8',...opts});
  if(r.status!==0)throw new Error(`${cmd} ${args.join(' ')} failed: ${r.stderr||r.stdout}`);
@@ -58,7 +68,9 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
     console.log(JSON.stringify({action:'create'}));
    }catch(e){
     if(!prBlocked(e.message))throw e;
-    console.log(`::warning::Actions may not open pull requests here. Open it by hand: https://github.com/${process.env.GITHUB_REPOSITORY}/compare/main...${WATCH_BRANCH}?expand=1`);
+    const link=`https://github.com/${process.env.GITHUB_REPOSITORY}/compare/main...${WATCH_BRANCH}?expand=1`;
+    console.log(`::warning::Actions may not open pull requests here. Open it by hand: ${link}`);
+    console.log(JSON.stringify({action:'issue',result:openBlockedIssue(a=>run('gh',a,{cwd:root}),link)}));
    }
   }
  }catch(e){console.error(e.message);process.exitCode=1;}

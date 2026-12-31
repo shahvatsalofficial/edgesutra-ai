@@ -17,7 +17,7 @@ import {checkWatch} from '../scripts/check-watch.mjs';
 import {checkFeed} from '../scripts/check-feed.mjs';
 import {checkWhatsNew} from '../scripts/check-whats-new.mjs';
 import {checkWatchWorkflow,shouldOpenPr} from '../packages/watch/workflow.mjs';
-import {planPr,prBlocked} from '../scripts/watch-open-pr.mjs';
+import {planPr,prBlocked,openBlockedIssue} from '../scripts/watch-open-pr.mjs';
 import {whatsNewBody,staleBanner} from '../packages/watch/pages.mjs';
 import {runUpdate} from '../scripts/watch-update.mjs';
 
@@ -174,4 +174,21 @@ test('checkWatch reports a missing file',t=>{
 test('only the Actions pull request policy error is tolerated',()=>{
  assert.equal(prBlocked('pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)'),true);
  assert.equal(prBlocked('pull request create failed: HTTP 500'),false);
+});
+
+test('a blocked pull request opens one issue with the link, not a second one',()=>{
+ const calls=[];let open='[]';
+ const gh=a=>{calls.push(a);return a[1]==='list'?open:'';};
+ assert.equal(openBlockedIssue(gh,'https://example.invalid/compare'),'created');
+ assert.equal(calls[1][1],'create');
+ assert.ok(calls[1].at(-1).includes('https://example.invalid/compare'));
+ open=JSON.stringify([{title:'Edge AI Watch: open the update pull request'}]);
+ assert.equal(openBlockedIssue(gh,'x'),'exists');
+ assert.equal(calls.length,3);
+});
+
+test('the watch workflow lets the pull request job open that issue',()=>{
+ const y=read('.github/workflows/edge-watch.yml').replace(/\r/g,'');
+ assert.match(y.split('\n  open-pr:')[1].split('\n  report:')[0],/issues: write/);
+ assert.deepEqual(checkWatchWorkflow(y),[]);
 });
