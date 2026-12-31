@@ -17,7 +17,7 @@ import {checkWatch} from '../scripts/check-watch.mjs';
 import {checkFeed} from '../scripts/check-feed.mjs';
 import {checkWhatsNew} from '../scripts/check-whats-new.mjs';
 import {checkWatchWorkflow,shouldOpenPr} from '../packages/watch/workflow.mjs';
-import {planPr} from '../scripts/watch-open-pr.mjs';
+import {planPr,prBlocked} from '../scripts/watch-open-pr.mjs';
 import {whatsNewBody,staleBanner} from '../packages/watch/pages.mjs';
 import {runUpdate} from '../scripts/watch-update.mjs';
 
@@ -169,4 +169,9 @@ test('recordsFromSource and draft packs never invent operators',()=>{
 test('checkWatch reports a missing file',t=>{
  const d=temp(t);
  assert.throws(()=>checkWatch(d,{now:NOW}));
+});
+
+test('only the Actions pull request policy error is tolerated',()=>{
+ assert.equal(prBlocked('pull request create failed: GraphQL: GitHub Actions is not permitted to create or approve pull requests (createPullRequest)'),true);
+ assert.equal(prBlocked('pull request create failed: HTTP 500'),false);
 });
