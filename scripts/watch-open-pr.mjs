@@ -17,6 +17,9 @@ export function planPr({changed,existingPr,mockLog}){
  return {action:'create',reason:'watch data changed'};
 }
 
+// Repo policy may forbid Actions from opening PRs; the branch is already pushed, so a maintainer can open it.
+export const prBlocked=message=>/not permitted to create or approve pull requests/.test(message);
+
 function run(cmd,args,opts={}){
  const r=spawnSync(cmd,args,{encoding:'utf8',...opts});
  if(r.status!==0)throw new Error(`${cmd} ${args.join(' ')} failed: ${r.stderr||r.stdout}`);
@@ -51,8 +54,12 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
   if(listed.stdout.trim()){
    console.log(JSON.stringify({action:'update',number:listed.stdout.trim()}));
   }else{
-   run('gh',['pr','create','--base','main','--head',WATCH_BRANCH,'--title',WATCH_PR_TITLE,'--body','Automated Edge AI Watch update. Review the recorded feed data. This workflow never pushes to main.','--reviewer','vatsalshah-ai'],{cwd:root});
-   console.log(JSON.stringify({action:'create'}));
+   try{run('gh',['pr','create','--base','main','--head',WATCH_BRANCH,'--title',WATCH_PR_TITLE,'--body','Automated Edge AI Watch update. Review the recorded feed data. This workflow never pushes to main.','--reviewer','vatsalshah-ai'],{cwd:root});
+    console.log(JSON.stringify({action:'create'}));
+   }catch(e){
+    if(!prBlocked(e.message))throw e;
+    console.log(`::warning::Actions may not open pull requests here. Open it by hand: https://github.com/${process.env.GITHUB_REPOSITORY}/compare/main...${WATCH_BRANCH}?expand=1`);
+   }
   }
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
