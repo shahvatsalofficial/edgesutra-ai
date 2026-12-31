@@ -139,7 +139,7 @@
     "provenance": true
   },
   "devDependencies": {
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "esbuild": "0.28.2",
     "postject": "1.0.0-alpha.6",
     "typescript": "5.9.3"
