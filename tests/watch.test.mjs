@@ -181,7 +181,7 @@ test('a blocked pull request opens one issue with the link, not a second one',()
  const gh=a=>{calls.push(a);return a[1]==='list'?open:'';};
  assert.equal(openBlockedIssue(gh,'https://example.invalid/compare'),'created');
  assert.equal(calls[1][1],'create');
- assert.ok(calls[1].at(-1).includes('https://example.invalid/compare'));
+ assert.equal(calls[1].at(-1),'New watch data is pushed, but Actions may not open pull requests here. Open it by hand: https://example.invalid/compare');
  open=JSON.stringify([{title:'Edge AI Watch: open the update pull request'}]);
  assert.equal(openBlockedIssue(gh,'x'),'exists');
  assert.equal(calls.length,3);

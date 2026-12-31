@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "fleet-matrix",
   "demo": true,
-  "generatedFor": "2026-12-25",
+  "generatedFor": "2026-12-31",
   "reference": {
     "modelId": "gallery-reference-toy-v1",
     "runtimeId": "gallery-toy-js",
