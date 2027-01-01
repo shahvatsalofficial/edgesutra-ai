@@ -71,14 +71,14 @@
 <span class="t-out">{
   &quot;status&quot;: &quot;HOST_ONLY_TEST&quot;,
   &quot;runtime&quot;: &quot;nodejs-toy-js&quot;,
-  &quot;float32_p50_ms&quot;: 3.803,
-  &quot;int8_sim_p50_ms&quot;: 5.371,
+  &quot;float32_p50_ms&quot;: 1.7,
+  &quot;int8_sim_p50_ms&quot;: 2.042,
   &quot;quality_mae&quot;: 0.000239,
   &quot;targetDevice&quot;: &quot;NOT_TESTED&quot;,
   &quot;energyWh&quot;: &quot;NOT_MEASURED&quot;,
   &quot;peakMemory&quot;: &quot;NOT_MEASURED&quot;
 }</span></pre></div>
-<figure class="cmp"><h4>Toy dense layer on this host (lower is faster)</h4><div class="row"><span>float32 p50</span><span class="trk" role="img" aria-label="float32 p50 3.80 ms"><span class="fil " style="width:36%"></span></span><b>3.80 ms</b></div><div class="row"><span>int8-sim p50</span><span class="trk" role="img" aria-label="int8-sim p50 5.37 ms"><span class="fil b2" style="width:51%"></span></span><b>5.37 ms</b></div><div class="row"><span>float32 p95</span><span class="trk" role="img" aria-label="float32 p95 10.52 ms"><span class="fil " style="width:100%"></span></span><b>10.52 ms</b></div><div class="row"><span>int8-sim p95</span><span class="trk" role="img" aria-label="int8-sim p95 7.66 ms"><span class="fil b2" style="width:73%"></span></span><b>7.66 ms</b></div><p class="note">Measured when this site was built, on a Node.js host, not an edge device. int8-sim is plain JavaScript arithmetic, so it need not be faster: &quot;INT8&quot; is a label, not a speed-up. Quality error vs float32: MAE 0.000239.</p></figure>
+<figure class="cmp"><h4>Toy dense layer on this host (lower is faster)</h4><div class="row"><span>float32 p50</span><span class="trk" role="img" aria-label="float32 p50 1.70 ms"><span class="fil " style="width:44%"></span></span><b>1.70 ms</b></div><div class="row"><span>int8-sim p50</span><span class="trk" role="img" aria-label="int8-sim p50 2.04 ms"><span class="fil b2" style="width:53%"></span></span><b>2.04 ms</b></div><div class="row"><span>float32 p95</span><span class="trk" role="img" aria-label="float32 p95 2.45 ms"><span class="fil " style="width:63%"></span></span><b>2.45 ms</b></div><div class="row"><span>int8-sim p95</span><span class="trk" role="img" aria-label="int8-sim p95 3.88 ms"><span class="fil b2" style="width:100%"></span></span><b>3.88 ms</b></div><p class="note">Measured when this site was built, on a Node.js host, not an edge device. int8-sim is plain JavaScript arithmetic, so it need not be faster: &quot;INT8&quot; is a label, not a speed-up. Quality error vs float32: MAE 0.000239.</p></figure>
 <p>On this host the simulated INT8 path is <strong>not</strong> automatically faster: it is ordinary JavaScript arithmetic. That is the point. A precision label is not a speed-up, and a laptop number is not a device number. The report says <code>targetDevice: NOT_TESTED</code> and keeps energy and peak memory as <code>NOT_MEASURED</code>.</p>
 <h2 id="5-the-full-audit-for-a-release-review">5. The full audit for a release review<a class="anc" href="#5-the-full-audit-for-a-release-review" aria-label="Link to this section">#</a></h2>
 <p><strong>Who:</strong> a tech lead preparing a go/no-go meeting. <strong>Situation:</strong> the reviewers want one folder they can open without installing anything.</p>
