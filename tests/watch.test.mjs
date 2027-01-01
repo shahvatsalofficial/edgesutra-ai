@@ -17,7 +17,7 @@ import {checkWatch} from '../scripts/check-watch.mjs';
 import {checkFeed} from '../scripts/check-feed.mjs';
 import {checkWhatsNew} from '../scripts/check-whats-new.mjs';
 import {checkWatchWorkflow,shouldOpenPr} from '../packages/watch/workflow.mjs';
-import {planPr,prBlocked,openBlockedIssue} from '../scripts/watch-open-pr.mjs';
+import {planPr,prBlocked,openBlockedIssue,pushWatch} from '../scripts/watch-open-pr.mjs';
 import {whatsNewBody,staleBanner} from '../packages/watch/pages.mjs';
 import {runUpdate} from '../scripts/watch-update.mjs';
 
@@ -206,4 +206,25 @@ test('the watch workflow passes the token to the feed read and asks gh for issue
  assert.match(y.split('name: Update watch data from live GitHub feeds')[1].split('run: |')[0],/GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
  assert.doesNotMatch(y,/--jq -- /);
  assert.deepEqual(checkWatchWorkflow(y),[]);
+});
+
+test('a fresh checkout updates the bot watch branch but never overwrites a person',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'edgesutra-push-'));
+ const git=(cwd,...a)=>{const r=spawnSync('git',a,{cwd,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
+ const bot='41898282+github-actions[bot]@users.noreply.github.com';
+ const commit=(cwd,email,text)=>{fs.writeFileSync(path.join(cwd,'f'),text);git(cwd,'add','f');git(cwd,'-c','user.name=t','-c',`user.email=${email}`,'-c','commit.gpgsign=false','commit','-qm',text);};
+ const clone=name=>{git(dir,'clone','-q','--single-branch','--branch','main',path.join(dir,'origin.git'),name);return path.join(dir,name);};
+ try{
+  git(dir,'init','-q','--bare','-b','main','origin.git');
+  const first=path.join(dir,'first');git(dir,'clone','-q','origin.git','first');git(first,'checkout','-qb','main');
+  commit(first,bot,'base');git(first,'push','-q','origin','main');
+  const a=clone('a');commit(a,bot,'run one');pushWatch(a,'edge-watch/update');
+  const b=clone('b');commit(b,bot,'run two');pushWatch(b,'edge-watch/update');
+  assert.equal(git(path.join(dir,'origin.git'),'log','-1','--format=%s','edge-watch/update'),'run two');
+  const c=clone('c');git(c,'fetch','-q','origin','edge-watch/update');git(c,'checkout','-q','FETCH_HEAD');
+  commit(c,'person@example.invalid','by hand');git(c,'push','-q','origin','HEAD:refs/heads/edge-watch/update');
+  const d=clone('d');commit(d,bot,'run three');
+  assert.throws(()=>pushWatch(d,'edge-watch/update'),/not overwriting/);
+  assert.equal(git(path.join(dir,'origin.git'),'log','-1','--format=%s','edge-watch/update'),'by hand');
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });

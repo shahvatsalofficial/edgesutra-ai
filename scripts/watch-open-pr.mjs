@@ -36,6 +36,21 @@ function run(cmd,args,opts={}){
  return r.stdout;
 }
 
+const BOT_EMAIL='41898282+github-actions[bot]@users.noreply.github.com';
+
+// A fresh checkout does not know the watch branch, so a bare --force-with-lease is rejected. Read its tip
+// and lease on that. A tip written by a person is left alone.
+export function pushWatch(root,branch){
+ const ref=`refs/heads/${branch}`;
+ const tip=run('git',['ls-remote','origin',ref],{cwd:root}).split(/\s/)[0];
+ if(tip){
+  run('git',['fetch','--depth=1','origin',ref],{cwd:root});
+  const author=run('git',['log','-1','--format=%ae',tip],{cwd:root}).trim();
+  if(author!==BOT_EMAIL)throw new Error(`${branch} has a commit from ${author}; not overwriting it`);
+ }
+ run('git',['push',`--force-with-lease=${ref}:${tip}`,'origin',`HEAD:${ref}`],{cwd:root});
+}
+
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const root=path.resolve(arg('--root',path.join(import.meta.dirname,'..')));
  const changed=has('--changed')||fs.existsSync(path.join(root,'.watch-changed'));
@@ -59,7 +74,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
   const st=spawnSync('git',['diff','--cached','--quiet'],{cwd:root});
   if(st.status===0){console.log(JSON.stringify({action:'none',reason:'no staged changes'}));process.exit(0);}
   run('git',['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-s','-m',WATCH_PR_TITLE],{cwd:root});
-  run('git',['push','--force-with-lease','origin',`HEAD:refs/heads/${WATCH_BRANCH}`],{cwd:root});
+  pushWatch(root,WATCH_BRANCH);
   const listed=spawnSync('gh',['pr','list','--head',WATCH_BRANCH,'--json','number','--jq','.[0].number'],{cwd:root,encoding:'utf8'});
   if(listed.stdout.trim()){
    console.log(JSON.stringify({action:'update',number:listed.stdout.trim()}));
