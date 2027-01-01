@@ -26,6 +26,8 @@ jobs:
           node-version: "24"
       - name: Update watch data from live GitHub feeds
         id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scripts/watch-update.mjs --live --now "$(date -u +%F)"
           if git diff --quiet -- data/watch.json data/capability-packs.json; then
@@ -87,7 +89,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Edge AI Watch: scheduled feed read failed"
-          existing=$(gh issue list --label edge-watch --state open --json number,title --jq -- ".[] | select(.title==\"$title\") | .number")
+          existing=$(gh issue list --label edge-watch --state open --json number,title --jq ".[] | select(.title==\"$title\") | .number")
           if [ -z "$existing" ]; then
             gh label create edge-watch --color B93826 --description "Edge AI Watch scheduled job" || true
             gh issue create --title "$title" --label edge-watch --body "The scheduled Edge AI Watch job could not read or validate the release feeds. This issue is report-only and does not fail pull requests."
