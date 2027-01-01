@@ -7,10 +7,12 @@ import {allowUrl} from './sanitize.mjs';
 
 export class FetchError extends Error{constructor(message){super(message);this.name='FetchError';}}
 
-export async function fetchCapped(url,{hosts=FETCH_HOSTS,maxBytes=MAX_FEED_BYTES,fetchImpl=fetch,accept='application/atom+xml, application/json'}={}){
+export async function fetchCapped(url,{hosts=FETCH_HOSTS,maxBytes=MAX_FEED_BYTES,fetchImpl=fetch,accept='application/atom+xml, application/json',token=process.env.GITHUB_TOKEN}={}){
  const start=allowUrl(url,{hosts});
  if(!start)throw new FetchError('URL is not on the fetch allow-list');
- const res=await fetchImpl(start,{redirect:'follow',headers:{accept,'user-agent':'edgesutra-ai-watch (https://github.com/shahvatsalofficial/edgesutra-ai)'}});
+ // Anonymous API calls from shared runners hit the rate limit (HTTP 403). The token goes to the API host only.
+ const auth=token&&new URL(start).hostname==='api.github.com'?{authorization:`Bearer ${token}`}:{};
+ const res=await fetchImpl(start,{redirect:'follow',headers:{accept,...auth,'user-agent':'edgesutra-ai-watch (https://github.com/shahvatsalofficial/edgesutra-ai)'}});
  const finalUrl=allowUrl(res.url||start,{hosts});
  if(!finalUrl)throw new FetchError('redirect left the allow-list');
  if(!res.ok)throw new FetchError(`HTTP ${res.status}`);

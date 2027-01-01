@@ -192,3 +192,18 @@ test('the watch workflow lets the pull request job open that issue',()=>{
  assert.match(y.split('\n  open-pr:')[1].split('\n  report:')[0],/issues: write/);
  assert.deepEqual(checkWatchWorkflow(y),[]);
 });
+
+test('the token is sent to the GitHub API host only',async()=>{
+ const seen={};
+ const fetchImpl=async(url,{headers})=>{seen[new URL(url).hostname]=headers.authorization;return new Response('{}');};
+ await fetchCapped('https://api.github.com/repos/a/b/releases',{fetchImpl,hosts:['api.github.com'],token:'made-up'});
+ await fetchCapped('https://github.com/a/b/releases.atom',{fetchImpl,hosts:['github.com'],token:'made-up'});
+ assert.deepEqual(seen,{'api.github.com':'Bearer made-up','github.com':undefined});
+});
+
+test('the watch workflow passes the token to the feed read and asks gh for issues correctly',()=>{
+ const y=read('.github/workflows/edge-watch.yml').replace(/\r/g,'');
+ assert.match(y.split('name: Update watch data from live GitHub feeds')[1].split('run: |')[0],/GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
+ assert.doesNotMatch(y,/--jq -- /);
+ assert.deepEqual(checkWatchWorkflow(y),[]);
+});
