@@ -1,61 +1,83 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2027-01-01",
   "entries": [
     {
-      "id": "llama-cpp:b13682",
+      "id": "llama-cpp:b13886",
       "source": "llama-cpp",
       "kind": "runtime",
       "name": "llama.cpp",
-      "version": "b13682",
-      "date": "2026-12-24",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13682",
-      "title": "b13682",
-      "summary": "b13682"
+      "version": "b13886",
+      "date": "2027-01-01",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13886",
+      "title": "b13886",
+      "summary": "b13886"
     },
     {
-      "id": "llama-cpp:b13681",
+      "id": "llama-cpp:b13885",
       "source": "llama-cpp",
       "kind": "runtime",
       "name": "llama.cpp",
-      "version": "b13681",
-      "date": "2026-12-24",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13681",
-      "title": "b13681",
-      "summary": "b13681"
+      "version": "b13885",
+      "date": "2027-01-01",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13885",
+      "title": "b13885",
+      "summary": "b13885"
     },
     {
-      "id": "llama-cpp:b13680",
+      "id": "llama-cpp:b13884",
       "source": "llama-cpp",
       "kind": "runtime",
       "name": "llama.cpp",
-      "version": "b13680",
-      "date": "2026-12-24",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13680",
-      "title": "b13680",
-      "summary": "b13680"
+      "version": "b13884",
+      "date": "2027-01-01",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13884",
+      "title": "b13884",
+      "summary": "b13884"
     },
     {
-      "id": "llama-cpp:b13679",
+      "id": "llama-cpp:b13883",
       "source": "llama-cpp",
       "kind": "runtime",
       "name": "llama.cpp",
-      "version": "b13679",
-      "date": "2026-12-24",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13679",
-      "title": "b13679",
-      "summary": "b13679"
+      "version": "b13883",
+      "date": "2027-01-01",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13883",
+      "title": "b13883",
+      "summary": "b13883"
     },
     {
-      "id": "llama-cpp:b13678",
+      "id": "llama-cpp:b13882",
       "source": "llama-cpp",
       "kind": "runtime",
       "name": "llama.cpp",
-      "version": "b13678",
-      "date": "2026-12-23",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13678",
-      "title": "b13678",
-      "summary": "b13678"
+      "version": "b13882",
+      "date": "2027-01-01",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13882",
+      "title": "b13882",
+      "summary": "b13882"
+    },
+    {
+      "id": "litert:v2.5.1",
+      "source": "litert",
+      "kind": "runtime",
+      "name": "LiteRT",
+      "version": "v2.5.1",
+      "date": "2026-12-31",
+      "url": "https://github.com/google-ai-edge/LiteRT/releases/tag/v2.5.1",
+      "title": "v2.5.1",
+      "summary": "v2.5.1"
+    },
+    {
+      "id": "executorch:v1.7.0",
+      "source": "executorch",
+      "kind": "runtime",
+      "name": "ExecuTorch",
+      "version": "v1.7.0",
+      "date": "2026-12-29",
+      "url": "https://github.com/pytorch/executorch/releases/tag/v1.7.0",
+      "title": "v1.7.0",
+      "summary": "v1.7.0"
     },
     {
       "id": "onnx:v1.24.0",
@@ -133,17 +155,6 @@
       "url": "https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.0",
       "title": "2026.5.0",
       "summary": "2026.5.0"
-    },
-    {
-      "id": "litert:v2.4.1",
-      "source": "litert",
-      "kind": "runtime",
-      "name": "LiteRT",
-      "version": "v2.4.1",
-      "date": "2026-11-28",
-      "url": "https://github.com/google-ai-edge/LiteRT/releases/tag/v2.4.1",
-      "title": "v2.4.1",
-      "summary": "v2.4.1"
     },
     {
       "id": "onnxruntime:plugin-ep-webgpu-v0.6.0",
@@ -309,17 +320,6 @@
       "url": "https://github.com/pytorch/executorch/releases/tag/v1.4.1",
       "title": "v1.4.1",
       "summary": "v1.4.1"
-    },
-    {
-      "id": "executorch:v1.4.0",
-      "source": "executorch",
-      "kind": "runtime",
-      "name": "ExecuTorch",
-      "version": "v1.4.0",
-      "date": "2026-08-07",
-      "url": "https://github.com/pytorch/executorch/releases/tag/v1.4.0",
-      "title": "v1.4",
-      "summary": "v1.4"
     },
     {
       "id": "onnx:v1.22.0",
